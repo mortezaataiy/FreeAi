@@ -11,8 +11,8 @@ STAMP=$(date +%Y-%m-%dT%H-%M-%S)
 LOG="rank/logs/run-$STAMP.log"
 
 echo "▶ rank run → $LOG"
-node rank/run.mjs --tier=all --emit "$@" >"$LOG" 2>&1
-STATUS=$?
+STATUS=0
+node rank/run.mjs --tier=all --emit "$@" >"$LOG" 2>&1 || STATUS=$?
 tail -40 "$LOG"
 echo "exit=$STATUS · version: $(node -e "try{console.log(require('./rank/state/latest.json').version)}catch{console.log('none')}")"
 exit $STATUS
