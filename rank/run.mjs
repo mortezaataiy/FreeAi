@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // rank/run.mjs — discover free models, probe them, rank by speed/stability/capability,
-// and emit a NEW version under rank/versions/vNNN/. The root config.json is read-only.
+// rewrite RESULT.md at the root and emit a NEW version under rank/versions/vNNN/.
+// Two modes: --mode=quick (speed/availability, capability from rank/capability.json)
+// and --mode=deep (hard probes measured here). No config file is ever written.
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -12,10 +14,12 @@ import dns from "node:dns";
 dns.setDefaultResultOrder("ipv4first");
 import { SUITES as T2_SUITES } from "../probes/hard.mjs";
 import { loadEnv, loadChains, resolveKey } from "./lib/env.mjs";
+import { loadCapability } from "./lib/capability.mjs";
 import { discover } from "./lib/discover.mjs";
 import { t0Probe, t1Probe, t2Textual } from "./lib/probe.mjs";
 import { rankEntries, classifyBlock, W } from "./lib/score.mjs";
 import { emitVersion } from "./lib/emit.mjs";
+import { writeRootResult } from "./lib/result.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
@@ -26,10 +30,21 @@ const flag = (name) => {
   const hit = argv.find((a) => a === `--${name}` || a.startsWith(`--${name}=`));
   if (!hit) return null;
   const eq = hit.indexOf("=");
-  return eq === -1 ? true : hit.slice(eq + 1);
+  if (eq !== -1) return hit.slice(eq + 1);
+  // `--flag value` is accepted too, as long as the next word is not another flag.
+  const next = argv[argv.indexOf(hit) + 1];
+  return next && !next.startsWith("--") ? next : true;
 };
-const tierFlag = String(flag("tier") || "t0,t1");
+const modeFlag = String(flag("mode") || "").toLowerCase();
+if (modeFlag && modeFlag !== "quick" && modeFlag !== "deep") {
+  console.error(`--mode فقط «quick» یا «deep» است (دریافت: ${modeFlag})`);
+  process.exit(2);
+}
+const tierFlag = String(flag("tier") || (modeFlag === "deep" ? "all" : "t0,t1"));
 const tiers = new Set(tierFlag === "all" ? ["t0", "t1", "t2"] : tierFlag.split(",").map((s) => s.trim()));
+// deep = the hard tier really runs here, so capability is measured instead of borrowed.
+// Resolved below, after we know whether this is a reuse-only pass.
+let MODE = "quick";
 const onlyProviders = String(flag("provider") || "")
   .split(",")
   .map((s) => s.trim())
@@ -50,7 +65,10 @@ const env = loadEnv(ROOT);
 const chain = loadChains(ROOT, configPaths);
 const sha = (p) => (existsSync(p) ? crypto.createHash("sha256").update(readFileSync(p)).digest("hex") : null);
 const CONFIG_PATH = join(ROOT, "config.json");
+const configPresent = existsSync(CONFIG_PATH);
 const configHashBefore = sha(CONFIG_PATH);
+const capability = loadCapability(ROOT);
+if (capability.error) console.error(`  rank/capability.json خوانده نشد (قدرت از تحقیقات قبلی در دسترس نیست): ${capability.error}`);
 
 // One run at a time: concurrent runs would race on state/latest.json.
 const LOCK = join(HERE, "state", "lock");
@@ -97,16 +115,16 @@ function tokenRef(source) {
   return `\${ENV:${source}}`;
 }
 
-console.log(`▶ run ${runId} · tiers=${[...tiers].join(",")} · ${providers.length} providers`);
-console.log(`  config.json sha256 = ${configHashBefore ? configHashBefore.slice(0, 12) : "missing"}`);
+console.log(`▶ run ${runId} · ${providers.length} providers`);
 
 // --t2-only: reuse the latest run's T0/T1 results and add the hard tier.
 // --emit-only: re-emit the latest run's results without touching the network.
+let reusedRun = null;
 if (t2Only || emitOnly) {
-  if (emitOnly) tiers.delete("t2");
   const runsDir = join(HERE, "runs");
+  const reuseFlag = flag("reuse");
   const latestRun =
-    flag("reuse") ||
+    (typeof reuseFlag === "string" && reuseFlag.trim() ? reuseFlag.trim() : null) ||
     (existsSync(runsDir) ? readdirSync(runsDir) : [])
       .filter((d) => d !== runId && existsSync(join(runsDir, d, "run.json")))
       .sort()
@@ -114,7 +132,7 @@ if (t2Only || emitOnly) {
   if (!latestRun) {
     console.error(
       "--t2-only/--emit-only need an earlier run, but rank/runs/ has none.\n" +
-        "Run a normal pass first:  node rank/run.mjs --tier=t0,t1 --emit",
+        "Run a normal pass first:  node rank/run.mjs --mode=quick --emit",
     );
     process.exit(1);
   }
@@ -122,9 +140,27 @@ if (t2Only || emitOnly) {
   for (const e of prev.entries) entries.push(e);
   for (const d of prev.discovered || []) discovered.push(d);
   for (const e of prev.entries) if (e.keySource && e.status === "ok") keys[e.provider] = resolveKey(providers.find((p) => p.id === e.provider) || {}, { env, chain }).key;
+  reusedRun = latestRun;
   console.log(`  reused run ${latestRun}: ${entries.length} entries`);
   if (t2Only) tiers.add("t2");
+  // emit-only measures nothing, so deep only if the reused run really has T2 data.
+  if (emitOnly) MODE = entries.some((e) => Number.isFinite(e.t2?.total)) ? "deep" : "quick";
 }
+if (!emitOnly) MODE = tiers.has("t2") ? "deep" : "quick";
+
+console.log(`  mode=${MODE} · tiers=${[...tiers].join(",")}`);
+console.log(
+  `  capability = ${
+    MODE === "deep"
+      ? "T2 در همین اجرا اندازه‌گیری می‌شود"
+      : `rank/capability.json · ${Object.keys(capability.models).length} مدل · ${capability.measuredAt || "—"}`
+  }`,
+);
+console.log(
+  configPresent
+    ? `  config.json sha256 = ${configHashBefore.slice(0, 12)} (فقط خوانده می‌شود)`
+    : "  config.json وجود ندارد — کلیدها فقط از .env و RANK_CONFIGS خوانده می‌شوند",
+);
 
 // ---- 1) discovery + T0/T1 -------------------------------------------------
 for (const provider of t2Only || emitOnly ? [] : providers) {
@@ -138,7 +174,7 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
       model: "(none)",
       transport: provider.transport,
       status: "blocked",
-      blockedReason: "کلید تنظیم نشده (در .env یا config.json نیست)",
+      blockedReason: "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
       latencyMs: null,
     });
     console.log(`  ✗ ${provider.id}: no key`);
@@ -225,19 +261,27 @@ if (tiers.has("t2")) {
 }
 
 // ---- 3) rank + write ------------------------------------------------------
-rankEntries(entries);
+rankEntries(entries, { priorModels: capability.models });
 entries.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
-const configHashAfter = sha(CONFIG_PATH);
+const configHashAfter = configPresent ? sha(CONFIG_PATH) : null;
+
+const meta = {
+  probeVersion: "hard@3",
+  mode: MODE,
+  sourceRunId: reusedRun,
+  weights: W,
+  configHashBefore,
+  configHashAfter,
+  configPresent,
+  configUnchanged: configPresent && configHashBefore === configHashAfter,
+  capability: { measuredAt: capability.measuredAt, probeVersion: capability.probeVersion, models: capability.models },
+};
 
 const summary = {
   runId,
   at: new Date().toISOString(),
-  probeVersion: "hard@3",
+  ...meta,
   tiers: [...tiers],
-  weights: W,
-  configHashBefore,
-  configHashAfter,
-  configUnchanged: configHashBefore === configHashAfter && configHashBefore !== null,
   entries,
   discovered,
 };
@@ -251,6 +295,10 @@ for (const e of entries) {
   );
 }
 for (const e of entries.filter((x) => x.status !== "ok")) console.log(`  ✗ ${e.provider}/${e.model} — ${e.blockedReason}`);
+
+// Root summary: always rewritten, so `RESULT.md` is the current answer.
+const rootResultPath = writeRootResult({ root: ROOT, mode: MODE, runId, at: summary.at, entries, meta });
+console.log(`\nRESULT.md → ${rootResultPath} (بازنویسی شد)`);
 
 // ---- 4) agent binaries on this machine -----------------------------------
 function probeAgents() {
@@ -278,16 +326,14 @@ if (wantEmit) {
     root: ROOT,
     runId,
     entries,
-    meta: {
-      probeVersion: "hard@3",
-      weights: W,
-      configHashBefore,
-      configHashAfter,
-      agents: agentStatus,
-    },
+    meta: { ...meta, agents: agentStatus },
     inline,
     secrets: keys,
   });
   console.log(`\nversion ${out.version} → ${out.dir}`);
-  console.log(`config.json unchanged: ${configHashBefore === configHashAfter ? "yes ✅" : "NO ⚠️"}`);
+  console.log(
+    configPresent
+      ? `config.json unchanged: ${configHashBefore === configHashAfter ? "yes ✅" : "NO ⚠️"}`
+      : "config.json: not present, nothing was written ✅",
+  );
 }

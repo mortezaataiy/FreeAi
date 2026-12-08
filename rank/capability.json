@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "measuredAt": "2026-12-06",
+  "probeVersion": "hard@3",
+  "$comment": "قدرت مدل‌ها از تحقیقات قبلی همین پروژه: میانگین ۷ پروب سخت (code-hard، bug-hunt، needle-deep، constraint-stack، tool-chain، persian-rule، long-output). در حالت --mode=deep مقدار تازه اندازه‌گیری می‌شود و جای این عدد را می‌گیرد. فقط امتیازهایی اینجا هستند که با همین مجموعهٔ ۷ پروبی گرفته شده‌اند؛ امتیازهای ناقص/سوییت دیگر ثبت نشده‌اند.",
+  "models": {
+    "tokenharbor/deepseek-v4.1-flash:free": 1,
+    "kilo/reflection/beam-contributor": 1,
+    "tokenharbor/mimo-v2.5:free": 0.97,
+    "kilo/kilo-auto/free": 0.84,
+    "tokenrouter/deepseek/deepseek-v4.1-flash-1017-free": 0.64,
+    "kilo/particle-ai/particle-1:free": 0.5
+  }
+}

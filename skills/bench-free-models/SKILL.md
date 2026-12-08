@@ -33,18 +33,19 @@ node rank/run.mjs --discover
 
 ### ۲) اجرای تست
 
-سریع (پیش‌فرض، برای بررسی روزمره):
+«بررسی کن» (سریع، پیش‌فرض؛ قدرت از تحقیقات قبلی):
 
 ```bash
 env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy \
     -u all_proxy -u NODE_USE_ENV_PROXY -u NO_PROXY -u no_proxy \
-    node rank/run.mjs --tier=t0,t1 --emit
+    node rank/run.mjs --mode=quick --emit
 ```
 
-کامل (وقتی وقت و شبکهٔ پایدار هست):
+«بررسی عمیق» (پروب‌های سخت T2 هم همین‌جا اجرا می‌شوند):
 
 ```bash
-bash rank/daily.sh
+node rank/run.mjs --mode=deep --emit
+bash rank/daily.sh          # همان بررسی عمیق، با لاگ
 ```
 
 اگر اجرای قبلی نتایج خوبی داشت و فقط مرحلهٔ سخت می‌خواهی:
@@ -61,7 +62,8 @@ ls -1 rank/versions | tail -1      # شمارهٔ نسخهٔ تازه
 
 با `read_files` بخوان:
 
-- `rank/versions/vNNN/REPORT.md` — جدول رتبه‌بندی + سه پشتیبان + مسدودها
+- `RESULT.md` — آخرین جواب؛ هر اجرا بازنویسی می‌شود و حالت (quick/deep) را بالای خودش دارد
+- `rank/versions/vNNN/REPORT.md` — همان گزارش، نسخه‌دار و دست‌نخورده
 - `rank/versions/vNNN/models.json` — اعداد خام (اگر جدول کافی نبود)
 
 ### ۴) گزارش (الزامی، فارسی)
@@ -76,7 +78,9 @@ ls -1 rank/versions | tail -1      # شمارهٔ نسخهٔ تازه
 
 - ترتیب فقط بر اساس نتیجهٔ تست؛ سلیقهٔ شخصی وارد نکن.
 - `specialized: true` را جدا گزارش کن (فقط ابزار، مناسب چت آزاد نیست).
-- اگر `scoreComplete: false` بود، صریح بگو مرحلهٔ سخت اجرا نشده و امتیاز کامل نیست.
+- اگر `scoreComplete: false` بود، صریح بگو نه T2 اجرا شده نه رکورد قبلی وجود دارد.
+- عددی که ستاره‌دار / `capabilitySource: "prior"` است از `rank/capability.json` آمده؛
+  آن را اندازه‌گیری امروز معرفی نکن.
 - اگر خطاها همه از یک جنس بودند (`timeout` روی همه)، احتمال قطعی شبکه را ذکر کن و
   یک بار دیگر اجرا کن؛ تا آن موقع نتیجه را قطعی اعلام نکن.
 

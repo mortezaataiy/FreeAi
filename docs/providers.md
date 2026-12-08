@@ -5,7 +5,7 @@
 
 ## قانون کلید
 
-- کلیدها فقط در `.env` (کنار همین ریپو) می‌مانند. `.env` و `config.json` در `.gitignore` هستند.
+- کلیدها فقط در `.env` (کنار همین ریپو) می‌مانند. `.env` و `config.json` (اگر خودت داشته باشی) در `.gitignore` هستند.
 - کلید را در چت، در کامیت، در لاگ یا در خروجی نسخه‌دار نگذار. در خروجی‌ها فقط **نام**
   متغیر (`tokenEnv`) می‌آید.
 - کلیدت را با ما به اشتراک نگذار — فقط فایل را پر کن و بگو «کلیدها را گذاشتم».
@@ -122,4 +122,4 @@ Cline کار می‌کند. در `providers.json` با `transport: "codex-cli"` 
 ```
 
 `seedModels` را هم می‌توانی بدهی: اگر `/models` لیست کامل نداد، این‌ها هم تست می‌شوند.
-نتیجه را با `node rank/run.mjs --provider=myprovider --tier=t0,t1 --emit` ببین.
+نتیجه را با `node rank/run.mjs --mode=quick --provider=myprovider --emit` ببین.

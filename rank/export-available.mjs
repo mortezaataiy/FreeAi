@@ -24,7 +24,7 @@ const runId = arg("from") || withRun.sort().reverse()[0];
 if (!runId) {
   console.error(
     "no finished run found in rank/runs/.\n" +
-      "Run the bench first:  node rank/run.mjs --tier=t0,t1 --emit\n" +
+      "Run the bench first:  node rank/run.mjs --mode=quick --emit\n" +
       "or point at a specific run:  node rank/export-available.mjs --from=<runId>",
   );
   process.exit(1);

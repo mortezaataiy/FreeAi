@@ -3,7 +3,8 @@
 .env.*
 !.env.example
 *.env
-config.json
+/config.json
+/config.local.json
 
 # ── پوشهٔ آرشیو محلی (هر چیز قدیمی/شخصی/موقت داخلش است) ─────────────────────
 _archive/
