@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "note": "Agents that can consume a discovered model. headless=false means it cannot run in a script/pipeline and is EXCLUDED from the registry output.",
+  "agents": [
+    {
+      "id": "opencode",
+      "name": "OpenCode CLI",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["openai-chat", "openai-responses"],
+      "binary": "opencode",
+      "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+      "configPath": "opencode.json"
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo CLI",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["kilo-cli"],
+      "binary": "kilo",
+      "runCommand": "kilo run --format json -m kilo/<model> \"<prompt>\"",
+      "configPath": null
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["openai-responses"],
+      "binary": "codex",
+      "runCommand": "codex exec --model <model> \"<prompt>\"",
+      "configPath": "~/.codex/config.toml"
+    },
+    {
+      "id": "zcode",
+      "name": "ZCode CLI",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["openai-chat"],
+      "binary": "zcode",
+      "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+      "configPath": "~/.zcode/v2/provider_config.json",
+      "notes": "مخزن رسمی zai-org/ZCode فقط build از سورس دارد (pnpm)؛ بستهٔ npm با نام zcode-app-cli غیررسمی است و نصبش با شبکهٔ ناپایدار شکست خورد. تا نصب شدن، در تست‌ها استفاده نمی‌شود."
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["anthropic-messages"],
+      "binary": "claude",
+      "runCommand": "ANTHROPIC_BASE_URL=<baseUrl> ANTHROPIC_AUTH_TOKEN=<key> claude -p \"<prompt>\" --model <model>",
+      "configPath": "~/.claude/settings.json"
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["openai-chat"],
+      "binary": "aider",
+      "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+      "configPath": "~/.aider.conf.yml"
+    },
+    {
+      "id": "crush",
+      "name": "Crush",
+      "headless": true,
+      "scriptable": true,
+      "accepts": ["openai-chat"],
+      "binary": "crush",
+      "runCommand": "crush run \"<prompt>\"",
+      "configPath": null
+    },
+    {
+      "id": "freebuff",
+      "name": "Freebuff CLI",
+      "headless": false,
+      "scriptable": false,
+      "accepts": [],
+      "excluded": true,
+      "reason": "interactive TUI without a non-interactive/headless mode — not usable from scripts or the ranking pipeline"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "headless": false,
+      "scriptable": false,
+      "accepts": [],
+      "excluded": true,
+      "reason": "GUI editor; no scriptable CLI surface for this pipeline"
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "headless": false,
+      "scriptable": false,
+      "accepts": [],
+      "excluded": true,
+      "reason": "VS Code extension (GUI), not scriptable here"
+    }
+  ]
+}

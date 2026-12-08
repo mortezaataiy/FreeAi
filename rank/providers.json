@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "defaults": {
+    "t0Attempts": 3,
+    "timeoutMs": 60000,
+    "maxModels": 8,
+    "minIntervalMs": 1100,
+    "t2Limit": 3
+  },
+  "t2Probes": ["code-hard", "bug-hunt", "constraint-stack", "tool-chain", "persian-rule"],
+  "providers": [
+    {
+      "id": "kilo",
+      "label": "Kilo Gateway (keyless, via kilo CLI)",
+      "transport": "kilo-cli",
+      "cliPath": "kilo",
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "keyEnv": null,
+      "discover": "http",
+      "freeFilter": "auto",
+      "maxModels": 4,
+      "minIntervalMs": 800,
+      "t0Attempts": 1,
+      "timeoutMs": 45000,
+      "quota": "200 req/hour/IP",
+      "seedModels": [
+        "kilo-auto/free",
+        "reflection/beam-contributor",
+        "particle-ai/particle-1:free",
+        "recursive/flint-v1.1:free",
+        "stealth/tinsel-alpha",
+        "nvidia/nemotron-3.5-lightning:free"
+      ],
+      "requireTools": ["scaledown/toolcall:free"]
+    },
+    {
+      "id": "tokenharbor",
+      "label": "Token Harbor",
+      "transport": "http",
+      "baseUrl": "https://tokenharbor.ai/v1",
+      "keyEnv": "tokenharbor_API_KEY",
+      "discover": "http",
+      "freeFilter": "auto",
+      "maxModels": 4,
+      "minIntervalMs": 1200,
+      "seedModels": ["deepseek-v4.1-flash:free", "mimo-v2.5:free", "deepseek-v4-flash:free", "mimo-v2.6-flash:free"]
+    },
+    {
+      "id": "tokenrouter",
+      "label": "TokenRouter",
+      "transport": "http",
+      "baseUrl": "https://api.tokenrouter.com/v1",
+      "keyEnv": "TOKENROUTER_API_KEY",
+      "discover": "http",
+      "freeFilter": "auto",
+      "maxModels": 4,
+      "minIntervalMs": 1100,
+      "seedModels": ["deepseek/deepseek-v4.1-flash-1017-free", "qwen/qwen3-coder-free"]
+    },
+    {
+      "id": "orcarouter",
+      "label": "OrcaRouter",
+      "transport": "http",
+      "baseUrl": "https://api.orcarouter.ai/v1",
+      "keyEnv": "ORCAROUTER_API_KEY",
+      "discover": "http",
+      "freeFilter": "auto",
+      "maxModels": 4,
+      "minIntervalMs": 1100,
+      "seedModels": ["orcarouter/free", "deepseek/deepseek-v4.1-flash-free"]
+    },
+    {
+      "id": "miarouter",
+      "label": "MiaRouter",
+      "transport": "http",
+      "baseUrl": "https://miarouter.online/v1",
+      "keyEnv": "MIAROUTER_API_KEY",
+      "discover": "http",
+      "allFree": true,
+      "maxModels": 3,
+      "minIntervalMs": 900,
+      "t0Attempts": 2,
+      "timeoutMs": 45000,
+      "seedModels": ["gpt-6.1-sol", "claude-opus-5-5"]
+    },
+    {
+      "id": "xingchiapi",
+      "label": "Xingchi API (Responses only, client-gated → Codex CLI)",
+      "transport": "codex-cli",
+      "codexPath": "codex",
+      "baseUrl": "https://api.xingchiapi.com/v1",
+      "keyEnv": "XINGCHI_API_KEY",
+      "discover": "http",
+      "allFree": true,
+      "maxModels": 2,
+      "minIntervalMs": 900,
+      "seedModels": ["gpt-6.1-sol"]
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral (credit-gated)",
+      "transport": "http",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "keyEnv": "MISTRAL_API_KEY",
+      "discover": "http",
+      "allFree": true,
+      "maxModels": 1,
+      "minIntervalMs": 900,
+      "seedModels": ["mistral-small-latest"]
+    }
+  ],
+  "disabled": [
+    { "id": "nvidia", "keyEnv": "NVIDIA_API_KEY", "reason": "empty key" },
+    { "id": "openrouter", "keyEnv": "OPENROUTER_API_KEY", "reason": "empty key" },
+    { "id": "groq", "keyEnv": "GROQ_API_KEY", "reason": "empty key" },
+    { "id": "gemini", "keyEnv": "GEMINI_API_KEY", "reason": "empty key" },
+    { "id": "packet", "keyEnv": "PACKET_API_KEY", "reason": "empty key" },
+    { "id": "zai", "keyEnv": "ZAI_API_KEY", "reason": "empty key" },
+    { "id": "dashscope", "keyEnv": "DASHSCOPE_API_KEY", "reason": "empty key" },
+    { "id": "ovh", "keyEnv": "OVH_API_KEY", "reason": "anonymous 403" },
+    { "id": "llm7", "keyEnv": "LLM7_API_KEY", "reason": "anonymous key revoked" },
+    { "id": "opencode_zen", "keyEnv": "OPENCODE_API_KEY", "reason": "client-only free models" }
+  ]
+}

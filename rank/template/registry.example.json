@@ -1,0 +1,99 @@
+[
+  {
+    "kind": "model",
+    "id": "provider/model-id:free",
+    "name": "model-id:free",
+    "provider": "provider",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.provider.com/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": { "type": "api-key", "envVar": "PROVIDER_API_KEY" }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.provider.com/v1/chat/completions (model=model-id:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      { "agent": "codex", "reason": "این مدل openai-chat است؛ Codex فقط openai-responses را می‌پذیرد" }
+    ],
+    "capabilities": { "stream": true, "tools": false, "json": true, "contextWindow": null },
+    "scores": {
+      "rank": 1,
+      "rankScore": 60,
+      "stability": 0.833,
+      "latencyMs": 4090,
+      "t0": "3/3",
+      "t1": 0.67,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-07T15-03-23Z",
+    "verifiedAt": "2026-12-07T15:27:21.452Z"
+  },
+  {
+    "kind": "model",
+    "id": "provider/blocked-model:free",
+    "name": "blocked-model:free",
+    "provider": "provider",
+    "headless": true,
+    "scriptable": true,
+    "transport": "responses",
+    "access": {
+      "baseUrl": "https://api.other.com/v1",
+      "endpoint": "/responses",
+      "cliPath": null,
+      "auth": { "type": "api-key", "envVar": "OTHER_API_KEY" }
+    },
+    "usableBy": [],
+    "notUsableBy": [],
+    "capabilities": { "stream": null, "tools": null, "json": null, "contextWindow": null },
+    "scores": {
+      "rank": null,
+      "rankScore": null,
+      "stability": 0,
+      "latencyMs": 267,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": { "code": "403 — دسترسی ممنوع", "reason": "HTTP 403: client_not_allowed" },
+    "notes": "مثال: چیزی که مسدود شده، در آرایه می‌ماند ولی rank ندارد",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-07T15-03-23Z",
+    "verifiedAt": "2026-12-07T15:27:21.452Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:opencode",
+    "name": "OpenCode CLI",
+    "headless": true,
+    "scriptable": true,
+    "accepts": ["openai-chat", "openai-responses"],
+    "available": true,
+    "version": "opencode 1.19.6",
+    "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+    "binary": "opencode",
+    "configPath": "opencode.json",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-07T15-03-23Z",
+    "verifiedAt": "2026-12-07T15:27:21.452Z"
+  }
+]

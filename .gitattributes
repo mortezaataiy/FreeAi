@@ -1,0 +1,5 @@
+# یکسان‌سازی پایان خط برای اجرا روی لینوکس/مک و ویندوز
+* text=auto eol=lf
+*.sh   text eol=lf
+*.mjs  text eol=lf
+*.json text eol=lf

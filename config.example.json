@@ -1,0 +1,14 @@
+{
+  "$comment": "این فایل نمونه است. کپی‌اش کن به config.json (که در .gitignore است) و مقدارهای واقعی را خودت بگذار. ابزار هیچ‌وقت روی config.json نمی‌نویسد؛ فقط baseUrl و token را می‌خواند.",
+  "agentGateway": {
+    "chain": [
+      {
+        "model": "some-free-model",
+        "modelConfig": {
+          "baseUrl": "https://api.example.com/v1",
+          "token": "PUT-YOUR-KEY-HERE"
+        }
+      }
+    ]
+  }
+}

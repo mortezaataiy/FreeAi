@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/rank/registry.schema.json",
+  "title": "Free model/agent registry (versioned)",
+  "description": "آرایه‌ای از آیتم‌ها؛ هر آیتم یا مدل است (kind=model) یا ایجنت (kind=agent). هر اجرای rank/run.mjs یک نسخهٔ جدید در rank/versions/vNNN/registry.json می‌سازد. ایجنت‌های غیر headless (مثل Freebuff CLI) در این آرایه نمی‌آیند.",
+  "type": "array",
+  "items": {
+    "oneOf": [{ "$ref": "#/$defs/model" }, { "$ref": "#/$defs/agent" }]
+  },
+  "$defs": {
+    "scoreBlock": {
+      "type": "object",
+      "required": ["rank", "rankScore", "stability", "latencyMs", "t0", "t1", "t2", "complete"],
+      "properties": {
+        "rank": { "type": ["integer", "null"], "minimum": 1 },
+        "rankScore": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "stability": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "latencyMs": { "type": ["integer", "null"], "minimum": 0 },
+        "t0": { "type": ["string", "null"], "description": "پاس‌شده/تلاش، مثل 3/3" },
+        "t1": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "t2": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "complete": { "type": "boolean", "description": "true یعنی T2 هم اجرا شده" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind", "id", "name", "provider", "headless", "scriptable", "transport",
+        "access", "usableBy", "notUsableBy", "capabilities", "scores", "available", "status",
+        "blocked", "notes", "probeVersion", "runId", "verifiedAt"
+      ],
+      "properties": {
+        "kind": { "const": "model" },
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+/.+$", "examples": ["tokenharbor/mimo-v2.6-flash:free"] },
+        "name": { "type": "string" },
+        "provider": { "type": "string" },
+        "headless": { "const": true },
+        "scriptable": { "const": true },
+        "transport": { "enum": ["http", "responses", "kilo-cli"] },
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["baseUrl", "endpoint", "cliPath", "auth"],
+          "properties": {
+            "baseUrl": { "type": ["string", "null"] },
+            "endpoint": { "type": ["string", "null"] },
+            "cliPath": { "type": ["string", "null"] },
+            "auth": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "envVar"],
+              "properties": {
+                "type": { "enum": ["api-key", "none"] },
+                "envVar": { "type": ["string", "null"], "description": "نام متغیر در .env؛ مقدار هرگز ذخیره نمی‌شود" }
+              }
+            }
+          }
+        },
+        "usableBy": {
+          "type": "array",
+          "description": "ایجنت‌های headless که می‌توانند این مدل را مصرف کنند",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["agent", "how", "runCommand", "scriptable", "verified"],
+            "properties": {
+              "agent": { "type": "string" },
+              "how": { "type": "string", "description": "روش استفاده: baseUrl+model یا دستور CLI" },
+              "runCommand": { "type": ["string", "null"] },
+              "scriptable": { "const": true },
+              "verified": { "type": "boolean", "description": "آیا واقعاً با این ایجنت تست شده" }
+            }
+          }
+        },
+        "notUsableBy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["agent", "reason"],
+            "properties": { "agent": { "type": "string" }, "reason": { "type": "string" } }
+          }
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stream", "tools", "json", "contextWindow"],
+          "properties": {
+            "stream": { "type": ["boolean", "null"] },
+            "tools": { "type": ["boolean", "null"] },
+            "json": { "type": ["boolean", "null"] },
+            "contextWindow": { "type": ["integer", "null"] }
+          }
+        },
+        "scores": { "$ref": "#/$defs/scoreBlock" },
+        "available": { "type": ["boolean", "null"], "description": "در تست جزئی پاسخ داد (status=ok)" },
+        "status": { "enum": ["ok", "blocked", "pending"] },
+        "blocked": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "reason"],
+              "properties": { "code": { "type": "string" }, "reason": { "type": "string" } }
+            }
+          ]
+        },
+        "notes": { "type": "string" },
+        "probeVersion": { "type": "string" },
+        "runId": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind", "id", "name", "headless", "scriptable", "accepts", "available", "version",
+        "runCommand", "binary", "configPath", "notes", "probeVersion", "runId", "verifiedAt"
+      ],
+      "properties": {
+        "kind": { "const": "agent" },
+        "id": { "type": "string", "pattern": "^agent:[a-z0-9_-]+$" },
+        "name": { "type": "string" },
+        "headless": { "const": true },
+        "scriptable": { "const": true },
+        "accepts": {
+          "type": "array",
+          "items": { "enum": ["openai-chat", "openai-responses", "anthropic-messages", "kilo-cli"] }
+        },
+        "available": { "type": ["boolean", "null"], "description": "باینری روی این سیستم پیدا و اجرا شد" },
+        "version": { "type": ["string", "null"] },
+        "runCommand": { "type": ["string", "null"] },
+        "binary": { "type": ["string", "null"] },
+        "configPath": { "type": ["string", "null"] },
+        "notes": { "type": "string" },
+        "probeVersion": { "type": "string" },
+        "runId": { "type": "string" },
+        "verifiedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
