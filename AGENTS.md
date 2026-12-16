@@ -217,6 +217,28 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy \
 
 `daily.sh` خودش همین پاک‌سازی را انجام می‌دهد.
 
+### GitHub Actions، رادار و سایت
+
+- workflow در `.github/workflows/rank.yml` است: هر ۶ ساعت `quick` و روزانه یک بار
+  `deep` (کرون `47 2 * * *`)؛ اجرای دستی با `workflow_dispatch` (ورودی‌های `mode`،
+  `skip_providers`، `t2_limit`). `omniroute` محلی در Actions skip می‌شود.
+- هر اجرا: کشف منابع + اسکن کاتالوگ‌های عمومی `rank/radar-sources.json` (رادار) →
+  T0/T1(/T2) → ثبت محدودیت واقعی از هدرهای پاسخ و 429ها → نسخهٔ جدید
+  `rank/versions/vNNN/` (شامل `radar.json` و `rateLimit` در `models.json`) →
+  کامیت `RESULT.md` و نسخه‌ها → ساخت سایت در `site/` (`node rank/build-site.mjs`) →
+  انتشار GitHub Pages (`https://mortezaataiy.github.io/FreeAi/` و `/admin/`).
+- کلیدها در Actions از Repository Secrets می‌آیند و در `rank/lib/env.mjs` روی
+  `process.env` هم خوانده می‌شوند؛ `.env` محلی اولویت دارد. نام‌ها: همه مثل `keyEnv`
+  به‌جز Token Harbor که در Actions `TOKENHARBOR_API_KEY` است.
+- پنل ادمین (`site/admin/`) فقط وضعیت موجود/ناموجود کلیدها را از روی متغیرهای محیطی
+  می‌سازد و هرگز مقدار کلید را در HTML/JSON/لاگ نمی‌نویسد. `build-site.mjs` خروجی را
+  با مقادیر env اسکراب می‌کند.
+- فال‌بک: خطای اجرای تست workflow را نمی‌شکند؛ سایت از آخرین نسخهٔ سالم با بنر هشدار
+  ساخته می‌شود. کامیت نتایج retry دارد و خطای push مانع انتشار سایت نمی‌شود.
+- دستور محلی ساخت سایت: `node rank/build-site.mjs --out=site` (با `--version=vNNN`
+  برای نسخهٔ مشخص). خروجی‌های `site/` ignore شده‌اند و در GitHub Pages به‌صورت artifact
+  منتشر می‌شوند. `rank/radar-sources.json` را برای افزودن کاتالوگ عمومی جدید ویرایش کن.
+
 ---
 
 ## ۸) منابع (آخرین وضعیت ثبت‌شده: ۲۰۲۶-۱۲-۱۳)

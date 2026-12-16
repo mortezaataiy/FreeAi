@@ -1,0 +1,159 @@
+name: Free Models Radar
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # quick run every 6 hours
+    - cron: "47 2 * * *"     # deep run once a day (T2 hard probes)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Test mode"
+        type: choice
+        default: quick
+        options:
+          - quick
+          - deep
+      skip_providers:
+        description: "Comma-separated provider ids to skip (local-only gateways)"
+        default: "omniroute"
+        type: string
+      t2_limit:
+        description: "T2 model limit (deep mode)"
+        default: "3"
+        type: string
+
+concurrency:
+  group: free-models-radar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      # Active providers
+      TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
+      ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
+      MIAROUTER_API_KEY: ${{ secrets.MIAROUTER_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OMNIROUTE_API_KEY: ${{ secrets.OMNIROUTE_API_KEY }}
+      # Local .env key is lowercase t; GitHub secret is TOKENHARBOR_API_KEY.
+      tokenharbor_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+      TOKENHARBOR_API_KEY: ${{ secrets.TOKENHARBOR_API_KEY }}
+      # Optional / disabled providers: present here so the admin page can tick
+      # them the moment the owner adds the secret, and so enabling a provider
+      # in rank/providers.json needs no workflow edit.
+      XINGCHI_API_KEY: ${{ secrets.XINGCHI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      PACKET_API_KEY: ${{ secrets.PACKET_API_KEY }}
+      DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+      OVH_API_KEY: ${{ secrets.OVH_API_KEY }}
+      LLM7_API_KEY: ${{ secrets.LLM7_API_KEY }}
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      LITELLM_MASTER_KEY: ${{ secrets.LITELLM_MASTER_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve run mode
+        id: cfg
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_SKIP: ${{ inputs.skip_providers }}
+          INPUT_T2: ${{ inputs.t2_limit }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            MODE="${INPUT_MODE:-quick}"
+            SKIP="${INPUT_SKIP:-omniroute}"
+            T2="${INPUT_T2:-3}"
+          elif [ "$SCHEDULE" = "47 2 * * *" ]; then
+            MODE="deep"; SKIP="omniroute"; T2="3"
+          else
+            MODE="quick"; SKIP="omniroute"; T2="3"
+          fi
+          case "$MODE" in quick|deep) ;; *) MODE="quick" ;; esac
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "t2=$T2" >> "$GITHUB_OUTPUT"
+          echo "resolved: mode=$MODE skip=$SKIP t2=$T2"
+
+      - name: Run benchmark (non-blocking; site falls back to last good version)
+        id: bench
+        shell: bash
+        run: |
+          set +e
+          mkdir -p rank/logs
+          ARGS=(--mode="${{ steps.cfg.outputs.mode }}" --emit --t2-limit="${{ steps.cfg.outputs.t2 }}")
+          if [ -n "${{ steps.cfg.outputs.skip }}" ]; then
+            ARGS+=(--skip-providers="${{ steps.cfg.outputs.skip }}")
+          fi
+          echo "running: node rank/run.mjs ${ARGS[*]}"
+          node rank/run.mjs "${ARGS[@]}" > rank/logs/ci-last.log 2>&1
+          EC=$?
+          echo "===== rank log (last 120 lines, exit=$EC) ====="
+          tail -120 rank/logs/ci-last.log || true
+          echo "BENCH_STATUS=$EC" >> "$GITHUB_ENV"
+          if [ "$EC" -ne 0 ]; then
+            echo "::warning::benchmark exited with $EC; deploying the last good version"
+          fi
+          exit 0
+
+      - name: Build static site (public dashboard + admin checklist)
+        run: node rank/build-site.mjs --out=site
+
+      - name: Commit new version and RESULT.md
+        shell: bash
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RESULT.md rank/versions
+          if git diff --cached --quiet; then
+            echo "no result changes to commit"
+            exit 0
+          fi
+          VERSION=$(node -e "try{process.stdout.write(require('./rank/state/latest.json').version||'')}catch(e){}" 2>/dev/null || true)
+          git commit -m "chore(rank): CI update${VERSION:+ $VERSION}" || true
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "pushed results"
+              exit 0
+            fi
+            echo "push attempt $attempt failed; retrying"
+            sleep 5
+          done
+          echo "::warning::could not push results to main; site will still deploy"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

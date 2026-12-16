@@ -16,11 +16,12 @@ function priority(id) {
   return s * 100 - id.length / 100;
 }
 
-export async function discover(provider, { apiKey, timeoutMs = 45000 }) {
+export async function discover(provider, { apiKey, timeoutMs = 45000, known = null } = {}) {
   let listed = [];
   let status = null;
   let error = null;
   let source = "seed";
+  const knownSet = known instanceof Set ? known : null;
 
   if (provider.discover !== "seed") {
     const url = `${String(provider.baseUrl).replace(/\/+$/, "")}/models`;
@@ -49,14 +50,28 @@ export async function discover(provider, { apiKey, timeoutMs = 45000 }) {
     }
   }
 
-  let chosen = listed.filter((m) => isFree(m, provider)).map((m) => m.id);
+  const apiFree = [...new Set(listed.filter((m) => isFree(m, provider)).map((m) => m.id))];
+  let chosen = apiFree;
   if (!chosen.length && Array.isArray(provider.seedModels) && provider.seedModels.length) {
     chosen = [...provider.seedModels];
     source = listed.length ? "api+seed" : "seed";
   }
 
+  const newIds = knownSet ? apiFree.filter((id) => !knownSet.has(id)) : [];
+  const isNew = new Set(newIds);
   const max = provider.maxModels ?? 8;
-  chosen = [...new Set(chosen)].sort((a, b) => priority(b) - priority(a)).slice(0, max);
+  chosen = [...new Set(chosen)]
+    .sort((a, b) => Number(isNew.has(b)) - Number(isNew.has(a)) || priority(b) - priority(a))
+    .slice(0, max);
 
-  return { models: chosen, source, status, error, listed: listed.length };
+  return {
+    models: chosen,
+    source,
+    status,
+    error,
+    listed: listed.length,
+    freeIds: apiFree.length ? apiFree : [...new Set(chosen)],
+    freeFromApi: apiFree.length > 0,
+    newIds,
+  };
 }

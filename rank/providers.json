@@ -7,7 +7,13 @@
     "minIntervalMs": 1100,
     "t2Limit": 3
   },
-  "t2Probes": ["code-hard", "bug-hunt", "constraint-stack", "tool-chain", "persian-rule"],
+  "t2Probes": [
+    "code-hard",
+    "bug-hunt",
+    "constraint-stack",
+    "tool-chain",
+    "persian-rule"
+  ],
   "providers": [
     {
       "id": "kilo",
@@ -36,7 +42,9 @@
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
       ],
-      "requireTools": ["scaledown/toolcall:free"]
+      "requireTools": [
+        "scaledown/toolcall:free"
+      ]
     },
     {
       "id": "tokenharbor",
@@ -50,7 +58,13 @@
       "freeFilter": "auto",
       "maxModels": 4,
       "minIntervalMs": 1200,
-      "seedModels": ["deepseek-v4.1-flash:free", "mimo-v2.5:free", "deepseek-v4-flash:free", "mimo-v2.6-flash:free"]
+      "seedModels": [
+        "deepseek-v4.1-flash:free",
+        "mimo-v2.5:free",
+        "deepseek-v4-flash:free",
+        "mimo-v2.6-flash:free"
+      ],
+      "keyUrl": "https://tokenharbor.ai"
     },
     {
       "id": "tokenrouter",
@@ -65,7 +79,13 @@
       "freeFilter": "auto",
       "maxModels": 4,
       "minIntervalMs": 1100,
-      "seedModels": ["deepseek/deepseek-v4.1-flash-1017-free", "deepseek/deepseek-v4.1-flash-1214-free", "qwen/qwen3-coder-free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]
+      "seedModels": [
+        "deepseek/deepseek-v4.1-flash-1017-free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "qwen/qwen3-coder-free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "keyUrl": "https://tokenrouter.com/console/token"
     },
     {
       "id": "orcarouter",
@@ -79,7 +99,13 @@
       "freeFilter": "auto",
       "maxModels": 4,
       "minIntervalMs": 1100,
-      "seedModels": ["orcarouter/free", "deepseek/deepseek-v4.1-flash-free", "deepseek/deepseek-v4-flash-free", "z-ai/glm-5.3-flash-free"]
+      "seedModels": [
+        "orcarouter/free",
+        "deepseek/deepseek-v4.1-flash-free",
+        "deepseek/deepseek-v4-flash-free",
+        "z-ai/glm-5.3-flash-free"
+      ],
+      "keyUrl": "https://orcarouter.ai"
     },
     {
       "id": "miarouter",
@@ -95,7 +121,13 @@
       "minIntervalMs": 900,
       "t0Attempts": 2,
       "timeoutMs": 45000,
-      "seedModels": ["gpt-6.1-sol", "claude-opus-5-5", "gpt-6-luna", "deepseek-v4.1-flash-1017"]
+      "seedModels": [
+        "gpt-6.1-sol",
+        "claude-opus-5-5",
+        "gpt-6-luna",
+        "deepseek-v4.1-flash-1017"
+      ],
+      "keyUrl": "https://miarouter.online"
     },
     {
       "id": "mistral",
@@ -109,7 +141,11 @@
       "allFree": true,
       "maxModels": 1,
       "minIntervalMs": 900,
-      "seedModels": ["mistral-small-latest", "codestral-2508"]
+      "seedModels": [
+        "mistral-small-latest",
+        "codestral-2508"
+      ],
+      "keyUrl": "https://console.mistral.ai"
     },
     {
       "id": "zai",
@@ -123,7 +159,12 @@
       "timeoutMs": 45000,
       "site": "https://z.ai",
       "quota": "سقف روزانه اعلام نشده؛ فقط مدل‌های flash رایگان و محدودیت واقعی 429 کد 1305 (بار سرور)",
-      "seedModels": ["glm-4.7-flash", "glm-4.5-flash", "glm-4.6v-flash"]
+      "seedModels": [
+        "glm-4.7-flash",
+        "glm-4.5-flash",
+        "glm-4.6v-flash"
+      ],
+      "keyUrl": "https://z.ai/manage-apikey"
     },
     {
       "id": "gemini",
@@ -137,8 +178,18 @@
       "timeoutMs": 45000,
       "site": "https://aistudio.google.com",
       "quota": "2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز",
-      "modelLimits": { "gemini-2.5-flash": 20, "gemini-2.5-flash-lite": 500, "gemma-4-31b-it": 14400 },
-      "seedModels": ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemma-4-31b-it"]
+      "modelLimits": {
+        "gemini-2.5-flash": 20,
+        "gemini-2.5-flash-lite": 500,
+        "gemma-4-31b-it": 14400
+      },
+      "seedModels": [
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemma-4-31b-it"
+      ],
+      "keyUrl": "https://aistudio.google.com/apikey"
     },
     {
       "id": "pollinations",
@@ -156,7 +207,10 @@
       "maxModels": 2,
       "minIntervalMs": 1200,
       "timeoutMs": 90000,
-      "seedModels": ["openai-fast", "openai"]
+      "seedModels": [
+        "openai-fast",
+        "openai"
+      ]
     },
     {
       "id": "omniroute",
@@ -171,18 +225,66 @@
       "timeoutMs": 60000,
       "site": "http://127.0.0.1:20128",
       "quota": "محلی؛ وابسته به upstream (Pollinations: ۱ پاسخ هر ۴۵ ثانیه)",
-      "seedModels": ["kilo-auto/free"]
+      "seedModels": [
+        "kilo-auto/free"
+      ],
+      "keyUrl": "http://127.0.0.1:20128"
     }
   ],
   "disabled": [
-    { "id": "xingchiapi", "keyEnv": "XINGCHI_API_KEY", "reason": "blocks headless codex exec → 403 permission_error" },
-    { "id": "nvidia", "keyEnv": "NVIDIA_API_KEY", "reason": "empty key" },
-    { "id": "openrouter", "keyEnv": "OPENROUTER_API_KEY", "reason": "empty key" },
-    { "id": "groq", "keyEnv": "GROQ_API_KEY", "reason": "empty key" },
-    { "id": "packet", "keyEnv": "PACKET_API_KEY", "reason": "empty key" },
-    { "id": "dashscope", "keyEnv": "DASHSCOPE_API_KEY", "reason": "empty key" },
-    { "id": "ovh", "keyEnv": "OVH_API_KEY", "reason": "anonymous 403" },
-    { "id": "llm7", "keyEnv": "LLM7_API_KEY", "reason": "anonymous key revoked" },
-    { "id": "opencode_zen", "keyEnv": "OPENCODE_API_KEY", "reason": "client-only free models" }
+    {
+      "id": "xingchiapi",
+      "keyEnv": "XINGCHI_API_KEY",
+      "reason": "blocks headless codex exec → 403 permission_error",
+      "keyUrl": "https://api.xingchiapi.com"
+    },
+    {
+      "id": "nvidia",
+      "keyEnv": "NVIDIA_API_KEY",
+      "reason": "empty key",
+      "keyUrl": "https://build.nvidia.com"
+    },
+    {
+      "id": "openrouter",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "reason": "empty key",
+      "keyUrl": "https://openrouter.ai/keys"
+    },
+    {
+      "id": "groq",
+      "keyEnv": "GROQ_API_KEY",
+      "reason": "empty key",
+      "keyUrl": "https://console.groq.com/keys"
+    },
+    {
+      "id": "packet",
+      "keyEnv": "PACKET_API_KEY",
+      "reason": "empty key",
+      "keyUrl": "https://dash.packet.ai/signup"
+    },
+    {
+      "id": "dashscope",
+      "keyEnv": "DASHSCOPE_API_KEY",
+      "reason": "empty key",
+      "keyUrl": "https://modelstudio.console.alibabacloud.com"
+    },
+    {
+      "id": "ovh",
+      "keyEnv": "OVH_API_KEY",
+      "reason": "anonymous 403",
+      "keyUrl": "https://endpoints.ai.cloud.ovh.net"
+    },
+    {
+      "id": "llm7",
+      "keyEnv": "LLM7_API_KEY",
+      "reason": "anonymous key revoked",
+      "keyUrl": "https://llm7.io"
+    },
+    {
+      "id": "opencode_zen",
+      "keyEnv": "OPENCODE_API_KEY",
+      "reason": "client-only free models",
+      "keyUrl": "https://opencode.ai"
+    }
   ]
 }

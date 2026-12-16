@@ -46,10 +46,22 @@ export async function chat({
     return fail(`network: ${e?.cause?.code || e?.name || e?.message || "fetch failed"}`, Date.now() - t0);
   }
 
+  function rateHeaders() {
+    const out = {};
+    try {
+      for (const [k, v] of res.headers.entries()) {
+        if (/^(x-)?ratelimit|^retry-after$/i.test(k)) out[k] = v;
+      }
+    } catch {}
+    return out;
+  }
+
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     clearTimeout(hardTimer);
-    return fail(`HTTP ${res.status}: ${detail.replace(/\s+/g, " ").slice(0, 260)}`, Date.now() - t0, res.status);
+    const r = fail(`HTTP ${res.status}: ${detail.replace(/\s+/g, " ").slice(0, 260)}`, Date.now() - t0, res.status);
+    r.rateHeaders = rateHeaders();
+    return r;
   }
 
   let text = "";
@@ -138,6 +150,8 @@ export async function chat({
     const genMs = Math.max(totalMs - ttftMs, 1);
     return {
       ok: true,
+      status: res.status,
+      rateHeaders: rateHeaders(),
       text,
       reasoning,
       toolCalls,

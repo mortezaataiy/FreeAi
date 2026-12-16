@@ -28,9 +28,20 @@ async function httpCall({ provider, model, apiKey, prompt, maxTokens = 1024, tim
     toolCalls: r.toolCalls || [],
     totalMs: r.totalMs,
     status: r.status ?? null,
+    rateHeaders: r.rateHeaders || {},
     error: r.ok ? null : r.error,
     stream,
   };
+}
+
+function pickRateHeaders(res) {
+  const out = {};
+  try {
+    for (const [k, v] of res.headers.entries()) {
+      if (/^(x-)?ratelimit|^retry-after$/i.test(k)) out[k] = v;
+    }
+  } catch {}
+  return out;
 }
 
 function responsesText(j) {
@@ -59,18 +70,18 @@ async function responsesCall({ provider, model, apiKey, prompt, maxTokens = 1024
     const raw = await res.text();
     const totalMs = Date.now() - t0;
     if (!res.ok) {
-      return { ok: false, text: "", totalMs, status: res.status, error: `HTTP ${res.status}: ${raw.replace(/\s+/g, " ").slice(0, 200)}` };
+      return { ok: false, text: "", totalMs, status: res.status, rateHeaders: pickRateHeaders(res), error: `HTTP ${res.status}: ${raw.replace(/\s+/g, " ").slice(0, 200)}` };
     }
     let j;
     try {
       j = JSON.parse(raw);
     } catch {
-      return { ok: false, text: "", totalMs, status: res.status, error: "non-JSON response" };
+      return { ok: false, text: "", totalMs, status: res.status, rateHeaders: pickRateHeaders(res), error: "non-JSON response" };
     }
     if (j?.error) {
-      return { ok: false, text: "", totalMs, status: res.status, error: String(j.error.message || j.error).slice(0, 200) };
+      return { ok: false, text: "", totalMs, status: res.status, rateHeaders: pickRateHeaders(res), error: String(j.error.message || j.error).slice(0, 200) };
     }
-    return { ok: true, text: responsesText(j), totalMs, status: res.status, error: null };
+    return { ok: true, text: responsesText(j), totalMs, status: res.status, rateHeaders: pickRateHeaders(res), error: null };
   } catch (e) {
     return { ok: false, text: "", totalMs: Date.now() - t0, status: null, error: `network: ${e?.name || e?.message || e}` };
   }
@@ -126,11 +137,18 @@ export async function t0Probe(provider, model, ctx) {
       status: r.status,
       ms: r.totalMs,
       error: r.error || null,
+      rateHeaders: r.rateHeaders || {},
       excerpt: (r.text || "").replace(/\s+/g, " ").slice(0, 80),
     });
     if (i < n - 1) await new Promise((res) => setTimeout(res, ctx.minIntervalMs));
   }
   const passes = attempts.filter((a) => a.pass).length;
+  const rateHeaders = {};
+  for (const a of attempts) {
+    for (const [k, v] of Object.entries(a.rateHeaders || {})) if (v !== undefined && v !== null && v !== "") rateHeaders[k] = String(v);
+  }
+  const statuses = [...new Set(attempts.map((a) => a.status).filter(Boolean))];
+  const retryAfter = attempts.map((a) => a.rateHeaders?.["retry-after"]).find((v) => v !== undefined && v !== null && v !== "") ?? null;
   return {
     passes,
     attempts: attempts.length,
@@ -138,6 +156,7 @@ export async function t0Probe(provider, model, ctx) {
     latencyMs: median(attempts.map((a) => a.ms)),
     streamOk: provider.transport === "http" ? Boolean(attempts[0]?.ok) : null,
     attemptsList: attempts,
+    rateLimit: { headers: rateHeaders, statuses, throttled: statuses.filter((s) => s === 429).length, retryAfter },
   };
 }
 
@@ -198,7 +217,7 @@ export async function t2Textual(provider, model, ctx, suites) {
       score = num(g.score) ?? 0;
       detail = g.detail || "";
     }
-    out.push({ probe: suite.id, score, detail, ms: r.totalMs, ok: r.ok });
+    out.push({ probe: suite.id, score, detail, ms: r.totalMs, status: r.status ?? null, ok: r.ok });
     await new Promise((res) => setTimeout(res, ctx.minIntervalMs));
   }
   return out;

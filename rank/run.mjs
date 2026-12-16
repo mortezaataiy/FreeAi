@@ -16,6 +16,7 @@ import { SUITES as T2_SUITES } from "../probes/hard.mjs";
 import { loadEnv, loadChains, resolveKey } from "./lib/env.mjs";
 import { loadCapability } from "./lib/capability.mjs";
 import { discover } from "./lib/discover.mjs";
+import { loadRadarSources, scanRadarSources } from "./lib/radar.mjs";
 import { t0Probe, t1Probe, t2Textual } from "./lib/probe.mjs";
 import { rankEntries, classifyBlock, W } from "./lib/score.mjs";
 import { emitVersion } from "./lib/emit.mjs";
@@ -50,6 +51,10 @@ const onlyProviders = String(flag("provider") || "")
   .map((s) => s.trim())
   .filter(Boolean);
 const onlyModels = String(flag("models") || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
+const skipProviders = String(flag("skip-providers") || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
@@ -93,9 +98,42 @@ mkdirSync(join(runDir, "probes"), { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
 
-const providers = REG.providers.filter((p) => !onlyProviders.length || onlyProviders.includes(p.id));
+const providers = REG.providers.filter(
+  (p) => (!onlyProviders.length || onlyProviders.includes(p.id)) && !skipProviders.includes(p.id),
+);
 const t2Only = Boolean(flag("t2-only"));
 const emitOnly = Boolean(flag("emit-only"));
+
+// Radar baseline: remember what the previous version already knew so newly
+// appearing free models can be highlighted and tested first.
+const versionsDir = join(HERE, "versions");
+const prevVersionName = existsSync(versionsDir)
+  ? readdirSync(versionsDir)
+      .filter((d) => /^v(\d{3,})$/.test(d))
+      .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
+      .pop() || null
+  : null;
+let previousRadar = null;
+const knownByProvider = new Map();
+for (const p of REG.providers) knownByProvider.set(p.id, new Set(p.seedModels || []));
+if (prevVersionName) {
+  try {
+    const prevDir = join(versionsDir, prevVersionName);
+    const prevModels = existsSync(join(prevDir, "models.json"))
+      ? JSON.parse(readFileSync(join(prevDir, "models.json"), "utf8"))
+      : null;
+    for (const e of prevModels?.entries || []) {
+      if (!knownByProvider.has(e.provider)) knownByProvider.set(e.provider, new Set());
+      knownByProvider.get(e.provider).add(e.model);
+    }
+    if (existsSync(join(prevDir, "radar.json"))) {
+      previousRadar = JSON.parse(readFileSync(join(prevDir, "radar.json"), "utf8"));
+    }
+  } catch {}
+}
+let radar = null;
+const providerRadar = [];
+let externalRadar = [];
 
 // Global overrides used by quick availability runs.
 const maxModelsOverride = Number(flag("max-models") || 0);
@@ -141,12 +179,29 @@ if (t2Only || emitOnly) {
   for (const d of prev.discovered || []) discovered.push(d);
   for (const e of prev.entries) if (e.keySource && e.status === "ok") keys[e.provider] = resolveKey(providers.find((p) => p.id === e.provider) || {}, { env, chain }).key;
   reusedRun = latestRun;
+  radar = previousRadar ? { ...previousRadar, carriedFrom: prevVersionName } : null;
   console.log(`  reused run ${latestRun}: ${entries.length} entries`);
   if (t2Only) tiers.add("t2");
   // emit-only measures nothing, so deep only if the reused run really has T2 data.
   if (emitOnly) MODE = entries.some((e) => Number.isFinite(e.t2?.total)) ? "deep" : "quick";
 }
 if (!emitOnly) MODE = tiers.has("t2") ? "deep" : "quick";
+
+// ---- 0) external radar: public free-model catalogues ----------------------
+if (!t2Only && !emitOnly) {
+  const sources = loadRadarSources(ROOT);
+  if (sources.length) {
+    externalRadar = await scanRadarSources(sources, { env, previous: previousRadar });
+    for (const s of externalRadar) {
+      console.log(
+        `  radar ${s.id}: ${s.freeCount} free / ${s.listed} listed` +
+          (s.error ? ` · ${s.error.slice(0, 80)}` : "") +
+          (s.newIds?.length ? ` · NEW: ${s.newIds.slice(0, 5).join(", ")}` : ""),
+      );
+    }
+  }
+}
+console.log(`  radar previous version: ${prevVersionName || "none"}`);
 
 console.log(`  mode=${MODE} · tiers=${[...tiers].join(",")}`);
 console.log(
@@ -170,6 +225,18 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
   // keyless gateways (kilo http, pollinations, local omniroute) need no token at all.
   if (!provider.keyless && provider.transport !== "kilo-cli" && !key) {
     discovered.push({ provider: provider.id, keySource: null, models: [], source: "none", error: "کلید تنظیم نشده" });
+    providerRadar.push({
+      provider: provider.id,
+      keySource: null,
+      source: "none",
+      status: null,
+      listed: 0,
+      freeCount: 0,
+      freeIds: [],
+      newIds: [],
+      tested: [],
+      error: "کلید تنظیم نشده",
+    });
     entries.push({
       provider: provider.id,
       model: "(none)",
@@ -182,10 +249,24 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
     continue;
   }
 
-  const disc = await discover(provider, { apiKey: key });
+  const disc = await discover(provider, { apiKey: key, known: knownByProvider.get(provider.id) || null });
   discovered.push({ provider: provider.id, keySource: source, ...disc });
+  providerRadar.push({
+    provider: provider.id,
+    keySource: source,
+    source: disc.source,
+    status: disc.status,
+    listed: disc.listed,
+    freeCount: disc.freeIds?.length ?? 0,
+    freeIds: disc.freeIds || [],
+    newIds: disc.newIds || [],
+    tested: disc.models,
+    error: disc.error || null,
+  });
   console.log(
     `  ${disc.models.length ? "▶" : "✗"} ${provider.id}: ${disc.models.length} free model(s) · source=${disc.source}` +
+      (disc.freeIds?.length ? ` · ${disc.freeIds.length} in catalogue` : "") +
+      (disc.newIds?.length ? ` · NEW: ${disc.newIds.slice(0, 5).join(", ")}` : "") +
       (disc.status ? ` · /models ${disc.status}` : "") +
       (disc.error ? ` · ${disc.error.slice(0, 80)}` : ""),
   );
@@ -232,6 +313,41 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
 
 writeFileSync(join(runDir, "discovered.json"), JSON.stringify({ runId, at: new Date().toISOString(), discovered }, null, 2), "utf8");
 
+if (!t2Only && !emitOnly) {
+  radar = {
+    generatedAt: new Date().toISOString(),
+    previousVersion: prevVersionName,
+    providers: providerRadar,
+    sources: externalRadar,
+    newModels: [
+      ...providerRadar.flatMap((p) =>
+        (p.newIds || []).map((id) => ({
+          origin: "provider",
+          provider: p.provider,
+          id,
+          tested: (p.tested || []).includes(id),
+          keyEnv: null,
+        })),
+      ),
+      ...externalRadar.flatMap((s) =>
+        (s.newIds || []).map((id) => ({
+          origin: "catalog",
+          sourceId: s.id,
+          sourceLabel: s.label,
+          id,
+          keyEnv: s.keyEnv || null,
+          hasKey: s.hasKey,
+        })),
+      ),
+    ],
+  };
+  if (radar.newModels.length) {
+    console.log(`  radar new free models: ${radar.newModels.length}${radar.newModels.slice(0, 6).map((n) => `\n     ★ ${n.provider || n.sourceId}/${n.id}`).join("")}`);
+  } else {
+    console.log("  radar new free models: 0");
+  }
+}
+
 if (discoverOnly) {
   console.log(`\ndiscovery only → ${join(runDir, "discovered.json")}`);
   process.exit(0);
@@ -262,6 +378,26 @@ if (tiers.has("t2")) {
 }
 
 // ---- 3) rank + write ------------------------------------------------------
+for (const e of entries) {
+  if (!e.t0 && !e.t1 && !e.t2) {
+    if (e.rateLimit === undefined) e.rateLimit = null;
+    continue;
+  }
+  const t0rl = e.t0?.rateLimit || {};
+  const statuses = [
+    ...new Set([
+      ...(t0rl.statuses || []),
+      ...(e.t1?.probes || []).map((p) => p.status).filter(Boolean),
+      ...(e.t2?.probes || []).map((p) => p.status).filter(Boolean),
+    ]),
+  ];
+  e.rateLimit = {
+    headers: t0rl.headers || {},
+    statuses,
+    throttled: statuses.filter((s) => s === 429).length,
+    retryAfter: t0rl.retryAfter ?? null,
+  };
+}
 rankEntries(entries, { priorModels: capability.models });
 entries.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
 const configHashAfter = configPresent ? sha(CONFIG_PATH) : null;
@@ -276,6 +412,7 @@ const meta = {
   configPresent,
   configUnchanged: configPresent && configHashBefore === configHashAfter,
   capability: { measuredAt: capability.measuredAt, probeVersion: capability.probeVersion, models: capability.models },
+  radar: radar || null,
 };
 
 const summary = {

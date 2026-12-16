@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "note": "Public model catalogues checked by the radar every run, even without a key. A key is only needed to test a source's models; free catalogues are still listed without one.",
+  "sources": [
+    {
+      "id": "openrouter",
+      "label": "OpenRouter (public catalogue)",
+      "url": "https://openrouter.ai/api/v1/models",
+      "type": "openrouter",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "keyUrl": "https://openrouter.ai/keys",
+      "site": "https://openrouter.ai"
+    },
+    {
+      "id": "llm7",
+      "label": "LLM7.io (public catalogue)",
+      "url": "https://api.llm7.io/v1/models",
+      "type": "openai",
+      "keyEnv": "LLM7_API_KEY",
+      "keyUrl": "https://llm7.io",
+      "site": "https://llm7.io"
+    }
+  ]
+}

@@ -16,6 +16,7 @@ rank/state/
 rank/available.json
 rank/versions/*/config.local.json
 probes/results/
+site/
 
 # ── ابزارها و ابزارک‌های محلی ───────────────────────────────────────────────
 .freebuff/

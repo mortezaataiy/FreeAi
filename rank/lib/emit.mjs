@@ -122,6 +122,7 @@ export function emitVersion({ root, runId, entries, meta, inline = false, secret
           specialized: e.specialized,
           blockedReason: e.blockedReason || null,
           error: e.error || null,
+          rateLimit: e.rateLimit ?? null,
         })),
       },
       null,
@@ -138,6 +139,14 @@ export function emitVersion({ root, runId, entries, meta, inline = false, secret
     agents: meta.agents || {},
   });
   writeFileSync(join(dir, "registry.json"), JSON.stringify(registry, null, 2), "utf8");
+
+  if (meta.radar) {
+    writeFileSync(
+      join(dir, "radar.json"),
+      JSON.stringify({ version, runId, generatedAt: config.generatedAt, ...meta.radar }, null, 2),
+      "utf8",
+    );
+  }
 
   const report = renderReport({ version, runId, meta, ranked, all: entries });
   writeFileSync(join(dir, "REPORT.md"), report, "utf8");
@@ -217,5 +226,31 @@ ${ranked.some((e) => e.capabilitySource === "prior") ? "٭ قدرت از تحق�
 ${pending.length ? `> این مدل‌ها نه T2 دادند نه رکورد قبلی دارند؛ امتیازشان فقط بر پایهٔ سرعت/پایداری است: ${pending.map((e) => `${e.provider}/${e.model}`).join(", ")}\n` : ""}
 ## ۴. مسدود/خطا
 ${blocked.length ? blocked.map((e) => `- ${e.provider}/${e.model}: ${e.blockedReason || e.error || "نامشخص"}`).join("\n") : "- موردی نیست."}
+${renderRadar(meta.radar)}
 `;
+}
+
+function renderRadar(radar) {
+  if (!radar) return "";
+  const newModels = radar.newModels || [];
+  const sources = radar.sources || [];
+  const providers = radar.providers || [];
+  const lines = ["", "## ۵. رادار مدل‌های رایگان", ""];
+  lines.push(`- مدل رایگان تازه در این اجرا: ${newModels.length ? newModels.map((n) => `\`${n.provider || n.sourceId}/${n.id}\``).join("، ") : "موردی نیست"}`);
+  if (sources.length) {
+    lines.push(
+      "- کاتالوگ‌های بیرونی: " +
+        sources
+          .map((s) => `${s.label}: ${s.freeCount} رایگان از ${s.listed}${s.error ? ` (${s.error.slice(0, 60)})` : ""}`)
+          .join(" · "),
+    );
+  }
+  if (providers.length) {
+    const withNew = providers.filter((p) => p.newIds?.length);
+    lines.push(
+      `- منابع بررسی‌شده: ${providers.length}` +
+        (withNew.length ? ` · تازه‌ها: ${withNew.map((p) => `${p.provider} (${p.newIds.length})`).join("، ")}` : ""),
+    );
+  }
+  return lines.join("\n") + "\n";
 }

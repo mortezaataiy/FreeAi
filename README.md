@@ -148,6 +148,33 @@ MSYS2_ARG_CONV_EXCL='*' schtasks /Delete /TN "FreeAgentsRank" /F          # حذ
 لاگ آن در `rank/logs/scheduler.log` است. اگر سیستم خاموش باشد، اجرا به اولین
 فرصت بعدی می‌افتد (تنظیم پیش‌فرض Task Scheduler).
 
+### اجرای خودکار روی GitHub Actions + سایت عمومی و پنل ادمین
+
+ریپو یک workflow آماده دارد: `.github/workflows/rank.yml`
+
+- **سایت عمومی:** https://mortezaataiy.github.io/FreeAi/
+- **پنل ادمین:** https://mortezaataiy.github.io/FreeAi/admin/
+- **زمان‌بندی:** هر ۶ ساعت حالت `quick` (کشف + T0/T1 + رتبه‌بندی + سایت) و روزانه
+  ساعت ۰۲:۴۷ UTC حالت `deep` (پروب‌های سخت T2). اجرای دستی هم از تب Actions →
+  **Free Models Radar** → **Run workflow** با انتخاب `quick`/`deep` ممکن است.
+- **هر اجرا چه می‌کند:** مدل‌های رایگان را از `/models` منابع و کاتالوگ‌های عمومی
+  `rank/radar-sources.json` کشف می‌کند (رادار)، مدل‌های تازه را در تست اولویت می‌دهد،
+  محدودیت واقعی را از هدرهای پاسخ (`x-ratelimit-*` / `retry-after`) و `429`های مشاهده‌شده
+  ثبت می‌کند، نسخهٔ جدید `rank/versions/vNNN/` و `RESULT.md` را می‌سازد و کامیت می‌کند،
+  بعد سایت را می‌سازد و روی GitHub Pages منتشر می‌کند.
+- **پنل ادمین:** لیست می‌کند کدام کلیدها در Actions هستند (✅)، کدام‌ها نیستند (❌)،
+  کلیدهای اختیاری منابع غیرفعال، و دقیقاً چه خطی در `.env` یا چه نامی در
+  Settings → Secrets and variables → Actions اضافه شود. هیچ‌جا مقدار کلید چاپ/ذخیره نمی‌شود.
+- **فال‌بک:** اگر اجرای تست خطا بدهد یا ناقص بماند، workflow شکست‌خورده متوقف نمی‌شود؛
+  سایت از آخرین نسخهٔ سالم ساخته و منتشر می‌شود و بنر هشدار + لینک لاگ اجرا نشان داده
+  می‌شود. منابعی که کلید ندارند یا خطا می‌دهند فقط «مسدود» ثبت می‌شوند. کامیت نتایج هم
+  با retry انجام می‌شود و اگر ناموفق باشد انتشار سایت ادامه پیدا می‌کند.
+- **کلیدها در Actions:** همان نام‌های `.env` هستند، به‌جز Token Harbor که در GitHub
+  باید `TOKENHARBOR_API_KEY` (حروف بزرگ) ثبت شود؛ workflow آن را به
+  `tokenharbor_API_KEY` نگاشت می‌کند. منابع محلی مثل `omniroute` در Actions skip می‌شوند.
+- **ساخت دستی سایت:** `node rank/build-site.mjs --out=site` (پیش‌نیاز: Node 20+؛
+  خواندن از جدیدترین `rank/versions/vNNN/`).
+
 ### OmniRoute (اختیاری، روتر محلی)
 
 اگر OmniRoute را نصب داری، می‌توانی دو منبع بی‌کلید (Kilo و Pollinations) را از آن
@@ -175,15 +202,19 @@ docs/
   agents.md          چطور همین مدل‌ها را به ایجنت‌های headless وصل کنیم
 skills/
   bench-free-models/ راهنمای آمادهٔ اجرا برای ایجنت (SKILL.md)
+.github/
+  workflows/rank.yml اجرای خودکار تست‌ها + رادار + انتشار GitHub Pages
 rank/
   run.mjs            ارکستراتور: کشف → تست → رتبه‌بندی → RESULT.md + نسخهٔ جدید
+  build-site.mjs     ساخت سایت عمومی و پنل ادمین در site/ (fallback به آخرین نسخهٔ سالم)
+  radar-sources.json کاتالوگ‌های عمومی بیرونی که رادار هر اجرا اسکن می‌کند
   capability.json    قدرت مدل‌ها از تحقیقات قبلی (منبع حالت quick)
   providers.json     فهرست منابع؛ مدل‌های بذری هر منبع
   agents.json        کاتالوگ ایجنت‌های headless و اینکه چه چیزی را می‌پذیرند
   daily.sh           اجرای روزانه با لاگ
   diff.mjs           مقایسهٔ دو نسخه
   export-available.mjs
-  lib/               کشف، پروب، آداپترها (http / responses / kilo-cli)، امتیاز، نسخه‌دهی
+  lib/               کشف، رادار، پروب، آداپترها (http / responses / kilo-cli)، امتیاز، نسخه‌دهی
 probes/
   suites.mjs         پروب‌های T1
   hard.mjs           پروب‌های سخت T2
@@ -191,7 +222,7 @@ probes/
 ```
 
 خروجی‌های اجرا (`rank/runs/`, `rank/logs/`, `rank/state/`, `rank/available.json`,
-`probes/results/`) در `.gitignore` هستند: بازتولیدشدنی‌اند و مربوط به شبکهٔ تو.
+`probes/results/`, `site/`) در `.gitignore` هستند: بازتولیدشدنی‌اند و مربوط به شبکهٔ تو.
 تنها استثنا `RESULT.md` است: عمداً ignore نشده تا آخرین نتیجه در ریپو بماند.
 
 ---
@@ -207,6 +238,9 @@ probes/
   گرفته و در گزارش ثبت می‌شود. به‌طور پیش‌فرض کلیدها از `.env` می‌آیند.
 - هر منبعی که کلیدش را نداشته باشی، به‌جای «امتیاز صفر» به‌عنوان **مسدود** ثبت می‌شود،
   با کد خطا و دلیل.
+- در GitHub Actions کلیدها از **Repository Secrets** همان ریپو خوانده می‌شوند (نه `.env`
+  محلی). پنل ادمین سایت وضعیت هر کلید را فقط به‌صورت «موجود/ناموجود» نشان می‌دهد و
+  مقدارها هرگز در خروجی سایت، JSONها یا لاگ‌ها نوشته نمی‌شوند.
 
 ---
 

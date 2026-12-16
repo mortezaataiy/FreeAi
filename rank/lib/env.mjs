@@ -4,7 +4,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export function loadEnv(root) {
+  // CI injects secrets as environment variables; .env (when present) overrides them.
   const out = {};
+  for (const [k, v] of Object.entries(process.env)) {
+    if (v !== undefined && v !== "") out[k] = v;
+  }
   const p = join(root, ".env");
   if (!existsSync(p)) return out;
   for (const line of readFileSync(p, "utf8").split(/\r?\n/)) {
@@ -13,6 +17,15 @@ export function loadEnv(root) {
     out[m[1]] = m[2].replace(/\s+#.*$/, "").trim().replace(/^["']|["']$/g, "");
   }
   return out;
+}
+
+/** Case-insensitive lookup so TOKENHARBOR_API_KEY and tokenharbor_API_KEY both work. */
+export function envValue(env, name) {
+  if (!name) return "";
+  if (env[name]) return env[name];
+  const lower = String(name).toLowerCase();
+  const hit = Object.keys(env).find((k) => k.toLowerCase() === lower && env[k]);
+  return hit ? env[hit] : "";
 }
 
 export function readChain(path) {
@@ -54,7 +67,13 @@ export function loadChains(root, extraPaths = []) {
 
 /** @returns {{key: string, source: string|null}} */
 export function resolveKey(provider, { env, chain }) {
-  if (provider.keyEnv && env[provider.keyEnv]) return { key: env[provider.keyEnv], source: provider.keyEnv };
+  if (provider.keyEnv) {
+    const value = envValue(env, provider.keyEnv);
+    if (value) {
+      const source = env[provider.keyEnv] ? provider.keyEnv : Object.keys(env).find((k) => k.toLowerCase() === provider.keyEnv.toLowerCase());
+      return { key: value, source: source || provider.keyEnv };
+    }
+  }
   const h = host(provider.baseUrl);
   const hit = chain.find((c) => host(c.baseUrl) === h);
   if (hit) return { key: hit.token, source: `config.json:${h}` };

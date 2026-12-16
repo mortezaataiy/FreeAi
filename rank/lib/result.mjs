@@ -112,11 +112,30 @@ ${noCap.length ? `> این مدل‌ها نه T2 داشتند نه رکورد ق
 ${specialized.length ? `> فقط-ابزار (\`specialized\`، برای چت آزاد مناسب نیست): ${specialized.map((e) => `\`${e.provider}/${e.model}\``).join("، ")}\n` : ""}
 ## ۴. مسدود / تست‌نشده
 ${blocked.length ? blocked.map((e) => `- \`${e.provider}/${e.model}\` — ${e.blockedReason || e.error || "نامشخص"}`).join("\n") : "- موردی نیست."}
-
+${renderRadar(meta.radar)}
 ---
 
 اگر بررسی عمیق خواستی: \`node rank/run.mjs --mode=deep --emit\` (قدرت مدل‌ها همین‌جا اندازه‌گیری می‌شود).
 `;
+}
+
+function renderRadar(radar) {
+  if (!radar) return "";
+  const newModels = radar.newModels || [];
+  const sources = radar.sources || [];
+  const lines = ["", "## ۵. رادار مدل‌های رایگان", ""];
+  lines.push(
+    `- مدل رایگان تازه در این اجرا: ${newModels.length ? newModels.map((n) => `\`${n.provider || n.sourceId}/${n.id}\``).join("، ") : "موردی نیست"}`,
+  );
+  if (sources.length) {
+    lines.push(
+      "- کاتالوگ‌های بیرونی: " +
+        sources
+          .map((s) => `${s.label}: ${s.freeCount} رایگان از ${s.listed}${s.error ? ` (${s.error.slice(0, 60)})` : ""}`)
+          .join(" · "),
+    );
+  }
+  return lines.join("\n") + "\n";
 }
 
 export function writeRootResult({ root, ...rest }) {
