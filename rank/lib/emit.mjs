@@ -109,6 +109,7 @@ export function emitVersion({ root, runId, entries, meta, inline = false, secret
           limitPerDay: e.limitPerDay ?? null,
           limitFactor: e.limitFactor ?? null,
           limitAssumed: e.limitAssumed ?? null,
+          limitUnlimited: e.limitUnlimited ?? false,
           scoreComplete: e.scoreComplete,
           capability: e.capability ?? null,
           capabilitySource: e.capabilitySource ?? null,
@@ -172,6 +173,7 @@ function renderReport({ version, runId, meta, ranked, all }) {
   const backups = ranked.slice(1, 4);
   const blocked = all.filter((e) => e.status !== "ok");
   const pending = ranked.filter((e) => !e.scoreComplete);
+  const unlimitedProviders = Object.values(PROVIDER_INFO).filter((p) => p.limitUnlimited).map((p) => p.id);
 
   const rows = ranked
     .map(
@@ -201,14 +203,16 @@ ${best ? `${best.provider}/${best.model} — امتیاز ${best.rankScore}، پ
 ${backups.length ? backups.map((e, i) => `${i + 1}. ${e.provider}/${e.model} — ${e.rankScore}`).join("\n") : "—"}
 
 ## ۳. جدول کامل
-| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 | T2 | قدرت | سقف | سایت | محدودیت رایگان |
+| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 (پایه) | T2 | قدرت | سقف | سایت | محدودیت رایگان |
 |---|---|---|---|---|---|---|---|---|---|---|
 ${rows || "| — | — | — | — | — | — | — | — | — | — | — |"}
 
+> T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی.
 > ستون «سقف» ضریب سقف رایگان است (AGENTS.md بند ۵). «~×» یعنی سقف روزانه در آن منبع
 > اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز به کار رفته؛ «×» بدون «~» از مستندات منبع است.
 > امتیاز خام هر مدل در models.json زیر rankScoreBase است.
 
+${unlimitedProviders.length ? `> این منابع «نامشخص» نمایش داده می‌شوند ولی در امتیاز نامحدود (×1) فرض شده‌اند: ${unlimitedProviders.join("، ")}\n` : ""}
 ${ranked.some((e) => e.capabilitySource === "prior") ? "٭ قدرت از تحقیقات قبلی (rank/capability.json) آمده و در همین اجرا اندازه‌گیری نشده.\n" : ""}
 ${pending.length ? `> این مدل‌ها نه T2 دادند نه رکورد قبلی دارند؛ امتیازشان فقط بر پایهٔ سرعت/پایداری است: ${pending.map((e) => `${e.provider}/${e.model}`).join(", ")}\n` : ""}
 ## ۴. مسدود/خطا

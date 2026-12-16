@@ -58,13 +58,14 @@
       "transport": "http",
       "baseUrl": "https://api.tokenrouter.com/v1",
       "site": "https://tokenrouter.com",
-      "quota": "اعلام نشده؛ مستندات TokenRouter عدد روزانه نمی‌دهد",
+      "quota": "نامشخص",
+      "limitUnlimited": true,
       "keyEnv": "TOKENROUTER_API_KEY",
       "discover": "http",
       "freeFilter": "auto",
       "maxModels": 4,
       "minIntervalMs": 1100,
-      "seedModels": ["deepseek/deepseek-v4.1-flash-1017-free", "qwen/qwen3-coder-free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]
+      "seedModels": ["deepseek/deepseek-v4.1-flash-1017-free", "deepseek/deepseek-v4.1-flash-1214-free", "qwen/qwen3-coder-free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]
     },
     {
       "id": "orcarouter",

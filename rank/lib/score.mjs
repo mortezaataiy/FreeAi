@@ -32,14 +32,19 @@ export const ASSUMED_UNKNOWN_PER_DAY = 1000;
  * Requests per day that a provider/model really gives for free.
  * `modelLimits` (per model) wins over `limitPerDay` (per provider).
  * `limitKnown: false` means the number is the assumption above, not a document.
+ * `limitUnlimited: true` on a provider is an explicit exception (TokenRouter):
+ * the quota column still says "نامشخص", but the score gets no penalty (factor 1).
  */
 export function freeLimit(providerId, model) {
   const p = PROVIDERS[providerId];
+  if (p?.limitUnlimited === true) {
+    return { perDay: null, limitFactor: 1, limitKnown: false, unlimited: true };
+  }
   const documented = p?.modelLimits?.[model] ?? p?.limitPerDay ?? null;
   const limitKnown = Number.isFinite(documented);
   const perDay = limitKnown ? documented : ASSUMED_UNKNOWN_PER_DAY;
   const limitFactor = LIMIT_STEPS.find(([min]) => perDay >= min)[1];
-  return { perDay, limitFactor, limitKnown };
+  return { perDay, limitFactor, limitKnown, unlimited: false };
 }
 
 /**
@@ -68,10 +73,11 @@ export function rankEntries(entries, { priorModels = null } = {}) {
     e.speedNorm = round(speedNorm);
     e.capability = capability === null ? null : round(capability);
     e.capabilitySource = measured !== null ? "measured" : prior !== null ? "prior" : null;
-    const { perDay, limitFactor, limitKnown } = freeLimit(e.provider, e.model);
+    const { perDay, limitFactor, limitKnown, unlimited } = freeLimit(e.provider, e.model);
     e.limitPerDay = perDay;
     e.limitFactor = limitFactor;
-    e.limitAssumed = !limitKnown;
+    e.limitUnlimited = unlimited;
+    e.limitAssumed = !limitKnown && !unlimited;
     e.rankScoreBase = Math.round((100 * raw) / wSum);
     e.rankScore = Math.round(((100 * raw) / wSum) * limitFactor);
     e.scoreComplete = capability !== null;

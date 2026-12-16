@@ -53,6 +53,7 @@ export function renderRootResult({ mode, runId, at, entries, meta }) {
   const specialized = entries.filter((e) => e.specialized && e.status === "ok");
   const measured = entries.filter((e) => e.capabilitySource === "measured").length;
   const fromPrior = entries.filter((e) => e.capabilitySource === "prior").length;
+  const unlimitedProviders = Object.values(PROVIDER_INFO).filter((p) => p.limitUnlimited).map((p) => p.id);
 
   const capSource =
     mode === "deep"
@@ -93,15 +94,17 @@ ${best ? line(best) : "هیچ مدلی در این اجرا سالم نبود؛ 
 ${backups.length ? backups.map((e, i) => `${i + 1}. ${line(e)}`).join("\n") : "—"}
 
 ## ۳. جدول کامل
-| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 | قدرت | سقف | سایت | محدودیت رایگان |
+| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 (پایه) | قدرت | سقف | سایت | محدودیت رایگان |
 |---|---|---|---|---|---|---|---|---|---|
 ${rows || "| — | — | — | — | — | — | — | — | — | — |"}
 
+> T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی (T0 تست PONG و سرعت است؛ T2 پروب‌های سخت).
+>
 > ستون «سقف» ضریب سقف رایگان است: امتیاز در آن ضرب می‌شود تا مدلی که سقف روزانهٔ
 > کمی دارد رتبهٔ یک نگیرد. «~» یعنی سقف روزانه‌اش اعلام نشده و فرض ۱٬۰۰۰ درخواست در
 > روز اعمال شده است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در
 > AGENTS.md بند ۵ و docs/providers.md است.
-
+${unlimitedProviders.length ? `>\n> این منابع در ستون محدودیت «نامشخص» هستند ولی در امتیاز نامحدود (×1) فرض شده‌اند: ${unlimitedProviders.map((id) => "`" + id + "`").join("، ")}.\n` : ""}
 ${fromPrior ? `٭ قدرتِ این مدل‌ها از تحقیقات قبلی آمده (` + "`rank/capability.json`" + `) و در همین اجرا اندازه‌گیری نشده.\n` : ""}
 ${noCap.length ? `> این مدل‌ها نه T2 داشتند نه رکورد قبلی، پس قدرتشان در امتیاز لحاظ نشده: ${noCap
     .map((e) => `\`${e.provider}/${e.model}\``)
