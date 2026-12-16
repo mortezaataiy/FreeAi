@@ -128,6 +128,10 @@ if (prevVersionName) {
     }
     if (existsSync(join(prevDir, "radar.json"))) {
       previousRadar = JSON.parse(readFileSync(join(prevDir, "radar.json"), "utf8"));
+      for (const pr of previousRadar?.providers || []) {
+        if (!knownByProvider.has(pr.provider)) knownByProvider.set(pr.provider, new Set());
+        for (const id of pr.freeIds || []) knownByProvider.get(pr.provider).add(id);
+      }
     }
   } catch {}
 }
