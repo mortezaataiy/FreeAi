@@ -167,7 +167,8 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
   const { key, source } = resolveKey(provider, { env, chain });
   keys[provider.id] = key;
 
-  if (provider.transport !== "kilo-cli" && !key) {
+  // keyless gateways (kilo http, pollinations, local omniroute) need no token at all.
+  if (!provider.keyless && provider.transport !== "kilo-cli" && !key) {
     discovered.push({ provider: provider.id, keySource: null, models: [], source: "none", error: "کلید تنظیم نشده" });
     entries.push({
       provider: provider.id,

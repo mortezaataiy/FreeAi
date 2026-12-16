@@ -12,6 +12,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 export async function chat({
   baseUrl,
+  path = "/chat/completions",
   apiKey,
   model,
   messages,
@@ -21,7 +22,7 @@ export async function chat({
   timeoutMs = 180000,
   stream = true,
 }) {
-  const url = `${String(baseUrl).replace(/\/+$/, "")}/chat/completions`;
+  const url = `${String(baseUrl).replace(/\/+$/, "")}${path}`;
   const body = { model, messages, max_tokens: maxTokens, temperature, stream };
   if (tools) body.tools = tools;
 

@@ -12,6 +12,8 @@ const num = (x) => (Number.isFinite(x) ? x : null);
 async function httpCall({ provider, model, apiKey, prompt, maxTokens = 1024, timeoutMs = 90000, stream = false, tools }) {
   const r = await chat({
     baseUrl: provider.baseUrl,
+    // Some keyless gateways (pollinations) answer on /openai, not /chat/completions.
+    path: provider.chatPath || "/chat/completions",
     apiKey,
     model,
     messages: [{ role: "user", content: prompt }],
