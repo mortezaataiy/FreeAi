@@ -85,9 +85,8 @@ rank/versions/v001/config.json    # زنجیرهٔ آمادهٔ استفاده (
 rank/versions/v001/models.json    # همهٔ اعداد خام هر مدل
 ```
 
-پیش‌نیاز: **Node 20 یا بالاتر**. اگر مدل‌های Kilo را می‌خواهی، CLI آن هم لازم است
-(`npm i -g @kilocode/cli`)؛ اگر `kilo` روی PATH نیست، در `.env` مسیرش را بگذار:
-`KILO_CLI_PATH=...`.
+پیش‌نیاز: **Node 20 یا بالاتر**. منابع بی‌کلید (Kilo روی HTTP و Pollinations) بدون
+هیچ نصب اضافه‌ای کار می‌کنند.
 
 ---
 
@@ -134,6 +133,34 @@ node rank/diff.mjs v001..v002                                # مقایسهٔ د
 node rank/export-available.mjs                               # فایل استفاده‌محور rank/available.json
 bash rank/daily.sh                                           # اجرای کامل روزانه با لاگ
 ```
+
+### اجرای خودکار دائمی (ویندوز)
+
+یک تسک زمان‌بند ویندوز (سطح کاربر، بدون ادمین) هر ۶ ساعت `rank/daily.sh` را اجرا
+می‌کند و `RESULT.md` را با یک نسخهٔ تازه بازنویسی می‌کند:
+
+```bash
+MSYS2_ARG_CONV_EXCL='*' schtasks /Query /TN "FreeAgentsRank" /V /FO LIST   # ببین
+MSYS2_ARG_CONV_EXCL='*' schtasks /Run   /TN "FreeAgentsRank"              # الان اجرا کن
+MSYS2_ARG_CONV_EXCL='*' schtasks /Delete /TN "FreeAgentsRank" /F          # حذف کن
+```
+
+لاگ آن در `rank/logs/scheduler.log` است. اگر سیستم خاموش باشد، اجرا به اولین
+فرصت بعدی می‌افتد (تنظیم پیش‌فرض Task Scheduler).
+
+### OmniRoute (اختیاری، روتر محلی)
+
+اگر OmniRoute را نصب داری، می‌توانی دو منبع بی‌کلید (Kilo و Pollinations) را از آن
+سرو کنی و ابزار هم همان را تست کند:
+
+1. پنل `http://127.0.0.1:20128` را باز کن و حساب ادمین محلی بساز.
+   (اگر پسورد نداری: `node <omniroute>/bin/reset-password.mjs --password-stdin`.)
+2. یک node سازگار با OpenAI بساز و اتصال بی‌کلید (`allowNoCredential`) وصل کن؛
+   مدل را با `POST /api/provider-models` اضافه کن.
+3. در پنل یک API key بساز و در `.env` بگذار: `OMNIROUTE_API_KEY=...`
+4. تست: `node rank/run.mjs --provider=omniroute --mode=quick --emit`
+
+جزئیات و نتیجهٔ تست مدل‌ها: `docs/providers.md`.
 
 ---
 

@@ -15,6 +15,31 @@ export function nextVersion(versionsDir) {
 
 const pct = (n) => (n === null || n === undefined ? "—" : `${Math.round(n * 100)}%`);
 
+const PROVIDERS = JSON.parse(readFileSync(new URL("../providers.json", import.meta.url), "utf8"));
+const PROVIDER_INFO = Object.fromEntries((PROVIDERS.providers || []).map((p) => [p.id, p]));
+
+function siteCell(providerId) {
+  const site = PROVIDER_INFO[providerId]?.site;
+  if (!site) return "—";
+  try {
+    const host = new URL(site).host.replace(/^www\./, "");
+    return `[${host}](${site})`;
+  } catch {
+    return site;
+  }
+}
+
+function quotaCell(providerId) {
+  const q = PROVIDER_INFO[providerId]?.quota;
+  return q ? String(q).replace(/\|/g, "\\|") : "—";
+}
+
+// `~` means the ceiling is not published, so the factor comes from the assumed cap.
+function limitCell(e) {
+  if (e.limitFactor === null || e.limitFactor === undefined) return "—";
+  return `${e.limitAssumed ? "~" : ""}×${e.limitFactor}`;
+}
+
 function chainEntry(e, { inline, secrets }) {
   if (e.transport === "kilo-cli") {
     return {
@@ -80,6 +105,10 @@ export function emitVersion({ root, runId, entries, meta, inline = false, secret
           status: e.status,
           rank: e.rank,
           rankScore: e.rankScore,
+          rankScoreBase: e.rankScoreBase ?? null,
+          limitPerDay: e.limitPerDay ?? null,
+          limitFactor: e.limitFactor ?? null,
+          limitAssumed: e.limitAssumed ?? null,
           scoreComplete: e.scoreComplete,
           capability: e.capability ?? null,
           capabilitySource: e.capabilitySource ?? null,
@@ -146,8 +175,8 @@ function renderReport({ version, runId, meta, ranked, all }) {
 
   const rows = ranked
     .map(
-      (e) =>
-        `| ${e.rank} | ${e.provider}/${e.model} | ${e.rankScore} | ${pct(e.stability)} | ${e.latencyMs ?? "—"} | ${pct(e.t1?.total ?? null)} | ${pct(e.t2?.total ?? null)} | ${pct(e.capability)}${e.capabilitySource === "prior" ? " ٭" : ""} |`,
+      (e, i) =>
+        `| ${i + 1} | ${e.provider}/${e.model} | ${e.rankScore} | ${pct(e.stability)} | ${e.latencyMs ?? "—"} | ${pct(e.t1?.total ?? null)} | ${pct(e.t2?.total ?? null)} | ${pct(e.capability)}${e.capabilitySource === "prior" ? " ٭" : ""} | ${limitCell(e)} | ${siteCell(e.provider)} | ${quotaCell(e.provider)} |`,
     )
     .join("\n");
 
@@ -172,9 +201,13 @@ ${best ? `${best.provider}/${best.model} — امتیاز ${best.rankScore}، پ
 ${backups.length ? backups.map((e, i) => `${i + 1}. ${e.provider}/${e.model} — ${e.rankScore}`).join("\n") : "—"}
 
 ## ۳. جدول کامل
-| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 | T2 | قدرت |
-|---|---|---|---|---|---|---|---|
-${rows || "| — | — | — | — | — | — | — | — |"}
+| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 | T2 | قدرت | سقف | سایت | محدودیت رایگان |
+|---|---|---|---|---|---|---|---|---|---|---|
+${rows || "| — | — | — | — | — | — | — | — | — | — | — |"}
+
+> ستون «سقف» ضریب سقف رایگان است (AGENTS.md بند ۵). «~×» یعنی سقف روزانه در آن منبع
+> اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز به کار رفته؛ «×» بدون «~» از مستندات منبع است.
+> امتیاز خام هر مدل در models.json زیر rankScoreBase است.
 
 ${ranked.some((e) => e.capabilitySource === "prior") ? "٭ قدرت از تحقیقات قبلی (rank/capability.json) آمده و در همین اجرا اندازه‌گیری نشده.\n" : ""}
 ${pending.length ? `> این مدل‌ها نه T2 دادند نه رکورد قبلی دارند؛ امتیازشان فقط بر پایهٔ سرعت/پایداری است: ${pending.map((e) => `${e.provider}/${e.model}`).join(", ")}\n` : ""}

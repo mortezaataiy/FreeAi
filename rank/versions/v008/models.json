@@ -1,0 +1,110 @@
+{
+  "version": "v008",
+  "runId": "2026-12-13T12-38-58Z",
+  "generatedAt": "2026-12-13T12:40:53.631Z",
+  "probeVersion": "hard@3",
+  "mode": "quick",
+  "weights": {
+    "stability": 0.55,
+    "speed": 0.25,
+    "capability": 0.2
+  },
+  "entries": [
+    {
+      "provider": "pollinations",
+      "model": "openai",
+      "transport": "http",
+      "status": "ok",
+      "rank": 1,
+      "rankScore": 66,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.5,
+      "latencyMs": 232,
+      "t0Passes": "1/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.6666666666666666,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 8261,
+            "status": null,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 4051,
+            "status": null,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0,
+            "detail": "HTTP 402: {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per IP. Retry after 41s, or get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-12-13",
+            "ms": 186,
+            "status": 402,
+            "ok": false
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null
+    },
+    {
+      "provider": "pollinations",
+      "model": "openai-fast",
+      "transport": "http",
+      "status": "ok",
+      "rank": 2,
+      "rankScore": 23,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.333,
+      "latencyMs": 19153,
+      "t0Passes": "1/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.3333333333333333,
+        "probes": [
+          {
+            "id": "json",
+            "score": 0,
+            "detail": "HTTP 402: {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per IP. Retry after 11s, or get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-12-13",
+            "ms": 1849,
+            "status": 402,
+            "ok": false
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 225,
+            "status": null,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0,
+            "detail": "HTTP 402: {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per IP. Retry after 8s, or get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-12-13T",
+            "ms": 176,
+            "status": 402,
+            "ok": false
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null
+    }
+  ]
+}

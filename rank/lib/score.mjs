@@ -1,7 +1,46 @@
-// Ranking: speed + stability first, capability second.
+// Ranking: speed + stability first, capability second, free-tier ceiling as a multiplier.
+import { readFileSync } from "node:fs";
 import { priorCapability } from "./capability.mjs";
 
 export const W = { stability: 0.55, speed: 0.25, capability: 0.2 };
+
+/**
+ * The free-tier ceiling is part of the score. A model that answers well but allows
+ * only 100 requests a day is not usable as a daily driver, so its score is multiplied
+ * by a step factor. Documented in AGENTS.md §5 — change the table and the doc together.
+ */
+export const LIMIT_STEPS = [
+  [2000, 1],
+  [500, 0.85],
+  [100, 0.5],
+  [20, 0.35],
+  [0, 0.2],
+];
+
+const REG = JSON.parse(readFileSync(new URL("../providers.json", import.meta.url), "utf8"));
+const PROVIDERS = Object.fromEntries((REG.providers || []).map((p) => [p.id, p]));
+
+/**
+ * A quota that nobody published is not unlimited. Assume a generous but finite cap
+ * and score it like any other: 1,000 requests a day. It clears the 500 step, so the
+ * factor is 0.85 — the table still says the real quota is not announced, and the
+ * factor carries `~` to show it is an assumption, not a published number.
+ */
+export const ASSUMED_UNKNOWN_PER_DAY = 1000;
+
+/**
+ * Requests per day that a provider/model really gives for free.
+ * `modelLimits` (per model) wins over `limitPerDay` (per provider).
+ * `limitKnown: false` means the number is the assumption above, not a document.
+ */
+export function freeLimit(providerId, model) {
+  const p = PROVIDERS[providerId];
+  const documented = p?.modelLimits?.[model] ?? p?.limitPerDay ?? null;
+  const limitKnown = Number.isFinite(documented);
+  const perDay = limitKnown ? documented : ASSUMED_UNKNOWN_PER_DAY;
+  const limitFactor = LIMIT_STEPS.find(([min]) => perDay >= min)[1];
+  return { perDay, limitFactor, limitKnown };
+}
 
 /**
  * capability = T2 measured in this run, else the prior-research table (quick mode).
@@ -29,7 +68,12 @@ export function rankEntries(entries, { priorModels = null } = {}) {
     e.speedNorm = round(speedNorm);
     e.capability = capability === null ? null : round(capability);
     e.capabilitySource = measured !== null ? "measured" : prior !== null ? "prior" : null;
-    e.rankScore = Math.round((100 * raw) / wSum);
+    const { perDay, limitFactor, limitKnown } = freeLimit(e.provider, e.model);
+    e.limitPerDay = perDay;
+    e.limitFactor = limitFactor;
+    e.limitAssumed = !limitKnown;
+    e.rankScoreBase = Math.round((100 * raw) / wSum);
+    e.rankScore = Math.round(((100 * raw) / wSum) * limitFactor);
     e.scoreComplete = capability !== null;
     e.specialized = Boolean(e.specialized);
     // Derived from the raw attempts every time, so reused runs never show a stale reason.

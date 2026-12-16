@@ -1,0 +1,62 @@
+{
+  "version": "v010",
+  "runId": "2026-12-13T14-24-05Z",
+  "generatedAt": "2026-12-13T14:27:58.197Z",
+  "probeVersion": "hard@3",
+  "mode": "quick",
+  "weights": {
+    "stability": 0.55,
+    "speed": 0.25,
+    "capability": 0.2
+  },
+  "entries": [
+    {
+      "provider": "omniroute",
+      "model": "kilo-auto/free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 1,
+      "rankScore": 83,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.75,
+      "latencyMs": 44852,
+      "t0Passes": "1/2",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 46403,
+            "status": null,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 24100,
+            "status": null,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 43782,
+            "status": null,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null
+    }
+  ]
+}

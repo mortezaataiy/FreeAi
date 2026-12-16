@@ -66,6 +66,12 @@ T2 هم همین‌جا اندازه‌گیری شود. لازم نیست همه
 - ترتیب از بهترین به بدترین، فقط بر اساس نتیجهٔ تست واقعی؛ نظر شخصی ممنوع.
 - مدل `specialized: true` (فقط ابزار) را جدا و با برچسب بگو.
 - هر چیزی که ۴۰۱/۴۰۲/۴۲۹/کلید-ندارد/`client_not_allowed` خورده، «مسدود» است نه «بد».
+- **سقف رایگان بخشی از امتیاز است.** مدلی که خوب پاسخ می‌دهد ولی روزی ۱۰۰ درخواست
+  بیشتر نمی‌دهد، «بهترین برای استفادهٔ روزانه» نیست. این ضریب خودکار اعمال می‌شود
+  (بند ۵)؛ آن را دستی دور نزن و برای هر منبعی که سقفش را می‌دانی، `limitPerDay` یا
+  `modelLimits` را در `rank/providers.json` پر کن. مدل با سقف ناشناخته بی‌سقف حساب
+  نمی‌شود: ضریب ۰٫۸۵ (فرض ۱٬۰۰۰/روز) خودکار اعمال می‌شود و در گزارش ستون محدودیت
+  همچنان «اعلام نشده» می‌ماند (ستون سقف `~×0.85`).
 - عدد قدرتی که از تحقیقات قبلی آمده (`capabilitySource: "prior"`) را همان‌طور گزارش کن؛
   آن را به‌عنوان اندازه‌گیری امروز جا نزن.
 - اگر یک `timeout` مشکوک بود، یک بار دیگر بزن؛ شبکهٔ کاربر ممکن است قطع شده باشد.
@@ -111,7 +117,7 @@ rank/providers.json ──▶ discover ──▶ rank/runs/<runId>/discovered.js
 ## ۵) امتیاز
 
 ```
-rankScore = 100 × (0.55 × stability + 0.25 × speedNorm + 0.20 × t2)
+rankScore = 100 × (0.55 × stability + 0.25 × speedNorm + 0.20 × t2) × limitFactor
 ```
 
 - `stability` = میانگین نرخ موفقیت T0/T1 (۰..۱)
@@ -119,8 +125,34 @@ rankScore = 100 × (0.55 × stability + 0.25 × speedNorm + 0.20 × t2)
 - `قدرت` = میانگین امتیاز پروب‌های سخت: در `--mode=deep` اندازه‌گیریِ همین اجرا و در
   `--mode=quick` از `rank/capability.json` (با تاریخ و نسخهٔ پروب). منبعش در
   `capabilitySource` ثبت می‌شود: `measured` | `prior` | `null`.
-- اگر نه T2 بود نه رکورد قبلی: `100 × (0.75 × stability + 0.25 × speedNorm)` و `scoreComplete: false`
+- اگر نه T2 بود نه رکورد قبلی: `100 × (0.75 × stability + 0.25 × speedNorm) × limitFactor` و `scoreComplete: false`
 - مرتب‌سازی: `rankScore` نزولی → `stability` نزولی → latency صعودی
+
+**`limitFactor` — ضریب سقف رایگان (اجباری):** از `rank/providers.json` می‌آید:
+`modelLimits["<model>"]` (سقف همان مدل) و اگر نبود `limitPerDay` (سقف منبع).
+تعداد درخواست روزانهٔ واقعی، پله‌ای به ضریب تبدیل می‌شود:
+
+| درخواست رایگان در روز | ضریب |
+|---|---|
+| ≥ ۲٬۰۰۰ | ۱٫۰۰ |
+| ≥ ۵۰۰ | ۰٫۸۵ |
+| ≥ ۱۰۰ | ۰٫۵۰ |
+| ≥ ۲۰ | ۰٫۳۵ |
+| < ۲۰ | ۰٫۲۰ |
+| نامشخص (اعلام‌نشده) | ۰٫۸۵ — با فرض ۱٬۰۰۰ درخواست در روز؛ در جدول `~×0.85` |
+
+**«اعلام نشده» یعنی ناشناخته، نه بی‌نهایت.** بیشتر سرویس‌های دروازه‌ای سقف روزانه را
+منتشر نمی‌کنند، پس نمی‌شود آن را نامحدود حساب کرد. برای همین وقتی نه `limitPerDay`
+هست و نه `modelLimits`، عدد فرضی ۱٬۰۰۰ در روز (`ASSUMED_UNKNOWN_PER_DAY` در
+`rank/lib/score.mjs`) به کار می‌رود. در جدول، ستون «محدودیت رایگان» همان
+«اعلام نشده» را می‌نویسد و ستون «سقف» ضریب را با `~` نشان می‌دهد تا معلوم باشد
+تخمین است. اول جست‌وجو کن؛ اگر عدد مستند پیدا شد، `limitPerDay` را بگذار تا `~` برداشته شود.
+
+مثال ثبت‌شده (۲۰۲۶-۱۲-۱۶): `pollinations/openai` با پایداری ۱۰۰٪ و قدرت ۹۸٪ امتیاز
+۹۸٪ گرفت و رتبهٔ یک شد، ولی لایهٔ بی‌کلیدش روزی ۱۰۰ پاسخ برای هر IP می‌دهد؛
+با ضریب ۰٫۵۰ امتیازش ۴۹٪ شد. **این اشتباه را تکرار نکن:** کیفیت و سرعت بدون سقف
+کافی، «بهترین» نمی‌سازد. عدد خام در `models.json` زیر `rankScoreBase` می‌ماند تا
+هر دو عدد قابل بازبینی باشد.
 
 ---
 
@@ -156,6 +188,17 @@ node rank/export-available.mjs --from=<runId>   # فایل استفاده‌مح
 bash rank/daily.sh                              # اجرای کامل روزانه (T0+T1+T2) با لاگ
 ```
 
+### زمان‌بند دائمی ویندوز
+
+`rank/schedule.cmd` پوستهٔ اجرای `rank/daily.sh` برای Task Scheduler است
+(لاگ: `rank/logs/scheduler.log`). تسک ساخته شده و هر ۶ ساعت اجرا می‌شود:
+
+```bash
+MSYS2_ARG_CONV_EXCL='*' schtasks /Create /TN "FreeAgentsRank" /TR "C:\\...\\rank\\schedule.cmd" /SC HOURLY /MO 6 /F
+MSYS2_ARG_CONV_EXCL='*' schtasks /Query /TN "FreeAgentsRank" /V /FO LIST
+MSYS2_ARG_CONV_EXCL='*' schtasks /Delete /TN "FreeAgentsRank" /F
+```
+
 اگر پروکسی سیستم ناپایدار است، دستورهای شبکه را بدون پروکسی بزن:
 
 ```bash
@@ -167,23 +210,34 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy \
 
 ---
 
-## ۸) منابع (آخرین وضعیت ثبت‌شده: ۲۰۲۶-۱۲-۰۷)
+## ۸) منابع (آخرین وضعیت ثبت‌شده: ۲۰۲۶-۱۲-۱۳)
 
 وضعیت هر منبع در `rank/providers.json` و `rank/agents.json` نگه‌داری می‌شود؛ جزئیات
 کلیدها در `docs/providers.md`.
 
 | منبع | نوع اتصال | وضعیت |
 |---|---|---|
-| Kilo | `kilo-cli` (`kilo run --format json -m kilo/<model>`) | سالم و keyless؛ هر فراخوانی ۲۰–۴۵s |
+| Kilo | HTTP keyless (`https://api.kilo.ai/api/gateway`) | سالم؛ CLI در مسیر با فاصله می‌شکند، پس HTTP |
+| Pollinations | HTTP keyless (`https://text.pollinations.ai/openai`) | سالم؛ کیفیت پایین ولی پاسخ می‌دهد |
+| OmniRoute (محلی) | HTTP `http://127.0.0.1:20128/v1` + `OMNIROUTE_API_KEY` | سالم؛ دو upstream بی‌کلید (Kilo, Pollinations) وصل است |
 | Token Harbor | HTTP `/chat/completions` | سالم و سریع‌ترین منبع HTTP (۳/۳ موفق) |
 | TokenRouter | HTTP | سالم |
 | OrcaRouter | HTTP | کلید معتبر، مدل‌های free → `429 free_rate_limited` |
 | MiaRouter | HTTP | ناپایدار: بیشتر مدل‌ها ۴۰۰/۵۰۲/۵۰۳ یا hang |
-| Xingchi API | Responses API از طریق `codex-cli` | فقط Responses و فقط کلاینت‌های whitelist (`client_not_allowed`) |
+| Xingchi API | غیرفعال | `codex exec` (headless) → `403 permission_error`؛ فقط کلاینت تعاملی |
 | Mistral | HTTP | `/models` سالم، completion → `402` (اعتبار صفر) |
+| Z.ai | HTTP | سالم؛ فقط مدل‌های flash رایگان (`glm-4.5-flash`، `glm-4.7-flash`، `glm-4.6v-flash`)؛ بقیه `429` کد 1113 |
+| Google AI Studio | HTTP | سالم؛ `gemini-2.5-flash`، `gemini-2.5-flash-lite`، `gemini-3.5-flash-lite` (کلید در `.env`) |
 
-مسیر باینری Kilo مخصوص هر دستگاه است و در ریپو ذخیره نمی‌شود:
-`KILO_CLI_PATH` (از `.env`) یا `kilo` روی PATH.
+جایگزین‌هایی که بدون لاگین تست شدند: OVHcloud (connect timeout از این شبکه)، AI Horde
+(ناپایدار)، MiniMax/GLM/DeepSeek رسمی (بدون کلید endpoint رایگان ندارند).
+
+OmniRoute 3.8.55 فعال است: حساب ادمین محلی ساخته شد، دو node سازگار با OpenAI
+(Kilo و Pollinations) با اتصال بی‌کلید وصل شد و یک API key محلی در `.env`
+(`OMNIROUTE_API_KEY`) ثبت شد. مدل‌های `kilo-auto/free` و `openai` روی آن `PONG`
+برگرداندند. مدل‌های `oc/*` و `aug/*` و `ddgw/*` و `cfp/*` (Cloudflare Playground؛ `503` چون
+Playwright می‌خواهد) در کاتالوگش مرده‌اند. دستور تست:
+`node rank/run.mjs --provider=omniroute --mode=quick --emit`. جزئیات: `docs/providers.md`.
 
 ---
 
@@ -193,7 +247,10 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy \
   فقط در `rank/agents.json` با `excluded: true` و دلیل نگه داشته می‌شوند.
 - مدل tools-only با `specialized: true` جدا می‌ماند و در زنجیرهٔ اصلی نمی‌آید.
 - `config.json` کاربر فقط خوانده می‌شود؛ سیستم هیچ فایل کانفیگ کاربر را بازنویسی نمی‌کند.
-- اولویت همیشه سرعت و پایداری است، بعد قدرت مدل. تغییر این اولویت بدون هماهنگی ممنوع.
+- اولویت همیشه سرعت و پایداری است، بعد قدرت مدل، و در آخر سقف استفادهٔ رایگان
+  به‌عنوان ضریب جریمه. تغییر این اولویت بدون هماهنگی ممنوع.
+- هیچ مدلی فقط به‌خاطر کیفیت بالا رتبهٔ یک نمی‌گیرد اگر سقف روزانه‌اش برای استفادهٔ
+  روزانه کافی نباشد (`limitFactor` در بند ۵).
 
 ---
 
@@ -236,6 +293,11 @@ kilo-cli  → kilo-cli         → kilo (فقط)
 - **`kilo` پیدا نمی‌شود:** `npm i -g @kilocode/cli` یا `KILO_CLI_PATH` در `.env`.
 - **نتیجه عجیب و متناقض با اجرای قبل:** شبکهٔ کاربر بین دو درخواست قطع/وصل می‌شود؛
   نتیجهٔ `timeout` را به حساب بدبودن مدل نگذار.
+- **مدل خوبی رتبهٔ یک شد ولی عملاً نمی‌شود استفاده کرد:** سقف روزانه‌اش را در
+  `rank/providers.json` ثبت نکردی. `limitPerDay`/`modelLimits` را پر کن و
+  `node rank/run.mjs --emit-only --emit` بزن؛ امتیاز اصلاح می‌شود (تست شبکه لازم نیست).
+- **همهٔ منابع «اعلام نشده» ضریب `~×0.85` گرفتند:** این عمدی است (فرض ۱٬۰۰۰/روز).
+  هر منبعی که عدد مستند دارد را پر کن تا ضریب واقعی‌اش جای فرض را بگیرد.
 
 ---
 

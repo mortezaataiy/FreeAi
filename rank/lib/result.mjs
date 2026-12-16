@@ -1,9 +1,35 @@
 // Root RESULT.md: the human-facing "latest answer", rewritten by every run.
 // Versioned history stays in rank/versions/vNNN/; this file is a moving pointer.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const pct = (n) => (n === null || n === undefined ? "—" : `${Math.round(n * 100)}%`);
+
+// Provider-level site + free-tier limit come from rank/providers.json.
+const PROVIDERS = JSON.parse(readFileSync(new URL("../providers.json", import.meta.url), "utf8"));
+const PROVIDER_INFO = Object.fromEntries((PROVIDERS.providers || []).map((p) => [p.id, p]));
+
+function siteCell(providerId) {
+  const site = PROVIDER_INFO[providerId]?.site;
+  if (!site) return "—";
+  try {
+    const host = new URL(site).host.replace(/^www\./, "");
+    return `[${host}](${site})`;
+  } catch {
+    return site;
+  }
+}
+
+function quotaCell(providerId) {
+  const q = PROVIDER_INFO[providerId]?.quota;
+  return q ? String(q).replace(/\|/g, "\\|") : "—";
+}
+
+// `~` means the ceiling is not published, so the factor comes from the assumed cap.
+function limitCell(e) {
+  if (e.limitFactor === null || e.limitFactor === undefined) return "—";
+  return `${e.limitAssumed ? "~" : ""}×${e.limitFactor}`;
+}
 
 const MODE_LABEL = {
   quick: "بررسی کن (سریع)",
@@ -39,8 +65,8 @@ export function renderRootResult({ mode, runId, at, entries, meta }) {
 
   const rows = ranked
     .map(
-      (e) =>
-        `| ${e.rank} | \`${e.provider}/${e.model}\` | ${e.rankScore} | ${pct(e.stability)} | ${e.latencyMs ?? "—"} | ${pct(e.t1?.total ?? null)} | ${pct(e.capability)}${e.capabilitySource === "prior" ? " ٭" : ""} |`,
+      (e, i) =>
+        `| ${i + 1} | \`${e.provider}/${e.model}\` | ${e.rankScore} | ${pct(e.stability)} | ${e.latencyMs ?? "—"} | ${pct(e.t1?.total ?? null)} | ${pct(e.capability)}${e.capabilitySource === "prior" ? " ٭" : ""} | ${limitCell(e)} | ${siteCell(e.provider)} | ${quotaCell(e.provider)} |`,
     )
     .join("\n");
 
@@ -67,9 +93,14 @@ ${best ? line(best) : "هیچ مدلی در این اجرا سالم نبود؛ 
 ${backups.length ? backups.map((e, i) => `${i + 1}. ${line(e)}`).join("\n") : "—"}
 
 ## ۳. جدول کامل
-| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 | قدرت |
-|---|---|---|---|---|---|---|
-${rows || "| — | — | — | — | — | — | — |"}
+| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 | قدرت | سقف | سایت | محدودیت رایگان |
+|---|---|---|---|---|---|---|---|---|---|
+${rows || "| — | — | — | — | — | — | — | — | — | — |"}
+
+> ستون «سقف» ضریب سقف رایگان است: امتیاز در آن ضرب می‌شود تا مدلی که سقف روزانهٔ
+> کمی دارد رتبهٔ یک نگیرد. «~» یعنی سقف روزانه‌اش اعلام نشده و فرض ۱٬۰۰۰ درخواست در
+> روز اعمال شده است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در
+> AGENTS.md بند ۵ و docs/providers.md است.
 
 ${fromPrior ? `٭ قدرتِ این مدل‌ها از تحقیقات قبلی آمده (` + "`rank/capability.json`" + `) و در همین اجرا اندازه‌گیری نشده.\n` : ""}
 ${noCap.length ? `> این مدل‌ها نه T2 داشتند نه رکورد قبلی، پس قدرتشان در امتیاز لحاظ نشده: ${noCap

@@ -1,0 +1,221 @@
+[
+  {
+    "kind": "model",
+    "id": "omniroute/kilo-auto/free",
+    "name": "kilo-auto/free",
+    "provider": "omniroute",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "http://127.0.0.1:20128/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "OMNIROUTE_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST http://127.0.0.1:20128/v1/chat/completions (model=kilo-auto/free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST http://127.0.0.1:20128/v1/chat/completions (model=kilo-auto/free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST http://127.0.0.1:20128/v1/chat/completions (model=kilo-auto/free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST http://127.0.0.1:20128/v1/chat/completions (model=kilo-auto/free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 1,
+      "rankScore": 83,
+      "stability": 0.75,
+      "latencyMs": 44852,
+      "t0": "1/2",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:opencode",
+    "name": "OpenCode CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": true,
+    "version": "opencode v2.4.5",
+    "accepts": [
+      "openai-chat",
+      "openai-responses"
+    ],
+    "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+    "binary": "opencode",
+    "configPath": "opencode.json",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:kilo",
+    "name": "Kilo CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": true,
+    "version": "7.8.40",
+    "accepts": [
+      "kilo-cli"
+    ],
+    "runCommand": "kilo run --format json -m kilo/<model> \"<prompt>\"",
+    "binary": "kilo",
+    "configPath": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:codex",
+    "name": "Codex CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": true,
+    "version": "codex-cli 0.174.0",
+    "accepts": [
+      "openai-responses"
+    ],
+    "runCommand": "codex exec --model <model> \"<prompt>\"",
+    "binary": "codex",
+    "configPath": "~/.codex/config.toml",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:zcode",
+    "name": "ZCode CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "'zcode' is not recognized as an internal or external command",
+    "accepts": [
+      "openai-chat"
+    ],
+    "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+    "binary": "zcode",
+    "configPath": "~/.zcode/v2/provider_config.json",
+    "notes": "مخزن رسمی zai-org/ZCode فقط build از سورس دارد (pnpm)؛ بستهٔ npm با نام zcode-app-cli غیررسمی است و نصبش با شبکهٔ ناپایدار شکست خورد. تا نصب شدن، در تست‌ها استفاده نمی‌شود.",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:claude-code",
+    "name": "Claude Code",
+    "headless": true,
+    "scriptable": true,
+    "available": true,
+    "version": "2.1.337 (Claude Code)",
+    "accepts": [
+      "anthropic-messages"
+    ],
+    "runCommand": "ANTHROPIC_BASE_URL=<baseUrl> ANTHROPIC_AUTH_TOKEN=<key> claude -p \"<prompt>\" --model <model>",
+    "binary": "claude",
+    "configPath": "~/.claude/settings.json",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:aider",
+    "name": "Aider",
+    "headless": true,
+    "scriptable": true,
+    "available": true,
+    "version": "aider 0.86.2",
+    "accepts": [
+      "openai-chat"
+    ],
+    "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+    "binary": "aider",
+    "configPath": "~/.aider.conf.yml",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:crush",
+    "name": "Crush",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "'crush' is not recognized as an internal or external command",
+    "accepts": [
+      "openai-chat"
+    ],
+    "runCommand": "crush run \"<prompt>\"",
+    "binary": "crush",
+    "configPath": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-13T14-24-05Z",
+    "verifiedAt": "2026-12-13T14:27:58.197Z"
+  }
+]
