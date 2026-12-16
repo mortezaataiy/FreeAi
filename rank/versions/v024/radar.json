@@ -1,0 +1,782 @@
+{
+  "version": "v024",
+  "runId": "2026-12-16T15-21-04Z",
+  "generatedAt": "2026-12-16T15:30:16.156Z",
+  "previousVersion": "v023",
+  "providers": [
+    {
+      "provider": "kilo",
+      "keySource": null,
+      "source": "api",
+      "status": 200,
+      "listed": 456,
+      "freeCount": 17,
+      "freeIds": [
+        "kilo-auto/free",
+        "upstage/solar-mini-4-5-free",
+        "scaledown/toolcall-fast:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "openrouter/free",
+        "quiverai/arrow-2.5",
+        "recursive/flint-v1.1",
+        "subquadratic/subq-savant-1.4",
+        "scaledown/toolcall",
+        "stealth/glyph-cluster"
+      ],
+      "newIds": [
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free",
+        "quiverai/arrow-2.5",
+        "recursive/flint-v1.1",
+        "subquadratic/subq-savant-1.4",
+        "scaledown/toolcall",
+        "stealth/glyph-cluster"
+      ],
+      "tested": [
+        "z-ai/glm-5.3:free",
+        "~z-ai/glm-latest:free",
+        "quiverai/arrow-2.5",
+        "scaledown/toolcall"
+      ],
+      "error": null
+    },
+    {
+      "provider": "tokenharbor",
+      "keySource": "tokenharbor_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 99,
+      "freeCount": 4,
+      "freeIds": [
+        "mimo-v2.5:free",
+        "deepseek-v4-flash:free",
+        "deepseek-v4.1-flash:free",
+        "mimo-v2.6-flash:free"
+      ],
+      "newIds": [],
+      "tested": [
+        "mimo-v2.6-flash:free",
+        "deepseek-v4-flash:free",
+        "deepseek-v4.1-flash:free",
+        "mimo-v2.5:free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "tokenrouter",
+      "keySource": "TOKENROUTER_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 155,
+      "freeCount": 4,
+      "freeIds": [
+        "z-ai/glm-5.3-flash-free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "deepseek/deepseek-v4.1-flash-1017-free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "newIds": [],
+      "tested": [
+        "z-ai/glm-5.3-flash-free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "deepseek/deepseek-v4.1-flash-1017-free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "orcarouter",
+      "keySource": "ORCAROUTER_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 180,
+      "freeCount": 3,
+      "freeIds": [
+        "orcarouter/free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "z-ai/glm-5.3-flash-free"
+      ],
+      "newIds": [],
+      "tested": [
+        "z-ai/glm-5.3-flash-free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "orcarouter/free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "miarouter",
+      "keySource": "MIAROUTER_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 10,
+      "freeCount": 10,
+      "freeIds": [
+        "gpt-6-luna",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "gpt-6.3-astra",
+        "kimi-k3",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4.1-flash-1017-uncensored",
+        "Matilda-Noxious-II"
+      ],
+      "newIds": [
+        "claude-sonnet-5-5",
+        "kimi-k3",
+        "deepseek-v4.1-flash-1017-uncensored",
+        "Matilda-Noxious-II"
+      ],
+      "tested": [
+        "deepseek-v4.1-flash-1017-uncensored",
+        "claude-sonnet-5-5",
+        "kimi-k3"
+      ],
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "keySource": "MISTRAL_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 36,
+      "freeCount": 36,
+      "freeIds": [
+        "codestral-2508",
+        "codestral-latest",
+        "mistral-code-latest",
+        "mistral-code-fim-latest",
+        "ministral-14b-2512",
+        "ministral-14b-latest",
+        "ministral-3b-2512",
+        "ministral-3b-latest",
+        "ministral-8b-2512",
+        "ministral-8b-latest",
+        "mistral-medium-latest",
+        "mistral-medium",
+        "mistral-medium-3-5",
+        "mistral-medium-3.5",
+        "mistral-medium-3",
+        "mistral-medium-2604",
+        "mistral-vibe-cli-latest",
+        "mistral-vibe-cli-with-tools",
+        "magistral-medium-latest",
+        "mistral-small-2603",
+        "mistral-small-latest",
+        "mistral-vibe-cli-fast",
+        "magistral-small-latest",
+        "voxtral-small-2507",
+        "voxtral-small-latest",
+        "voxtral-mini-2602",
+        "voxtral-mini-latest",
+        "voxtral-mini-transcribe-3",
+        "voxtral-mini-transcribe-3-0",
+        "voxtral-mini-transcribe-realtime-2602",
+        "voxtral-mini-realtime-2602",
+        "voxtral-mini-realtime-latest",
+        "voxtral-mini-transcribe-realtime-3",
+        "voxtral-mini-transcribe-realtime-3-0",
+        "voxtral-small-transcribe-3",
+        "voxtral-small-transcribe-3-0"
+      ],
+      "newIds": [
+        "codestral-latest",
+        "mistral-code-latest",
+        "mistral-code-fim-latest",
+        "ministral-14b-2512",
+        "ministral-14b-latest",
+        "ministral-3b-2512",
+        "ministral-3b-latest",
+        "ministral-8b-2512",
+        "ministral-8b-latest",
+        "mistral-medium-latest",
+        "mistral-medium-3-5",
+        "mistral-medium-3.5",
+        "mistral-medium-3",
+        "mistral-medium-2604",
+        "mistral-vibe-cli-latest",
+        "mistral-vibe-cli-with-tools",
+        "magistral-medium-latest",
+        "mistral-small-2603",
+        "mistral-vibe-cli-fast",
+        "magistral-small-latest",
+        "voxtral-small-2507",
+        "voxtral-small-latest",
+        "voxtral-mini-2602",
+        "voxtral-mini-latest",
+        "voxtral-mini-transcribe-3",
+        "voxtral-mini-transcribe-3-0",
+        "voxtral-mini-transcribe-realtime-2602",
+        "voxtral-mini-realtime-2602",
+        "voxtral-mini-realtime-latest",
+        "voxtral-mini-transcribe-realtime-3",
+        "voxtral-mini-transcribe-realtime-3-0",
+        "voxtral-small-transcribe-3",
+        "voxtral-small-transcribe-3-0"
+      ],
+      "tested": [
+        "codestral-latest"
+      ],
+      "error": null
+    },
+    {
+      "provider": "zai",
+      "keySource": "ZAI_API_KEY",
+      "source": "seed",
+      "status": null,
+      "listed": 0,
+      "freeCount": 3,
+      "freeIds": [
+        "glm-4.7-flash",
+        "glm-4.5-flash",
+        "glm-4.6v-flash"
+      ],
+      "newIds": [],
+      "tested": [
+        "glm-4.7-flash",
+        "glm-4.5-flash",
+        "glm-4.6v-flash"
+      ],
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "keySource": "GEMINI_API_KEY",
+      "source": "seed",
+      "status": null,
+      "listed": 0,
+      "freeCount": 4,
+      "freeIds": [
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
+        "gemma-4-31b-it"
+      ],
+      "newIds": [],
+      "tested": [
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash-lite",
+        "gemma-4-31b-it"
+      ],
+      "error": null
+    },
+    {
+      "provider": "pollinations",
+      "keySource": null,
+      "source": "seed",
+      "status": 200,
+      "listed": 0,
+      "freeCount": 2,
+      "freeIds": [
+        "openai",
+        "openai-fast"
+      ],
+      "newIds": [],
+      "tested": [
+        "openai",
+        "openai-fast"
+      ],
+      "error": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "openrouter",
+      "label": "OpenRouter (public catalogue)",
+      "url": "https://openrouter.ai/api/v1/models",
+      "site": "https://openrouter.ai",
+      "type": "openrouter",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "keyUrl": "https://openrouter.ai/keys",
+      "hasKey": false,
+      "listed": 459,
+      "freeCount": 14,
+      "freeIds": [
+        "scaledown/toolcall-fast:free",
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "openrouter/free"
+      ],
+      "newIds": [
+        "scaledown/toolcall-fast:free",
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "openrouter/free"
+      ],
+      "baseline": false,
+      "status": 200,
+      "error": null,
+      "scannedAt": "2026-12-16T15:21:05.117Z"
+    },
+    {
+      "id": "llm7",
+      "label": "LLM7.io (public catalogue)",
+      "url": "https://api.llm7.io/v1/models",
+      "site": "https://llm7.io",
+      "type": "openai",
+      "keyEnv": "LLM7_API_KEY",
+      "keyUrl": "https://llm7.io",
+      "hasKey": false,
+      "listed": 80,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "baseline": false,
+      "status": 200,
+      "error": null,
+      "scannedAt": "2026-12-16T15:21:05.637Z"
+    }
+  ],
+  "newModels": [
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "~z-ai/glm-latest:free",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "z-ai/glm-5.3:free",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "quiverai/arrow-2.5",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "recursive/flint-v1.1",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "subquadratic/subq-savant-1.4",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "scaledown/toolcall",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "kilo",
+      "id": "stealth/glyph-cluster",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "miarouter",
+      "id": "claude-sonnet-5-5",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "miarouter",
+      "id": "kimi-k3",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "miarouter",
+      "id": "deepseek-v4.1-flash-1017-uncensored",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "miarouter",
+      "id": "Matilda-Noxious-II",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "codestral-latest",
+      "tested": true,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-code-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-code-fim-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "ministral-14b-2512",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "ministral-14b-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "ministral-3b-2512",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "ministral-3b-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "ministral-8b-2512",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "ministral-8b-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-medium-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-medium-3-5",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-medium-3.5",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-medium-3",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-medium-2604",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-vibe-cli-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-vibe-cli-with-tools",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "magistral-medium-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-small-2603",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "mistral-vibe-cli-fast",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "magistral-small-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-small-2507",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-small-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-2602",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-transcribe-3",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-transcribe-3-0",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-transcribe-realtime-2602",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-realtime-2602",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-realtime-latest",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-transcribe-realtime-3",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-mini-transcribe-realtime-3-0",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-small-transcribe-3",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "provider",
+      "provider": "mistral",
+      "id": "voxtral-small-transcribe-3-0",
+      "tested": false,
+      "keyEnv": null
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "scaledown/toolcall-fast:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "~recursive/flint-latest:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "recursive/flint-v1.1:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "scaledown/toolcall:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "liquid/lfm-3-1.7b:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "~z-ai/glm-latest:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "z-ai/glm-5.3:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "google/gemma-4-31b-it:free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    },
+    {
+      "origin": "catalog",
+      "sourceId": "openrouter",
+      "sourceLabel": "OpenRouter (public catalogue)",
+      "id": "openrouter/free",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "hasKey": false
+    }
+  ]
+}
