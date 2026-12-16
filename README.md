@@ -225,3 +225,13 @@ probes/
 ## مجوز
 
 MIT — استفاده و تغییرش آزاد است.
+
+---
+
+## Freebuff CLI headless
+
+نسخهٔ اصلاح‌شدهٔ Freebuff CLI با حالت headless و مدیریت سشن (بدون تغییر در
+درخواست‌های سرور) در پوشهٔ [`freebuff-main/`](freebuff-main/HEADLESS.md) است.
+منبع اصلی: [CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff).
+اهداف، دستور استفاده، تغییرات و کارهای مانده در
+[`freebuff-main/HEADLESS.md`](freebuff-main/HEADLESS.md) آمده است.
