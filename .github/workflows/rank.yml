@@ -35,9 +35,10 @@ jobs:
   radar:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     env:
       # Active providers
       TOKENROUTER_API_KEY: ${{ secrets.TOKENROUTER_API_KEY }}
@@ -155,6 +156,20 @@ jobs:
         with:
           path: site
 
+  # Separate job so the artifact is indexed before deploy; if deploy fails,
+  # "Re-run failed jobs" retries only this job without re-running the benchmark.
+  deploy:
+    needs: radar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
