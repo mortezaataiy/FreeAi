@@ -1,0 +1,2564 @@
+[
+  {
+    "kind": "model",
+    "id": "tokenrouter/deepseek/deepseek-v4.1-flash-1017-free",
+    "name": "deepseek/deepseek-v4.1-flash-1017-free",
+    "provider": "tokenrouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.tokenrouter.com/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "TOKENROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1017-free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1017-free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1017-free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1017-free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 1,
+      "rankScore": 69,
+      "stability": 1,
+      "latencyMs": 1971,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": true
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenrouter/deepseek/deepseek-v4.1-flash-1214-free",
+    "name": "deepseek/deepseek-v4.1-flash-1214-free",
+    "provider": "tokenrouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.tokenrouter.com/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "TOKENROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 2,
+      "rankScore": 69,
+      "stability": 1,
+      "latencyMs": 21195,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenharbor/deepseek-v4.1-flash:free",
+    "name": "deepseek-v4.1-flash:free",
+    "provider": "tokenharbor",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://tokenharbor.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "tokenharbor_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4.1-flash:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4.1-flash:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4.1-flash:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4.1-flash:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 3,
+      "rankScore": 65,
+      "stability": 1,
+      "latencyMs": 1518,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": true
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenharbor/mimo-v2.5:free",
+    "name": "mimo-v2.5:free",
+    "provider": "tokenharbor",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://tokenharbor.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "tokenharbor_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.5:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.5:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.5:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.5:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 4,
+      "rankScore": 64,
+      "stability": 1,
+      "latencyMs": 2312,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": true
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "gemini/gemini-3.5-flash-lite",
+    "name": "gemini-3.5-flash-lite",
+    "provider": "gemini",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "GEMINI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-3.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-3.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-3.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-3.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 5,
+      "rankScore": 63,
+      "stability": 1,
+      "latencyMs": 534,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "orcarouter/deepseek/deepseek-v4.1-flash-1214-free",
+    "name": "deepseek/deepseek-v4.1-flash-1214-free",
+    "provider": "orcarouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.orcarouter.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "ORCAROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=deepseek/deepseek-v4.1-flash-1214-free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 6,
+      "rankScore": 61,
+      "stability": 1,
+      "latencyMs": 864,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenharbor/deepseek-v4-flash:free",
+    "name": "deepseek-v4-flash:free",
+    "provider": "tokenharbor",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://tokenharbor.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "tokenharbor_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4-flash:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4-flash:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4-flash:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=deepseek-v4-flash:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 7,
+      "rankScore": 60,
+      "stability": 1,
+      "latencyMs": 1792,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenharbor/mimo-v2.6-flash:free",
+    "name": "mimo-v2.6-flash:free",
+    "provider": "tokenharbor",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://tokenharbor.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "tokenharbor_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.6-flash:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.6-flash:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.6-flash:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://tokenharbor.ai/v1/chat/completions (model=mimo-v2.6-flash:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 8,
+      "rankScore": 59,
+      "stability": 1,
+      "latencyMs": 2457,
+      "t0": "3/3",
+      "t1": 0.9,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "pollinations/openai",
+    "name": "openai",
+    "provider": "pollinations",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://text.pollinations.ai",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": null
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 9,
+      "rankScore": 40,
+      "stability": 1,
+      "latencyMs": 255,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "gemini/gemini-2.5-flash-lite",
+    "name": "gemini-2.5-flash-lite",
+    "provider": "gemini",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "GEMINI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash-lite, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 10,
+      "rankScore": 36,
+      "stability": 0.167,
+      "latencyMs": 91,
+      "t0": "1/3",
+      "t1": 0,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "pollinations/openai-fast",
+    "name": "openai-fast",
+    "provider": "pollinations",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://text.pollinations.ai",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": null
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai-fast, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai-fast, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai-fast, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://text.pollinations.ai/chat/completions (model=openai-fast, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 11,
+      "rankScore": 33,
+      "stability": 0.833,
+      "latencyMs": 304,
+      "t0": "3/3",
+      "t1": 0.6666666666666666,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "gemini/gemini-2.5-flash",
+    "name": "gemini-2.5-flash",
+    "provider": "gemini",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "GEMINI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemini-2.5-flash, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": true,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 15,
+      "rankScore": 26,
+      "stability": 1,
+      "latencyMs": 555,
+      "t0": "3/3",
+      "t1": 1,
+      "t2": null,
+      "complete": false
+    },
+    "available": true,
+    "status": "ok",
+    "blocked": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "provider": "tokenrouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.tokenrouter.com/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "TOKENROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 12,
+      "rankScore": 31,
+      "stability": 0,
+      "latencyMs": 75,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "403 — دسترسی ممنوع",
+      "reason": "HTTP 403: {\"error\":{\"message\":\"Insufficient balance. (request id: 20261217054937884190517Vzx0rlaV)\",\"type\":\"api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"},\"id\":459300,\"message\":\"Your account quota is running low ($0.00), Please recharge to continue using the se | HTTP 403: {\"error\":{\"messag"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "orcarouter/orcarouter/free",
+    "name": "orcarouter/free",
+    "provider": "orcarouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.orcarouter.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "ORCAROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=orcarouter/free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=orcarouter/free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=orcarouter/free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=orcarouter/free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 13,
+      "rankScore": 27,
+      "stability": 0,
+      "latencyMs": 53,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "402 — نیاز به اعتبار/پرداخت",
+      "reason": "HTTP 402: {\"error\":{\"code\":\"free_quota_exhausted\",\"message\":\"your orcarouter/free allowance is used up — top up your balance and call a specific model with wallet billing to keep going https://www.orcarouter.ai/console/billing?ref=err_free_used#add-credits (request id:  | HTTP 402: {\"error\":{\"code\":"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "kilo/~z-ai/glm-latest:free",
+    "name": "~z-ai/glm-latest:free",
+    "provider": "kilo",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": null
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=~z-ai/glm-latest:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=~z-ai/glm-latest:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=~z-ai/glm-latest:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=~z-ai/glm-latest:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 14,
+      "rankScore": 27,
+      "stability": 0,
+      "latencyMs": 106,
+      "t0": "0/1",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "401 — کلید نامعتبر/غیرمجاز",
+      "reason": "HTTP 401: {\"error\":{\"code\":\"PAID_MODEL_AUTH_REQUIRED\",\"message\":\"You need to sign in to use this model.\"},\"error_type\":\"paid_model_auth_required\"}"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "gemini/gemma-4-31b-it",
+    "name": "gemma-4-31b-it",
+    "provider": "gemini",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "GEMINI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemma-4-31b-it, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemma-4-31b-it, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemma-4-31b-it, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions (model=gemma-4-31b-it, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 16,
+      "rankScore": 20,
+      "stability": 0,
+      "latencyMs": 144,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "HTTP 503",
+      "reason": "HTTP 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } } ] | HTTP 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spik"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "mistral/codestral-2508",
+    "name": "codestral-2508",
+    "provider": "mistral",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.mistral.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "MISTRAL_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.mistral.ai/v1/chat/completions (model=codestral-2508, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.mistral.ai/v1/chat/completions (model=codestral-2508, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.mistral.ai/v1/chat/completions (model=codestral-2508, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.mistral.ai/v1/chat/completions (model=codestral-2508, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 17,
+      "rankScore": 11,
+      "stability": 0,
+      "latencyMs": 229,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "402 — نیاز به اعتبار/پرداخت",
+      "reason": "HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configur"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "zai/glm-4.6v-flash",
+    "name": "glm-4.6v-flash",
+    "provider": "zai",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.z.ai/api/paas/v4",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "ZAI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.6v-flash, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.6v-flash, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.6v-flash, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.6v-flash, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 18,
+      "rankScore": 10,
+      "stability": 0,
+      "latencyMs": 236,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "429 — محدودیت ظرفیت/نرخ",
+      "reason": "HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "miarouter/gpt-6-luna",
+    "name": "gpt-6-luna",
+    "provider": "miarouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://miarouter.online/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "MIAROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=gpt-6-luna, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=gpt-6-luna, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=gpt-6-luna, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=gpt-6-luna, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 19,
+      "rankScore": 7,
+      "stability": 0,
+      "latencyMs": 353,
+      "t0": "0/2",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "401 — کلید نامعتبر/غیرمجاز",
+      "reason": "HTTP 401: {\"error\":{\"message\":\"User account is not active\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}} | HTTP 401: {\"error\":{\"message\":\"User account is not active\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"}}"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "kilo/nvidia/nemotron-3.5-lightning:free",
+    "name": "nvidia/nemotron-3.5-lightning:free",
+    "provider": "kilo",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": null
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-lightning:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-lightning:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-lightning:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-lightning:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 20,
+      "rankScore": 6,
+      "stability": 0,
+      "latencyMs": 489,
+      "t0": "0/1",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "HTTP 200",
+      "reason": "HTTP 200"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "name": "nvidia/nemotron-3.5-super-vl:free",
+    "provider": "kilo",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": null
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-super-vl:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-super-vl:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-super-vl:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=nvidia/nemotron-3.5-super-vl:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 21,
+      "rankScore": 4,
+      "stability": 0,
+      "latencyMs": 667,
+      "t0": "0/1",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "HTTP 200",
+      "reason": "HTTP 200"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "kilo/z-ai/glm-5.3:free",
+    "name": "z-ai/glm-5.3:free",
+    "provider": "kilo",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": null
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=z-ai/glm-5.3:free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=z-ai/glm-5.3:free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=z-ai/glm-5.3:free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.kilo.ai/api/gateway/chat/completions (model=z-ai/glm-5.3:free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 22,
+      "rankScore": 4,
+      "stability": 0,
+      "latencyMs": 688,
+      "t0": "0/1",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "429 — محدودیت ظرفیت/نرخ",
+      "reason": "HTTP 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provi"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "orcarouter/z-ai/glm-5.3-flash-free",
+    "name": "z-ai/glm-5.3-flash-free",
+    "provider": "orcarouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.orcarouter.ai/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "ORCAROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.orcarouter.ai/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 23,
+      "rankScore": 3,
+      "stability": 0,
+      "latencyMs": 691,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "HTTP 200",
+      "reason": "HTTP 200"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "zai/glm-4.5-flash",
+    "name": "glm-4.5-flash",
+    "provider": "zai",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.z.ai/api/paas/v4",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "ZAI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.5-flash, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.5-flash, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.5-flash, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.5-flash, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 24,
+      "rankScore": 1,
+      "stability": 0,
+      "latencyMs": 1816,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "HTTP 200",
+      "reason": "HTTP 200"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "tokenrouter/z-ai/glm-5.3-flash-free",
+    "name": "z-ai/glm-5.3-flash-free",
+    "provider": "tokenrouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.tokenrouter.com/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "TOKENROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.tokenrouter.com/v1/chat/completions (model=z-ai/glm-5.3-flash-free, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 25,
+      "rankScore": 1,
+      "stability": 0,
+      "latencyMs": 2265,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "HTTP 200",
+      "reason": "HTTP 200"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "miarouter/deepseek-v4.1-flash-1017-uncensored",
+    "name": "deepseek-v4.1-flash-1017-uncensored",
+    "provider": "miarouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://miarouter.online/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "MIAROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017-uncensored, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017-uncensored, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017-uncensored, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017-uncensored, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 26,
+      "rankScore": 1,
+      "stability": 0,
+      "latencyMs": 3378,
+      "t0": "0/2",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "403 — دسترسی ممنوع",
+      "reason": "HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}} | HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}}"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "miarouter/deepseek-v4.1-flash-1017",
+    "name": "deepseek-v4.1-flash-1017",
+    "provider": "miarouter",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://miarouter.online/v1",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "MIAROUTER_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://miarouter.online/v1/chat/completions (model=deepseek-v4.1-flash-1017, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": false,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 27,
+      "rankScore": 1,
+      "stability": 0,
+      "latencyMs": 3472,
+      "t0": "0/2",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "403 — دسترسی ممنوع",
+      "reason": "HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}} | HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}}"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "model",
+    "id": "zai/glm-4.7-flash",
+    "name": "glm-4.7-flash",
+    "provider": "zai",
+    "headless": true,
+    "scriptable": true,
+    "transport": "http",
+    "access": {
+      "baseUrl": "https://api.z.ai/api/paas/v4",
+      "endpoint": "/chat/completions",
+      "cliPath": null,
+      "auth": {
+        "type": "api-key",
+        "envVar": "ZAI_API_KEY"
+      }
+    },
+    "usableBy": [
+      {
+        "agent": "opencode",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.7-flash, OpenAI-compatible)",
+        "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "zcode",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.7-flash, OpenAI-compatible)",
+        "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "aider",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.7-flash, OpenAI-compatible)",
+        "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+        "scriptable": true,
+        "verified": false
+      },
+      {
+        "agent": "crush",
+        "how": "POST https://api.z.ai/api/paas/v4/chat/completions (model=glm-4.7-flash, OpenAI-compatible)",
+        "runCommand": "crush run \"<prompt>\"",
+        "scriptable": true,
+        "verified": false
+      }
+    ],
+    "notUsableBy": [
+      {
+        "agent": "kilo",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Kilo CLI kilo-cli را می‌پذیرد"
+      },
+      {
+        "agent": "codex",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Codex CLI openai-responses را می‌پذیرد"
+      },
+      {
+        "agent": "claude-code",
+        "reason": "این مدل با openai-chat کار می‌کند؛ Claude Code anthropic-messages را می‌پذیرد"
+      }
+    ],
+    "capabilities": {
+      "stream": true,
+      "tools": null,
+      "json": null,
+      "contextWindow": null
+    },
+    "scores": {
+      "rank": 28,
+      "rankScore": 0,
+      "stability": 0,
+      "latencyMs": 27845,
+      "t0": "0/3",
+      "t1": null,
+      "t2": null,
+      "complete": false
+    },
+    "available": false,
+    "status": "blocked",
+    "blocked": {
+      "code": "429 — محدودیت ظرفیت/نرخ",
+      "reason": "network: AbortError | HTTP 429: {\"error\":{\"code\":\"1302\",\"message\":\"Rate limit reached for requests\"}}"
+    },
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:opencode",
+    "name": "OpenCode CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: opencode: not found",
+    "accepts": [
+      "openai-chat",
+      "openai-responses"
+    ],
+    "runCommand": "opencode run -m <provider>/<model> \"<prompt>\"",
+    "binary": "opencode",
+    "configPath": "opencode.json",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:kilo",
+    "name": "Kilo CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: kilo: not found",
+    "accepts": [
+      "kilo-cli"
+    ],
+    "runCommand": "kilo run --format json -m kilo/<model> \"<prompt>\"",
+    "binary": "kilo",
+    "configPath": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:codex",
+    "name": "Codex CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: codex: not found",
+    "accepts": [
+      "openai-responses"
+    ],
+    "runCommand": "codex exec --model <model> \"<prompt>\"",
+    "binary": "codex",
+    "configPath": "~/.codex/config.toml",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:zcode",
+    "name": "ZCode CLI",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: zcode: not found",
+    "accepts": [
+      "openai-chat"
+    ],
+    "runCommand": "zcode --prompt \"<prompt>\" --cwd <dir> --mode plan --json --no-color",
+    "binary": "zcode",
+    "configPath": "~/.zcode/v2/provider_config.json",
+    "notes": "مخزن رسمی zai-org/ZCode فقط build از سورس دارد (pnpm)؛ بستهٔ npm با نام zcode-app-cli غیررسمی است و نصبش با شبکهٔ ناپایدار شکست خورد. تا نصب شدن، در تست‌ها استفاده نمی‌شود.",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:claude-code",
+    "name": "Claude Code",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: claude: not found",
+    "accepts": [
+      "anthropic-messages"
+    ],
+    "runCommand": "ANTHROPIC_BASE_URL=<baseUrl> ANTHROPIC_AUTH_TOKEN=<key> claude -p \"<prompt>\" --model <model>",
+    "binary": "claude",
+    "configPath": "~/.claude/settings.json",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:aider",
+    "name": "Aider",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: aider: not found",
+    "accepts": [
+      "openai-chat"
+    ],
+    "runCommand": "aider --model openai/<model> --message \"<prompt>\" --yes",
+    "binary": "aider",
+    "configPath": "~/.aider.conf.yml",
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  },
+  {
+    "kind": "agent",
+    "id": "agent:crush",
+    "name": "Crush",
+    "headless": true,
+    "scriptable": true,
+    "available": false,
+    "version": "/bin/sh: 1: crush: not found",
+    "accepts": [
+      "openai-chat"
+    ],
+    "runCommand": "crush run \"<prompt>\"",
+    "binary": "crush",
+    "configPath": null,
+    "notes": "",
+    "probeVersion": "hard@3",
+    "runId": "2026-12-17T05-44-59Z",
+    "verifiedAt": "2026-12-17T05:52:46.584Z"
+  }
+]
