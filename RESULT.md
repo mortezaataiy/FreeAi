@@ -2,40 +2,40 @@
 
 > این فایل بعد از هر اجرا از نو نوشته می‌شود. نسخه‌های تاریخی و کامل در `rank/versions/vNNN/` می‌مانند.
 
-- حالت: **بررسی عمیق**
-- زمان: 2026-12-16T16:13:27.936Z
-- runId: `2026-12-16T15-58-25Z`
+- حالت: **بررسی کن (سریع)**
+- زمان: 2026-12-17T00:07:06.154Z
+- runId: `2026-12-16T23-59-42Z`
 - نسخهٔ پروب: `hard@3`
 - وزن‌ها: پایداری 0.55 · سرعت 0.25 · قدرت 0.2
-- منبع قدرت: اندازه‌گیری T2 همین اجرا (3 مدل) + تحقیقات قبلی برای 1 مدل
+- منبع قدرت: `rank/capability.json` — hard@3 · 2026-12-06 (3 مدل)
 - checksum `config.json`: فایلی وجود ندارد (کلیدها فقط از `.env`) — هیچ فایلی نوشته نشد ✅
 
-در این حالت قدرت مدل‌ها هم همین‌جا با پروب‌های سخت (T2) اندازه‌گیری شده و جای عدد تحقیقات قبلی را گرفته است.
+در این حالت فقط سرعت، پایداری و دسترسی‌پذیری اندازه‌گیری شده و قدرت مدل‌ها از تحقیقات قبلی (`rank/capability.json`) آمده است.
 
 ## ۱. بهترین
-tokenrouter/deepseek/deepseek-v4.1-flash-1017-free — امتیاز 74٪، پایداری 100%، تأخیر 998ms، قدرت 64% (تحقیقات قبلی)
+tokenrouter/deepseek/deepseek-v4.1-flash-1017-free — امتیاز 70٪، پایداری 100%، تأخیر 824ms، قدرت 64% (تحقیقات قبلی)
 
 ## ۲. سه پشتیبان
-1. gemini/gemini-3.5-flash-lite — امتیاز 69٪، پایداری 100%، تأخیر 646ms، قدرت —
-2. tokenharbor/deepseek-v4.1-flash:free — امتیاز 69٪، پایداری 100%، تأخیر 975ms، قدرت 100% (همین اجرا)
-3. tokenrouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 69٪، پایداری 100%، تأخیر 19544ms، قدرت —
+1. tokenrouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 69٪، پایداری 100%، تأخیر 4529ms، قدرت —
+2. tokenharbor/deepseek-v4.1-flash:free — امتیاز 65٪، پایداری 100%، تأخیر 2034ms، قدرت 100% (تحقیقات قبلی)
+3. tokenharbor/mimo-v2.5:free — امتیاز 64٪، پایداری 100%، تأخیر 3161ms، قدرت 97% (تحقیقات قبلی)
 
 ## ۳. جدول کامل
 | # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 (پایه) | قدرت | سقف | سایت | محدودیت رایگان |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `tokenrouter/deepseek/deepseek-v4.1-flash-1017-free` | 74 | 100% | 998 | 100% | 64% ٭ | ×1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
-| 2 | `gemini/gemini-3.5-flash-lite` | 69 | 100% | 646 | 100% | — | ~×0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 3 | `tokenharbor/deepseek-v4.1-flash:free` | 69 | 100% | 975 | 100% | 100% | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
-| 4 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 69 | 100% | 19544 | 100% | — | ×1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
-| 5 | `orcarouter/deepseek/deepseek-v4.1-flash-1214-free` | 65 | 100% | 1035 | 100% | — | ~×0.85 | [orcarouter.ai](https://orcarouter.ai) | اعلام نشده؛ پلن رایگان Hacker فقط مارک‌آپ صفر دارد و مدل‌های free در عمل 429 می‌دهند |
-| 6 | `tokenharbor/deepseek-v4-flash:free` | 64 | 100% | 1361 | 100% | 75% | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
-| 7 | `gemini/gemini-2.5-flash-lite` | 63 | 67% | 279 | 11% | — | ×0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 8 | `tokenharbor/mimo-v2.6-flash:free` | 61 | 100% | 2989 | 90% | — | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
-| 9 | `tokenharbor/mimo-v2.5:free` | 60 | 100% | 7775 | 100% | 75% | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
-| 10 | `pollinations/openai` | 48 | 100% | 298 | 100% | — | ×0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
-| 11 | `gemini/gemma-4-31b-it` | 46 | 67% | 22231 | 0% | — | ×1 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 12 | `pollinations/openai-fast` | 44 | 83% | 257 | 67% | — | ×0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
-| 13 | `gemini/gemini-2.5-flash` | 25 | 100% | 2235 | 100% | — | ×0.35 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 1 | `tokenrouter/deepseek/deepseek-v4.1-flash-1017-free` | 70 | 100% | 824 | 100% | 64% ٭ | ×1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
+| 2 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 69 | 100% | 4529 | 100% | — | ×1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
+| 3 | `tokenharbor/deepseek-v4.1-flash:free` | 65 | 100% | 2034 | 100% | 100% ٭ | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
+| 4 | `tokenharbor/mimo-v2.5:free` | 64 | 100% | 3161 | 100% | 97% ٭ | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
+| 5 | `orcarouter/deepseek/deepseek-v4.1-flash-1214-free` | 60 | 100% | 1421 | 100% | — | ~×0.85 | [orcarouter.ai](https://orcarouter.ai) | اعلام نشده؛ پلن رایگان Hacker فقط مارک‌آپ صفر دارد و مدل‌های free در عمل 429 می‌دهند |
+| 6 | `tokenharbor/mimo-v2.6-flash:free` | 60 | 100% | 1935 | 90% | — | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
+| 7 | `tokenharbor/deepseek-v4-flash:free` | 59 | 100% | 2696 | 100% | — | ~×0.85 | [tokenharbor.ai](https://tokenharbor.ai) | سقف روزانه اعلام نشده؛ حساب رایگان ۶۰ درخواست/دقیقه و ۱٬۸۰۰/ساعت (سهمیهٔ مدل‌های free در پنجرهٔ ۷ روزه، بدون عدد) |
+| 8 | `gemini/gemini-3.5-flash-lite` | 59 | 100% | 2836 | 100% | — | ~×0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 9 | `gemini/gemini-2.5-flash-lite` | 46 | 33% | 81 | 11% | — | ×0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 10 | `gemini/gemma-4-31b-it` | 41 | 33% | 142 | 23% | — | ×1 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 11 | `pollinations/openai` | 39 | 100% | 290 | 100% | — | ×0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
+| 12 | `pollinations/openai-fast` | 33 | 83% | 318 | 67% | — | ×0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
+| 13 | `gemini/gemini-2.5-flash` | 26 | 100% | 612 | 100% | — | ×0.35 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
 
 > T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی (T0 تست PONG و سرعت است؛ T2 پروب‌های سخت).
 >
@@ -48,30 +48,30 @@ tokenrouter/deepseek/deepseek-v4.1-flash-1017-free — امتیاز 74٪، پا�
 
 ٭ قدرتِ این مدل‌ها از تحقیقات قبلی آمده (`rank/capability.json`) و در همین اجرا اندازه‌گیری نشده.
 
-> این مدل‌ها نه T2 داشتند نه رکورد قبلی، پس قدرتشان در امتیاز لحاظ نشده: `gemini/gemini-3.5-flash-lite`، `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`، `orcarouter/deepseek/deepseek-v4.1-flash-1214-free`، `gemini/gemini-2.5-flash-lite`، `tokenharbor/mimo-v2.6-flash:free`، `pollinations/openai`، `gemini/gemma-4-31b-it`، `pollinations/openai-fast`، `gemini/gemini-2.5-flash`
+> این مدل‌ها نه T2 داشتند نه رکورد قبلی، پس قدرتشان در امتیاز لحاظ نشده: `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`، `orcarouter/deepseek/deepseek-v4.1-flash-1214-free`، `tokenharbor/mimo-v2.6-flash:free`، `tokenharbor/deepseek-v4-flash:free`، `gemini/gemini-3.5-flash-lite`، `gemini/gemini-2.5-flash-lite`، `gemini/gemma-4-31b-it`، `pollinations/openai`، `pollinations/openai-fast`، `gemini/gemini-2.5-flash`
 
 
 ## ۴. مسدود / تست‌نشده
 - `tokenrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` — 403 — دسترسی ممنوع
-- `kilo/~z-ai/glm-latest:free` — 401 — کلید نامعتبر/غیرمجاز
 - `orcarouter/orcarouter/free` — 402 — نیاز به اعتبار/پرداخت
+- `kilo/~z-ai/glm-latest:free` — 401 — کلید نامعتبر/غیرمجاز
 - `mistral/codestral-2508` — 402 — نیاز به اعتبار/پرداخت
-- `miarouter/gpt-6-luna` — 401 — کلید نامعتبر/غیرمجاز
-- `zai/glm-4.7-flash` — 429 — محدودیت ظرفیت/نرخ
-- `kilo/nvidia/nemotron-3.5-lightning:free` — HTTP 200
-- `kilo/z-ai/glm-5.3:free` — 429 — محدودیت ظرفیت/نرخ
-- `kilo/nvidia/nemotron-3.5-super-vl:free` — HTTP 200
-- `orcarouter/z-ai/glm-5.3-flash-free` — HTTP 200
 - `zai/glm-4.6v-flash` — 429 — محدودیت ظرفیت/نرخ
+- `miarouter/gpt-6-luna` — 401 — کلید نامعتبر/غیرمجاز
+- `kilo/nvidia/nemotron-3.5-super-vl:free` — HTTP 200
 - `tokenrouter/z-ai/glm-5.3-flash-free` — HTTP 200
+- `orcarouter/z-ai/glm-5.3-flash-free` — HTTP 200
+- `kilo/nvidia/nemotron-3.5-lightning:free` — HTTP 200
+- `zai/glm-4.7-flash` — 429 — محدودیت ظرفیت/نرخ
+- `kilo/z-ai/glm-5.3:free` — HTTP 200
+- `zai/glm-4.5-flash` — HTTP 200
 - `miarouter/deepseek-v4.1-flash-1017-uncensored` — 403 — دسترسی ممنوع
 - `miarouter/deepseek-v4.1-flash-1017` — 403 — دسترسی ممنوع
-- `zai/glm-4.5-flash` — 429 — محدودیت ظرفیت/نرخ
 
 ## ۵. رادار مدل‌های رایگان
 
 - مدل رایگان تازه در این اجرا: موردی نیست
-- کاتالوگ‌های بیرونی: OpenRouter (public catalogue): 14 رایگان از 459 · LLM7.io (public catalogue): 0 رایگان از 80
+- کاتالوگ‌های بیرونی: OpenRouter (public catalogue): 14 رایگان از 459 · LLM7.io (public catalogue): 0 رایگان از 79
 
 ---
 
