@@ -1,0 +1,1711 @@
+{
+  "version": "v040",
+  "runId": "2026-12-19T16-00-13Z",
+  "generatedAt": "2026-12-19T16:15:52.526Z",
+  "probeVersion": "hard@3",
+  "mode": "quick",
+  "weights": {
+    "stability": 0.55,
+    "speed": 0.25,
+    "capability": 0.2
+  },
+  "entries": [
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 1,
+      "rankScore": 70,
+      "rankScoreBase": 70,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 3716,
+      "t0Passes": "1/1",
+      "streamOk": true,
+      "t1": {
+        "total": 0.6666666666666666,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 5673,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 0,
+            "detail": "no JSON array",
+            "ms": 79441,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 1512,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1214-free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 2,
+      "rankScore": 69,
+      "rankScoreBase": 69,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": true,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 12093,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 21684,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 8485,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 8045,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "transport": "http",
+      "status": "ok",
+      "rank": 3,
+      "rankScore": 67,
+      "rankScoreBase": 79,
+      "limitPerDay": 500,
+      "limitFactor": 0.85,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.833,
+      "latencyMs": 243,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.4444444444444444,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 312,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 0.3333333333333333,
+            "detail": "1/3 correct → [24, 1, 7]",
+            "ms": 290,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0,
+            "detail": "HTTP 429: [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistu",
+            "ms": 70,
+            "status": 429,
+            "ok": false
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 4,
+      "rankScore": 65,
+      "rankScoreBase": 76,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilitySource": "prior",
+      "stability": 1,
+      "latencyMs": 2841,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 1208,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 2412,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 6683,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "orcarouter",
+      "model": "deepseek/deepseek-v4.1-flash-1214-free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 5,
+      "rankScore": 64,
+      "rankScoreBase": 75,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 850,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 992,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 1602,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 873,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "mimo-v2.5:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 6,
+      "rankScore": 64,
+      "rankScoreBase": 76,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.97,
+      "capabilitySource": "prior",
+      "stability": 1,
+      "latencyMs": 3580,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 3789,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 18114,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 988,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "transport": "http",
+      "status": "ok",
+      "rank": 7,
+      "rankScore": 63,
+      "rankScoreBase": 74,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 955,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 553,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 604,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 579,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4-flash:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 8,
+      "rankScore": 61,
+      "rankScoreBase": 72,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 1885,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 6213,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 5897,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 1874,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "mimo-v2.6-flash:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 9,
+      "rankScore": 60,
+      "rankScoreBase": 71,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 2432,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 2412,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 22310,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 1600,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "grexlabs",
+      "model": "moonshotai/kimi-k4:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 10,
+      "rankScore": 59,
+      "rankScoreBase": 69,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 22334,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 22440,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 28645,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 28540,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "pollinations",
+      "model": "openai",
+      "transport": "http",
+      "status": "ok",
+      "rank": 11,
+      "rankScore": 50,
+      "rankScoreBase": 100,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 170,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 179,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 241,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 159,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "grexlabs",
+      "model": "zhipu/glm-5.3:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 12,
+      "rankScore": 50,
+      "rankScoreBase": 59,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.833,
+      "latencyMs": 2937,
+      "t0Passes": "2/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 23126,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 22595,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 22355,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "grexlabs",
+      "model": "deepseek/deepseek-v4:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 13,
+      "rankScore": 49,
+      "rankScoreBase": 57,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.833,
+      "latencyMs": 28796,
+      "t0Passes": "2/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 28863,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 28782,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 28660,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "pollinations",
+      "model": "openai-fast",
+      "transport": "http",
+      "status": "ok",
+      "rank": 14,
+      "rankScore": 44,
+      "rankScoreBase": 89,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0.833,
+      "latencyMs": 170,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.6666666666666666,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 150,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 252,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0,
+            "detail": "HTTP 400: {\"success\":false,\"error\":{\"message\":\"Invalid model or alias: \\\"openai/gpt-6-luna:classic\\\". Must be a valid model name or alias.\",\"code\":\"BAD_REQUEST\",\"timestamp\":\"2026-12-15T06:55:38.003Z\"},\"status\":400}",
+            "ms": 166,
+            "status": 400,
+            "ok": false
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          400
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 15,
+      "rankScore": 31,
+      "rankScoreBase": 31,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": true,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 28,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient balance. (request id: 20261219160536273258514nRVndDjE)\",\"type\":\"api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"},\"id\":459300,\"message\":\"Your account quota is running low ($0.00), Please recharge to continue using the se | HTTP 403: {\"error\":{\"message\":\"Insufficient balance. (request id: 20261219160537398689142u3BQYYva)\",\"type\":\"api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"},\"id\":459300,\"message\":\"Your account quota is running low ($0.00), Please recharge to continue using the se",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "transport": "http",
+      "status": "ok",
+      "rank": 16,
+      "rankScore": 27,
+      "rankScoreBase": 77,
+      "limitPerDay": 20,
+      "limitFactor": 0.35,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 1,
+      "latencyMs": 628,
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 1043,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 524,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 524,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": null,
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "orcarouter",
+      "model": "orcarouter/free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 17,
+      "rankScore": 27,
+      "rankScoreBase": 31,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 89,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "402 — نیاز به اعتبار/پرداخت",
+      "error": "HTTP 402: {\"error\":{\"code\":\"free_quota_exhausted\",\"message\":\"your orcarouter/free allowance is used up — top up your balance and call a specific model with wallet billing to keep going https://www.orcarouter.ai/console/billing?ref=err_free_used#add-credits (request id:  | HTTP 402: {\"error\":{\"code\":\"free_quota_exhausted\",\"message\":\"your orcarouter/free allowance is used up — top up your balance and call a specific model with wallet billing to keep going https://www.orcarouter.ai/console/billing?ref=err_free_used#add-credits (request id: ",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          402
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "mistral",
+      "model": "codestral-2508",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 18,
+      "rankScore": 27,
+      "rankScoreBase": 31,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 168,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "402 — نیاز به اعتبار/پرداخت",
+      "error": "HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+      "rateLimit": {
+        "headers": {
+          "x-ratelimit-limit-req-minute": "2",
+          "x-ratelimit-remaining-req-minute": "0"
+        },
+        "statuses": [
+          402
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-31b-it",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 19,
+      "rankScore": 20,
+      "rankScoreBase": 20,
+      "limitPerDay": 14400,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 260,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "timeout/شبکه",
+      "error": "HTTP 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } } ] | HTTP 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } } ]",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          503
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.5-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 20,
+      "rankScore": 16,
+      "rankScoreBase": 19,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 282,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.6v-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 21,
+      "rankScore": 15,
+      "rankScoreBase": 18,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 292,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 22,
+      "rankScore": 9,
+      "rankScoreBase": 9,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 603,
+      "t0Passes": "0/1",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 23,
+      "rankScore": 7,
+      "rankScoreBase": 7,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 813,
+      "t0Passes": "0/1",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "orcarouter",
+      "model": "z-ai/glm-5.3-flash-free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 24,
+      "rankScore": 6,
+      "rankScoreBase": 7,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 737,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 25,
+      "rankScore": 5,
+      "rankScoreBase": 5,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 1143,
+      "t0Passes": "0/1",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.7-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 26,
+      "rankScore": 3,
+      "rankScoreBase": 4,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 1387,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "miarouter",
+      "model": "deepseek-v4.1-flash-1017-uncensored",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 27,
+      "rankScore": 1,
+      "rankScoreBase": 2,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 3380,
+      "t0Passes": "0/2",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}} | HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "miarouter",
+      "model": "kimi-k3",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 28,
+      "rankScore": 1,
+      "rankScoreBase": 2,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 3483,
+      "t0Passes": "0/2",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 503",
+      "error": "HTTP 503: {\"error\":{\"message\":\"MiaRouter is temporarily unable to serve this request. Please try again shortly. (request id: 20261219160614870773085965124bd6mpkhGmk)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"service_unavailable\"}} | HTTP 503: {\"error\":{\"message\":\"MiaRouter is temporarily unable to serve this request. Please try again shortly. (request id: 20261219160619362671427965124bdf1G5P0Hf)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"service_unavailable\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          503
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "miarouter",
+      "model": "deepseek-v4.1-flash-1017",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 29,
+      "rankScore": 1,
+      "rankScoreBase": 1,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": 3575,
+      "t0Passes": "0/2",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}} | HTTP 403: {\"error\":{\"message\":\"This group does not allow /v1/messages dispatch\",\"type\":\"permission_error\",\"param\":\"\",\"code\":null}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "freeinference",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 30,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "aihubmix",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 31,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "requesty",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 32,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 200,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "aethercomputee",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 33,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "regolo",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 34,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "kado",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 35,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "cloudflare",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 36,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "متغیر تنظیم نشده: CLOUDFLARE_WORKERS_AI_API_KEY, CLOUDFLARE_ACCOUNT_ID",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "llmtr",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 37,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "llmkiwi",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 38,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "inferbase",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 39,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 50,
+      "limitFactor": 0.35,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "bf16",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 40,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "uncensoredlabs",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": 41,
+      "rankScore": 0,
+      "rankScoreBase": 0,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilitySource": null,
+      "stability": 0,
+      "latencyMs": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    }
+  ]
+}
