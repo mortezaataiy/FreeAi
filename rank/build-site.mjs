@@ -892,8 +892,25 @@ const adminHtml = `<!doctype html>
 `;
 
 // ---- write files (with a last-line scrub of any secret value) ---------------
-const secretValues = Object.values(env)
-  .filter((v) => typeof v === "string" && v.length >= 12)
+// Never scrub public CI metadata such as GITHUB_REPOSITORY/GITHUB_SERVER_URL:
+// repoBase, runUrl and the GitHub Secrets links are built from them.
+const secretNames = new Set(["litellm_master_key", "github_free_ai_repo_token"]);
+for (const p of [...activeProviders, ...disabledProviders]) {
+  if (p.keyEnv) secretNames.add(String(p.keyEnv).toLowerCase());
+  for (const e of p.extraEnv || []) {
+    const name = typeof e === "string" ? e : e?.name;
+    if (name) secretNames.add(String(name).toLowerCase());
+  }
+}
+const secretValues = Object.entries(env)
+  .filter(
+    ([k, v]) =>
+      typeof v === "string" &&
+      v.length >= 12 &&
+      (secretNames.has(k.toLowerCase()) || /(KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)/i.test(k)),
+  )
+  .map(([, v]) => v)
+  .filter((v, i, a) => a.indexOf(v) === i)
   .sort((a, b) => b.length - a.length);
 const scrub = (text) => {
   let out = String(text);
