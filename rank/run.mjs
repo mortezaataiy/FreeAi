@@ -13,7 +13,7 @@ import dns from "node:dns";
 // Some free gateways resolve to IPv6 first and the connect hangs until undici's 10s cap.
 dns.setDefaultResultOrder("ipv4first");
 import { SUITES as T2_SUITES } from "../probes/hard.mjs";
-import { loadEnv, loadChains, resolveKey } from "./lib/env.mjs";
+import { loadEnv, loadChains, resolveKey, envValue } from "./lib/env.mjs";
 import { loadCapability } from "./lib/capability.mjs";
 import { discover } from "./lib/discover.mjs";
 import { loadRadarSources, scanRadarSources } from "./lib/radar.mjs";
@@ -67,6 +67,10 @@ const configPaths = String(flag("config") || "")
   .filter(Boolean);
 
 const env = loadEnv(ROOT);
+// Providers that need an account id in the URL can use ${ENV:NAME} in baseUrl.
+const fillEnv = (value) =>
+  String(value || "").replace(/\$\{ENV:([A-Za-z0-9_]+)\}/g, (_, name) => envValue(env, name));
+for (const p of REG.providers) if (typeof p.baseUrl === "string") p.baseUrl = fillEnv(p.baseUrl);
 const chain = loadChains(ROOT, configPaths);
 const sha = (p) => (existsSync(p) ? crypto.createHash("sha256").update(readFileSync(p)).digest("hex") : null);
 const CONFIG_PATH = join(ROOT, "config.json");
@@ -227,7 +231,17 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
   keys[provider.id] = key;
 
   // keyless gateways (kilo http, pollinations, local omniroute) need no token at all.
-  if (!provider.keyless && provider.transport !== "kilo-cli" && !key) {
+  const missingEnv = [];
+  if (!provider.keyless && provider.transport !== "kilo-cli" && !key) missingEnv.push(provider.keyEnv || "API_KEY");
+  for (const extra of provider.extraEnv || []) {
+    const name = typeof extra === "string" ? extra : extra?.name;
+    if (name && !envValue(env, name)) missingEnv.push(name);
+  }
+  if (missingEnv.length) {
+    const reason =
+      missingEnv.length === 1 && missingEnv[0] === provider.keyEnv
+        ? "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)"
+        : `متغیر تنظیم نشده: ${missingEnv.join(", ")}`;
     discovered.push({ provider: provider.id, keySource: null, models: [], source: "none", error: "کلید تنظیم نشده" });
     providerRadar.push({
       provider: provider.id,
@@ -246,10 +260,10 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
       model: "(none)",
       transport: provider.transport,
       status: "blocked",
-      blockedReason: "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      blockedReason: reason,
       latencyMs: null,
     });
-    console.log(`  ✗ ${provider.id}: no key`);
+    console.log(`  ✗ ${provider.id}: ${missingEnv.join(",")}`);
     continue;
   }
 

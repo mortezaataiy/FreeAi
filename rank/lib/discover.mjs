@@ -1,12 +1,13 @@
 // Discovery: GET /models, keep free ids, fall back to the registry's seed list.
 const AUDIO_IMG = /embed|whisper|tts|lyria|dall|image|rerank|moderation|audio|video|ocr|pixtral/i;
-const PRIORITY = [/free/i, /coder/i, /deepseek/i, /qwen/i, /flash/i, /gpt/i, /claude/i, /mimo/i, /glm/i, /nemotron/i];
+const PRIORITY = [/free/i, /coder/i, /deepseek/i, /qwen/i, /flash/i, /gpt/i, /claude/i, /mimo/i, /glm/i, /nemotron/i, /kimi/i];
 
 function isFree(m, provider) {
   if (provider.allFree) return true;
-  if (m.isFree === true) return true;
+  if (m.isFree === true || m.free === true) return true;
   const p = m.pricing || {};
   if (p.prompt !== undefined && Number(p.prompt) === 0 && Number(p.completion) === 0) return true;
+  if (m.input_price !== undefined && m.output_price !== undefined && Number(m.input_price) === 0 && Number(m.output_price) === 0) return true;
   return /(:free|-free|\/free)$/i.test(String(m.id || ""));
 }
 
@@ -24,7 +25,7 @@ export async function discover(provider, { apiKey, timeoutMs = 45000, known = nu
   const knownSet = known instanceof Set ? known : null;
 
   if (provider.discover !== "seed") {
-    const url = `${String(provider.baseUrl).replace(/\/+$/, "")}/models`;
+    const url = provider.modelsUrl || `${String(provider.baseUrl).replace(/\/+$/, "")}/models`;
     const headers = { "User-Agent": "free-rank/1.0" };
     if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -50,7 +51,8 @@ export async function discover(provider, { apiKey, timeoutMs = 45000, known = nu
     }
   }
 
-  const apiFree = [...new Set(listed.filter((m) => isFree(m, provider)).map((m) => m.id))];
+  const freeRe = provider.freeIdPattern ? new RegExp(provider.freeIdPattern, "i") : null;
+  const apiFree = [...new Set(listed.filter((m) => isFree(m, provider) && (!freeRe || freeRe.test(m.id))).map((m) => m.id))];
   let chosen = apiFree;
   if (!chosen.length && Array.isArray(provider.seedModels) && provider.seedModels.length) {
     chosen = [...provider.seedModels];

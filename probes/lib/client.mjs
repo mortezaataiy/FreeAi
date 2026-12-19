@@ -21,10 +21,12 @@ export async function chat({
   temperature = 0.2,
   timeoutMs = 180000,
   stream = true,
+  extraBody,
 }) {
   const url = `${String(baseUrl).replace(/\/+$/, "")}${path}`;
   const body = { model, messages, max_tokens: maxTokens, temperature, stream };
   if (tools) body.tools = tools;
+  if (extraBody && typeof extraBody === "object") Object.assign(body, extraBody);
 
   const ac = new AbortController();
   const hardTimer = setTimeout(() => ac.abort(), timeoutMs);

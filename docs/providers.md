@@ -180,6 +180,37 @@ Cline کار می‌کند. در `providers.json` با `transport: "codex-cli"` 
 
 ---
 
+## منابع تازهٔ اضافه‌شده (۲۰۲۶-۱۲-۱۹)
+
+این منابع در `providers[]` هستند؛ **بدون کلید** فقط `grexlabs` تست می‌شود و بقیه تا وقتی
+کلیدشان در `.env` یا GitHub Secrets نباشد «مسدود / کلید تنظیم نشده» ثبت می‌شوند. به‌محض
+اضافه‌شدن کلید (با همان نام ستون «کلید در .env»)، اجرای بعدی خودکار آن‌ها را کشف و تست
+می‌کند. لینک دریافت کلید و لینک GitHub Secrets در پنل ادمین
+(`admin/`) هم کنار هر ردیف آمده است.
+
+| منبع (`id`) | کلید در `.env` | دریافت کلید | سقف/وضعیت |
+|---|---|---|---|
+| GrexLabs (`grexlabs`) | ندارد — keyless | https://www.grexlabs.in | ۲۱ شناسهٔ `:free` + `auto:free` بدون کلید/ثبت‌نام؛ ادعای «unlimited fair use» (سقف عددی اعلام نشده)؛ مدل‌ها: DeepSeek V4/R2، Kimi K4، GLM‑5.3، Nemotron 3 Ultra 550B، Gemma 4 31B |
+| FreeInference (`freeinference`) | `FREEINFERENCE_API_KEY` | https://freeinference.org/signup | بدون کارت؛ سهمیهٔ روزانه تطبیقی/نامعلوم (ریست ۰۰:۰۰ UTC)؛ نیاز به تأیید حساب (صف انتظار)؛ GLM‑5.3‑Flash، DeepSeek V4 Flash، Qwen3.6‑35B |
+| AIHubMix (`aihubmix`) | `AIHUBMIX_API_KEY` | https://console.aihubmix.com/workspaces/default/keys | بدون کارت؛ ۵ RPM؛ ۱۰۰ درخواست + ۱M توکن/روز به‌ازای هر مدل (برخی ۵۰۰ درخواست/روز)؛ مسیرهای `-free` |
+| Requesty (`requesty`) | `REQUESTY_API_KEY` | https://app.requesty.ai/api-keys | بدون کارت؛ ۲۰۰ درخواست/روز؛ فقط ۴ مدل رایگان (Gemma 4 31B، Nemotron 3 Ultra/Nano Omni/Lightning) |
+| AetherComputee (`aethercomputee`) | `AETHERCOMPUTEE_API_KEY` | https://aethercomputee.com/signup | بدون کارت (Google + claim دستی)؛ سقف اعلامی ۵۰M توکن/ماه و ۵M/روز، ۳۰ RPM؛ سرویس تازه و سقف‌های اعلامی ناسازگار |
+| Regolo AI (`regolo`) | `REGOLO_API_KEY` | https://dashboard.regolo.ai | ۳۰ روز تریال؛ ۱M توکن/روز؛ بدون کارت؛ Zero Data Retention اروپا |
+| Kado (`kado`) | `KADO_API_KEY` | https://kado.so/sign-up | بدون کارت؛ ۱٬۰۰۰ درخواست یا ۲M توکن مؤثر/روز برای هر end-user؛ برای اپ مصرف‌کننده (نه agent کدنویسی)؛ `safety_identifier` در درخواست‌ها فرستاده می‌شود |
+| Cloudflare Workers AI (`cloudflare`) | `CLOUDFLARE_WORKERS_AI_API_KEY` + `CLOUDFLARE_ACCOUNT_ID` | https://dash.cloudflare.com/profile/api-tokens | بدون کارت؛ ۱۰٬۰۰۰ Neuron/روز؛ ۳۰۰ درخواست/دقیقه؛ Account ID از https://dash.cloudflare.com/ |
+| LLMTR (`llmtr`) | `LLMTR_API_KEY` | https://llmtr.com/dashboard/api-keys | بدون کارت؛ مدل‌های رایگان با موجودی صفر؛ سقف روزانه نامعلوم؛ ۲۴ ساعت اول سخت‌گیرانه‌تر |
+| LLM.kiwi (`llmkiwi`) | `LLM_KIWI_API_KEY` | https://llm.kiwi/register | بدون کارت؛ ۳ کلید؛ سقف نامعلوم؛ فقط مسیر `auto` (مدل پشت آن متغیر) |
+| Inferbase (`inferbase`) | `INFERBASE_API_KEY` | https://inferbase.ai/register | بدون کارت؛ تریال ۱۰ روزه: ۵۰ درخواست/روز، ۰٫۵ دلار/روز، ۱۰ RPM؛ سقف ورودی ۸K/خروجی ۱K |
+| BF16 (`bf16`) | `BF16_API_KEY` | https://bf16.ai/auth/register | بدون کارت؛ ۰٫۲۰ دلار اعتبار اولیه؛ ۱۸۰ RPM/۳ هم‌زمان (دیتاست)؛ مدل‌های uncensored |
+| UncensoredLabs (`uncensoredlabs`) | `UNCENSOREDLABS_API_KEY` | https://uncensoredlabs.dev/dashboard/keys | فقط `qwen4-35b-a3b-abliterated:free` رایگان (۱۰ RPM، ۲ هم‌زمان، ۲۵۶K context، محدود به زمان)؛ بقیه پرداختی |
+
+اضافه نشدند: Liquid Inference/Architect (ارائه در ایران ممنوع)، ModelScope (فقط چین +
+احراز هویت واقعی Alibaba)، Runcrate (سایت به قیمت پرداختی ریدایرکت می‌کرد)، Inola (403
+منطقه)، Vercel/Aion/Experiential/Sail/Cerebras (نیاز به کارت یا تریال محدود)، و
+سرویس‌های دقیق‌تر/کم‌سقف مثل MegaNova و BazaarLink.
+
+---
+
 ## منابع غیرفعال (در `disabled[]`)
 
 این‌ها در `rank/providers.json` زیر `disabled` هستند و اجرا نمی‌شوند؛ دلیل هرکدام ثبت شده.

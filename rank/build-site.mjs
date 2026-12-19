@@ -50,6 +50,7 @@ const fmtTime = (iso) => {
 const repoBase = process.env.GITHUB_REPOSITORY
   ? `https://github.com/${process.env.GITHUB_REPOSITORY}`
   : "https://github.com/mortezaataiy/FreeAi";
+const secretsUrl = `${repoBase}/settings/secrets/actions`;
 const runUrl =
   process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
     ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
@@ -217,7 +218,23 @@ const isLocalProvider = (p) => /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.t
 const activeAdminRows = activeProviders.map((p) => {
   const keyless = Boolean(p.keyless) || !p.keyEnv;
   const localOnly = isLocalProvider(p);
-  const present = keyless || keyPresent(p.keyEnv);
+  const keyOk = keyless || keyPresent(p.keyEnv);
+  const extraEnv = (p.extraEnv || [])
+    .map((e) => (typeof e === "string" ? { name: e } : e || {}))
+    .filter((e) => e.name)
+    .map((e) => ({
+      name: e.name,
+      secretName: secretNameFor(e.name),
+      present: keyPresent(e.name),
+      url: e.url || null,
+      note: e.note || null,
+    }));
+  const missingEnvs = [];
+  if (!keyless && !keyPresent(p.keyEnv)) {
+    missingEnvs.push({ name: p.keyEnv, secretName: secretNameFor(p.keyEnv), url: p.keyUrl || p.site || null, note: null });
+  }
+  for (const e of extraEnv) if (!e.present) missingEnvs.push(e);
+  const present = keyOk && missingEnvs.length === 0;
   const st = providerState(p.id);
   return {
     id: p.id,
@@ -230,6 +247,9 @@ const activeAdminRows = activeProviders.map((p) => {
       p.keyEnv === "tokenharbor_API_KEY"
         ? "در GitHub Actions نام secret باید TOKENHARBOR_API_KEY (حروف بزرگ) باشد؛ workflow آن را به tokenharbor_API_KEY نگاشت می‌کند."
         : null,
+    keyOk: Boolean(keyOk),
+    extraEnv,
+    missingEnvs,
     present: Boolean(present),
     state: st.state,
     stateText: st.text,
@@ -257,7 +277,7 @@ const extraKeys = [
     note: "در Actions secrets هست ولی هیچ منبعی در rank/providers.json از آن استفاده نمی‌کند (فعلاً غیرلازم).",
   },
 ];
-const missingActive = activeAdminRows.filter((r) => !r.keyless && !r.present);
+const missingActive = activeAdminRows.filter((r) => !r.present);
 const missingOptional = disabledAdminRows.filter((r) => r.keyEnv && !r.present);
 const adminData = {
   generatedAt: builtAt,
@@ -279,6 +299,7 @@ const adminData = {
     "وضعیت کلیدها فقط از روی متغیرهای محیطی اجرای جاری محاسبه می‌شود (در Actions: Secrets؛ در اجرای محلی: فایل .env). مقدار هیچ کلیدی ذخیره یا نمایش داده نمی‌شود.",
     "برای GitHub Actions: Settings → Secrets and variables → Actions → New repository secret؛ نام را دقیقاً از ستون «Secret در Actions» بگذار.",
     "برای اجرای محلی: نام متغیر ستون «کلید در .env» را در فایل .env ریشهٔ ریپو بگذار؛ فایل .env هرگز کامیت نمی‌شود.",
+    "منابع فعالِ کلیددار به‌محض وجود کلید در .env یا Secrets، در اجرای بعدی خودکار تست می‌شوند؛ نیازی به ویرایش providers.json نیست.",
     "پراوایدرهای محلی (مثل omniroute با آدرس 127.0.0.1) در GitHub Actions قابل تست نیستند.",
   ],
 };
@@ -683,6 +704,7 @@ const activeTokenRows = activeAdminRows
     let keyBadge;
     if (r.keyless) keyBadge = '<span class="pill ok">⚪ بدون کلید</span>';
     else if (r.present) keyBadge = '<span class="pill ok">✅ موجود</span>';
+    else if (r.keyOk) keyBadge = '<span class="pill warn">⚠️ ناقص (متغیر همراه)</span>';
     else keyBadge = '<span class="pill bad">❌ تنظیم نشده</span>';
     const stateBadge =
       r.state === "ok"
@@ -690,28 +712,55 @@ const activeTokenRows = activeAdminRows
         : r.state === "blocked"
           ? `<span class="bad-t">⛔ ${esc(r.stateText)}</span><div class="small muted">${esc(r.stateDetail)}</div>`
           : `<span class="muted">${esc(r.stateText)}</span>`;
+    const extraEnvCell = r.extraEnv.length
+      ? `<div class="small">${r.extraEnv.map((e) => `<span class="code">${esc(e.name)}</span> ${e.present ? "✅" : "❌"}`).join("<br>")}</div>`
+      : "";
+    const extraSecretCell = r.extraEnv.length
+      ? `<div class="small">${r.extraEnv.map((e) => `<span class="code">${esc(e.secretName)}</span>`).join("<br>")}</div>`
+      : "";
+    const helpLinks = [];
+    if (r.keyUrl) helpLinks.push(`<a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">دریافت کلید / ثبت‌نام</a>`);
+    if (!r.keyless) helpLinks.push(`<a href="${esc(secretsUrl)}" target="_blank" rel="noopener">افزودن در GitHub Secrets</a>`);
+    const missingHelp = r.missingEnvs
+      .map(
+        (m) => `<div>برای <span class="code">${esc(m.name)}</span>${m.url ? ` (<a href="${esc(m.url)}" target="_blank" rel="noopener">لینک</a>)` : ""}: خط <span class="code">${esc(m.name)}=...</span> در <span class="code">.env</span> یا secret با نام <span class="code">${esc(m.secretName)}</span>${m.note ? ` — ${esc(m.note)}` : ""}</div>`,
+      )
+      .join("");
+    const helpCell =
+      `${helpLinks.join(" · ") || "—"}` +
+      `${r.aliasNote ? `<div class="muted">${esc(r.aliasNote)}</div>` : ""}` +
+      `${missingHelp}`;
     return `<tr>
       <td class="wrapcell"><b>${esc(r.label)}</b> <span class="model small">${esc(r.id)}</span>${r.localOnly ? '<div class="small warn-t">محلی؛ در GitHub Actions تست نمی‌شود</div>' : ""}</td>
-      <td>${r.keyEnv ? `<span class="code">${esc(r.keyEnv)}</span>` : '<span class="muted">—</span>'}</td>
-      <td>${r.secretName ? `<span class="code">${esc(r.secretName)}</span>` : '<span class="muted">—</span>'}</td>
+      <td>${r.keyEnv ? `<span class="code">${esc(r.keyEnv)}</span>` : '<span class="muted">—</span>'}${extraEnvCell}</td>
+      <td>${r.secretName ? `<span class="code">${esc(r.secretName)}</span>` : '<span class="muted">—</span>'}${extraSecretCell}</td>
       <td>${keyBadge}</td>
       <td class="wrapcell">${stateBadge}</td>
-      <td class="wrapcell small">${r.keyUrl ? `<a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">دریافت کلید</a>` : "—"}${r.aliasNote ? `<div class="muted">${esc(r.aliasNote)}</div>` : ""}${!r.keyless && !r.present ? `<div>خط <span class="code">${esc(r.keyEnv)}=YOUR_KEY</span> در <span class="code">.env</span> یا secret با نام <span class="code">${esc(r.secretName)}</span></div>` : ""}</td>
+      <td class="wrapcell small">${helpCell}</td>
     </tr>`;
   })
   .join("");
 
 const missingListHtml = missingActive.length
   ? `<div class="card" style="border-color:#fecaca;background:#fff7f7">
-      <b class="bad-t">این توکن‌ها را باید اضافه کنی (${esc(fmtNum(missingActive.length, 0))} مورد):</b>
+      <b class="bad-t">این کلیدها/متغیرها را باید اضافه کنی (${esc(fmtNum(missingActive.length, 0))} منبع):</b>
       <ul class="list">
         ${missingActive
           .map(
             (r) => `<li>
-              <span class="code">${esc(r.keyEnv)}</span> برای <b>${esc(r.label)}</b>
-              ${r.secretName && r.secretName !== r.keyEnv ? ` · Secret در Actions: <span class="code">${esc(r.secretName)}</span>` : ""}
-              ${r.keyUrl ? ` · <a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">دریافت کلید</a>` : ""}
-              <div class="small muted">محلی: <span class="code">${esc(r.keyEnv)}=YOUR_KEY</span> در <span class="code">.env</span> · GitHub: Settings → Secrets and variables → Actions → New repository secret با نام <span class="code">${esc(r.secretName)}</span></div>
+              <b>${esc(r.label)}</b> <span class="model small">${esc(r.id)}</span>
+              ${r.aliasNote ? `<div class="small muted">${esc(r.aliasNote)}</div>` : ""}
+              ${r.missingEnvs
+                .map(
+                  (m) => `<div style="margin-top:4px">
+                    <span class="code">${esc(m.name)}</span>
+                    ${m.url ? ` · <a href="${esc(m.url)}" target="_blank" rel="noopener">دریافت کلید</a>` : ""}
+                    ${!r.keyless ? ` · <a href="${esc(secretsUrl)}" target="_blank" rel="noopener">افزودن در GitHub Secrets</a>` : ""}
+                    ${m.secretName && m.secretName !== m.name ? ` · Secret در Actions: <span class="code">${esc(m.secretName)}</span>` : ""}
+                    <div class="small muted">محلی: <span class="code">${esc(m.name)}=...</span> در <span class="code">.env</span> · GitHub: Settings → Secrets and variables → Actions → New repository secret با نام <span class="code">${esc(m.secretName)}</span>${m.note ? ` · ${esc(m.note)}` : ""}</div>
+                  </div>`,
+                )
+                .join("")}
             </li>`,
           )
           .join("")}
@@ -726,7 +775,7 @@ const missingOptionalHtml = missingOptional.length
       <ul class="list">
         ${missingOptional
           .map(
-            (r) => `<li><span class="code">${esc(r.keyEnv)}</span> برای <span class="model">${esc(r.id)}</span>${r.keyUrl ? ` · <a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">دریافت کلید</a>` : ""} <span class="small muted">— ${esc(r.reason || "")}</span></li>`,
+            (r) => `<li><span class="code">${esc(r.keyEnv)}</span> برای <span class="model">${esc(r.id)}</span>${r.keyUrl ? ` · <a href="${esc(r.keyUrl)}" target="_blank" rel="noopener">دریافت کلید</a>` : ""} · <a href="${esc(secretsUrl)}" target="_blank" rel="noopener">افزودن در GitHub Secrets</a> <span class="small muted">— ${esc(r.reason || "")}</span></li>`,
           )
           .join("")}
       </ul>

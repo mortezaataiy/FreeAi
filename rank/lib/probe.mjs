@@ -21,6 +21,7 @@ async function httpCall({ provider, model, apiKey, prompt, maxTokens = 1024, tim
     maxTokens,
     timeoutMs,
     stream,
+    extraBody: provider.extraBody,
   });
   return {
     ok: r.ok,

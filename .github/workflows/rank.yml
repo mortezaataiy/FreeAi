@@ -48,6 +48,21 @@ jobs:
       ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OMNIROUTE_API_KEY: ${{ secrets.OMNIROUTE_API_KEY }}
+      # New keyed providers: once the matching secret exists, the next run tests
+      # them automatically (missing keys are reported as blocked by run.mjs).
+      FREEINFERENCE_API_KEY: ${{ secrets.FREEINFERENCE_API_KEY }}
+      AIHUBMIX_API_KEY: ${{ secrets.AIHUBMIX_API_KEY }}
+      REQUESTY_API_KEY: ${{ secrets.REQUESTY_API_KEY }}
+      AETHERCOMPUTEE_API_KEY: ${{ secrets.AETHERCOMPUTEE_API_KEY }}
+      REGOLO_API_KEY: ${{ secrets.REGOLO_API_KEY }}
+      KADO_API_KEY: ${{ secrets.KADO_API_KEY }}
+      CLOUDFLARE_WORKERS_AI_API_KEY: ${{ secrets.CLOUDFLARE_WORKERS_AI_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      LLMTR_API_KEY: ${{ secrets.LLMTR_API_KEY }}
+      LLM_KIWI_API_KEY: ${{ secrets.LLM_KIWI_API_KEY }}
+      INFERBASE_API_KEY: ${{ secrets.INFERBASE_API_KEY }}
+      BF16_API_KEY: ${{ secrets.BF16_API_KEY }}
+      UNCENSOREDLABS_API_KEY: ${{ secrets.UNCENSOREDLABS_API_KEY }}
       # Local .env key is lowercase t; GitHub secret is TOKENHARBOR_API_KEY.
       # Workflow env names are case-insensitive, so only one key is allowed here;
       # rank/lib/env.mjs matches it case-insensitively.
