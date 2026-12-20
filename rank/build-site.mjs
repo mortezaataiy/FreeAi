@@ -664,7 +664,7 @@ const legendHtml = legendRows
 
 const podiumHtml = podium
   .map((e, i) => {
-    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری همین اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "بدون قدرت";
+    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری همین اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "نامعلوم · فرض ۰٫۴";
     return `<article class="pcard${i === 0 ? " first" : ""}">
       <div class="rk">
         <span class="rk-badge">${esc(e.rank)}</span>
@@ -687,7 +687,7 @@ const rankingRows = ranked
   .map((e) => {
     const obs = observedSummary(e);
     const search = `${e.provider}/${e.model} ${providerById[e.provider]?.label || ""}`.toLowerCase();
-    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری این اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "—";
+    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری این اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "نامعلوم (فرض ۰٫۴)";
     return `<tr class="${e.rank <= 3 ? `r${e.rank}` : ""}" data-search="${esc(search)}">
       <td><span class="rank-n">${esc(e.rank)}</span></td>
       <td class="wrapcell"><div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}${e.specialized ? ' <span class="pill warn">فقط‌ابزار</span>' : ""}</span><span class="model mid">${esc(e.model)}</span><span class="tiny">${siteCell(e.provider)}</span></div></div></td>
@@ -898,7 +898,7 @@ const indexHtml = `<!doctype html>
     <div class="sec-head">
       <div>
         <h2 class="sec"><span class="dot"></span>رتبه‌بندی کامل</h2>
-        <p class="sec-desc">امتیاز = ۱۰۰ × میانگین مساوی سه ضریب: «سرعت+پایداری» (پایداری ۰٫۶۸۷۵ + سرعت ۰٫۳۱۲۵ درون آن)، «قدرت» و «سقف رایگان». اگر قدرت نامعلوم باشد، فقط دو ضریب دیگر میانگین گرفته می‌شوند. «~» یعنی سقف اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده.</p>
+        <p class="sec-desc">امتیاز = ۱۰۰ × میانگین مساوی سه ضریب: «سرعت+پایداری» (پایداری ۰٫۶۸۷۵ + سرعت ۰٫۳۱۲۵ درون آن)، «قدرت» و «سقف رایگان». قدرت نامعلوم با مقدار پیش‌فرض ۰٫۴ و سقف نامعلوم با ضریب ۱ (بدون جریمه) حساب می‌شود. «~» یعنی سقف اعلام نشده.</p>
       </div>
       <div class="controls" style="margin:0">
         <span class="search">
