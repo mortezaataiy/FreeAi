@@ -310,7 +310,7 @@ const siteCell = (providerId) => {
   if (!site) return "—";
   try {
     const host = new URL(site).host.replace(/^www\./, "");
-    return `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(host)}</a>`;
+    return `<a class="site-link" href="${esc(site)}" target="_blank" rel="noopener">${esc(host)}</a>`;
   } catch {
     return esc(site);
   }
@@ -326,68 +326,229 @@ const quotaCell = (providerId) => {
 
 // ---- build HTML -------------------------------------------------------------
 const CSS = `
-:root{--bg:#f6f8fb;--card:#fff;--ink:#172033;--muted:#637083;--line:#e3e8ef;--brand:#0f766e;--brand2:#115e59;--ok:#0b7a53;--warn:#b45309;--bad:#b42318;--soft:#f1f5f9;--radius:14px}
+:root{
+  --bg:#11120f;--bg2:#151611;--card:#181a14;--card2:#1d1f18;--line:#2b2d24;--line2:#3a3d31;
+  --ink:#f2f0e8;--muted:#a3a498;--dim:#77786c;
+  --accent:#e8a574;--accent-ink:#1b130c;--teal:#8fd3c1;--yellow:#e7c66b;--lav:#b9a8e8;--blue:#7fb2e5;--pink:#ef9db3;
+  --good:#7ed6a5;--warn:#f0bf7a;--bad:#ef8f8f;--soft:#22241c;--radius:18px;--radius-sm:12px;
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+html[data-theme="light"]{
+  --bg:#f7f5ef;--bg2:#efede1;--card:#ffffff;--card2:#faf8f1;--line:#e3ded0;--line2:#d2ccb9;
+  --ink:#1c1d17;--muted:#5e5f56;--dim:#88897c;
+  --accent:#c56a2e;--accent-ink:#fff8f0;--teal:#1f8f7a;--yellow:#a97912;--lav:#6f5bb5;--blue:#2e73b8;--pink:#b84c73;
+  --good:#177a4c;--warn:#9a5b08;--bad:#b42318;--soft:#f0ede2;--shadow:0 14px 40px rgba(40,32,10,.08);
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0}
-body{font-family:Vazirmatn,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;direction:rtl}
-a{color:var(--brand);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#06b6d4);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
-h1{font-size:1.35rem;margin:0}
-.sub{color:var(--muted);font-size:.85rem}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.86rem;color:var(--ink)}
-nav a:hover{border-color:var(--brand);text-decoration:none;color:var(--brand)}
-.banner{border-radius:var(--radius);padding:12px 16px;margin:12px 0;border:1px solid #f5d0a9;background:#fff7ed;color:#7c2d12}
-.banner.ok{border-color:#b7ebd1;background:#ecfdf5;color:#065f46}
-.banner.bad{border-color:#fecaca;background:#fef2f2;color:#991b1b}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
-.stat .k{color:var(--muted);font-size:.8rem}
-.stat .v{font-size:1.5rem;font-weight:800;margin-top:2px}
-.best{border:1px solid #b7ebd1;background:linear-gradient(180deg,#f0fdfa,#fff)}
-.best h2{margin:0 0 4px;font-size:1.05rem}
-.model{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;display:inline-block;font-size:.9rem}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--soft);font-size:.78rem;margin:2px}
-.pill.ok{background:#e7f7ef;color:#065f46}
-.pill.warn{background:#fff7ed;color:#9a3412}
-.pill.bad{background:#fef2f2;color:#991b1b}
-.pill.new{background:#ede9fe;color:#5b21b6}
-section{margin-top:26px}
-h2.sec{font-size:1.12rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-h2.sec .dot{width:9px;height:9px;border-radius:50%;background:var(--brand)}
-.card p{margin:.25rem 0}
-.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-input[type=search]{padding:9px 12px;border:1px solid var(--line);border-radius:10px;min-width:240px;font:inherit;background:#fff}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-table{border-collapse:collapse;width:100%;font-size:.86rem}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}
-th{background:#f8fafc;color:#475569;font-weight:700;position:sticky;top:0}
+body{
+  font-family:Vazirmatn,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);
+  line-height:1.75;direction:rtl;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 85% -10%, rgba(232,165,116,.09), transparent 60%),radial-gradient(700px 380px at 5% 0%, rgba(143,211,193,.06), transparent 60%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+button{font:inherit}
+.num{font-variant-numeric:tabular-nums}
+.model{font-family:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,monospace;direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.86rem;letter-spacing:-.01em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.wrap{max-width:1300px;margin:0 auto;padding:0 26px 70px}
+.shell{max-width:1300px;margin:0 auto;padding:0 26px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1300px;margin:0 auto;padding:0 26px;height:68px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:0 0 auto}
+.logo svg{width:22px;height:22px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-txt b{font-size:.98rem;font-weight:800;white-space:nowrap}
+.brand-txt span{font-size:.68rem;color:var(--dim);letter-spacing:.02em}
+nav.nav{display:flex;align-items:center;gap:4px;margin-inline-start:14px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav.nav::-webkit-scrollbar{display:none}
+nav.nav a{padding:7px 11px;border-radius:999px;font-size:.82rem;color:var(--muted);white-space:nowrap}
+nav.nav a:hover{color:var(--ink);background:var(--soft)}
+.top-actions{display:flex;align-items:center;gap:9px;margin-inline-start:auto}
+.icon-btn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{color:var(--ink);border-color:var(--line2)}
+.cta{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.83rem;border:1px solid transparent;transition:transform .15s ease,filter .15s ease}
+.cta:hover{color:var(--accent-ink);filter:brightness(1.06);transform:translateY(-1px)}
+.ghost{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:.83rem;background:transparent}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* legacy header used by admin */
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 18px}
+.top .brand-txt b,.top h1{font-size:1.25rem;margin:0}
+.top nav{display:flex;flex-wrap:wrap;gap:8px}
+.top nav a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:.83rem;color:var(--muted)}
+.top nav a:hover{border-color:var(--accent);color:var(--accent)}
+.sub{color:var(--muted);font-size:.83rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start;padding:40px 0 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:.74rem;color:var(--muted);background:var(--card)}
+.eyebrow .live{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 18%,transparent)}
+.hero h1{font-size:clamp(2.05rem,4vw,3.15rem);line-height:1.3;margin:14px 0 12px;font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{color:var(--muted);font-size:.98rem;max-width:54ch;margin:0 0 18px}
+.hero-stats{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;margin:18px 0 20px}
+.big-stat .v{font-size:clamp(2.7rem,5vw,4.1rem);font-weight:900;line-height:1;letter-spacing:-.03em}
+.big-stat .v small{font-size:1rem;font-weight:600;color:var(--dim);letter-spacing:0}
+.big-stat .k{font-size:.78rem;color:var(--muted);margin-top:6px}
+.mini-stat .v{font-size:1.55rem;font-weight:800;line-height:1.1}
+.mini-stat .k{font-size:.74rem;color:var(--dim);margin-top:4px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-meta{margin-top:16px;font-size:.75rem;color:var(--dim)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 18px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.panel-head b{font-size:.95rem}
+.panel-head span{font-size:.74rem;color:var(--dim)}
+.stack{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--soft);gap:2px}
+.stack i{display:block;height:100%}
+.seg-good{background:var(--teal)}.seg-mid{background:var(--yellow)}.seg-low{background:var(--lav)}.seg-bad{background:var(--bad)}
+.legend{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:11px}
+.legend li{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:9px;font-size:.82rem}
+.legend .dot{width:9px;height:9px;border-radius:3px}
+.legend .bar{grid-column:2 / 4;height:4px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:-4px}
+.legend .bar i{display:block;height:100%;border-radius:999px}
+.legend b{font-weight:700}
+.legend .c{color:var(--muted);font-variant-numeric:tabular-nums}
+.panel-foot{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:.72rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 12px}
+
+/* sections */
+section{margin-top:46px;scroll-margin-top:88px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+h2.sec{font-size:1.35rem;margin:0;display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+h2.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.sec-desc{color:var(--muted);font-size:.84rem;margin:0;max-width:78ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card p{margin:.3rem 0}
+.soft-card{background:var(--card2)}
+
+/* banners */
+.banner{border-radius:var(--radius-sm);padding:12px 16px;margin:12px 0;border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--card));color:var(--warn);font-size:.85rem}
+.banner.ok{border-color:color-mix(in srgb,var(--good) 40%,var(--line));background:color-mix(in srgb,var(--good) 9%,var(--card));color:var(--good)}
+.banner.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad)}
+.alert-card{border-radius:var(--radius);padding:16px 18px;border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));background:color-mix(in srgb,var(--bad) 8%,var(--card))}
+.alert-card.warn{border-color:color-mix(in srgb,var(--warn) 40%,var(--line));background:color-mix(in srgb,var(--warn) 8%,var(--card))}
+
+/* podium */
+.podium{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.pcard.first{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card))}
+.pcard .rk{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--dim)}
+.rk-badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--soft);color:var(--muted);font-weight:800;font-size:.8rem}
+.pcard.first .rk-badge{background:var(--accent);color:var(--accent-ink)}
+.pcard .pmodel{font-weight:800;font-size:.95rem;line-height:1.45}
+.pcard .pname{color:var(--muted);font-size:.76rem}
+.pcard .pscore{display:flex;align-items:baseline;gap:5px;margin-top:2px}
+.pcard .pscore b{font-size:2rem;font-weight:900;line-height:1;letter-spacing:-.02em}
+.pcard .pscore span{font-size:.72rem;color:var(--dim)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:6px}
+.metric .k{font-size:.68rem;color:var(--dim)}
+.metric .v{font-size:.84rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mbar{height:4px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}
+.mbar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.pcard .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted)}
+
+/* pills & badges */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--soft);font-size:.7rem;font-weight:600;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border-color:color-mix(in srgb,var(--good) 30%,transparent)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.pill.new{background:color-mix(in srgb,var(--lav) 16%,transparent);color:var(--lav);border-color:color-mix(in srgb,var(--lav) 32%,transparent)}
+.pbadge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;font-weight:800;font-size:.74rem;flex:0 0 auto;border:1px solid color-mix(in srgb,var(--pc,var(--accent)) 38%,transparent);background:color-mix(in srgb,var(--pc,var(--accent)) 16%,transparent);color:color-mix(in srgb,var(--pc,var(--accent)) 72%,var(--ink))}
+.pwrap{display:flex;align-items:center;gap:10px;min-width:0}
+.ptxt{display:flex;flex-direction:column;line-height:1.45;min-width:0}
+.ptxt .prov{font-size:.7rem;color:var(--dim)}
+.ptxt .mid{font-weight:700;font-size:.86rem}
+
+/* controls + tables */
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.search{position:relative}
+.search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--dim)}
+input[type=search]{padding:10px 36px 10px 14px;border:1px solid var(--line);border-radius:999px;min-width:280px;font:inherit;font-size:.84rem;background:var(--card);color:var(--ink);outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+input[type=search]::placeholder{color:var(--dim)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.83rem}
+th,td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;white-space:nowrap}
+th{background:var(--card2);color:var(--dim);font-weight:600;font-size:.72rem;position:sticky;top:0;z-index:2;letter-spacing:.01em}
 tr:last-child td{border-bottom:0}
-tr:hover td{background:#fbfdff}
-td.wrapcell{white-space:normal;min-width:200px}
+tbody tr{transition:background .12s ease}
+tbody tr:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+td.wrapcell{white-space:normal;min-width:190px}
+.rank-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--soft);font-weight:800;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+tr.r1 .rank-n{background:var(--accent);color:var(--accent-ink)}
+tr.r2 .rank-n{background:color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink)}
+tr.r3 .rank-n{background:color-mix(in srgb,var(--accent) 26%,transparent);color:var(--accent)}
+.score-cell{display:flex;flex-direction:column;gap:5px;min-width:74px}
+.score-cell b{font-size:1.05rem;font-weight:800;line-height:1}
+.score-cell .raw{font-size:.66rem;color:var(--dim)}
+.score-bar{height:4px;border-radius:999px;background:var(--soft);overflow:hidden}
+.score-bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.cell-main{font-weight:700;font-variant-numeric:tabular-nums}
+.cell-sub{font-size:.68rem;color:var(--dim);font-weight:400;white-space:normal;line-height:1.55;max-width:230px}
 .muted{color:var(--muted)}
-.small{font-size:.8rem}
-.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.82rem;display:inline-block}
-pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto;direction:ltr;text-align:left;font-size:.82rem;line-height:1.6}
+.dim{color:var(--dim)}
+.small{font-size:.78rem}
+.tiny{font-size:.7rem}
+.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;background:var(--soft);padding:2px 7px;border-radius:7px;font-size:.78rem;display:inline-block;border:1px solid var(--line)}
+pre{background:#0d0e0b;color:#e8e6dc;padding:14px;border-radius:12px;overflow:auto;direction:ltr;text-align:left;font-size:.8rem;line-height:1.65;border:1px solid var(--line)}
 .list{margin:6px 0 0;padding:0;list-style:none}
-.list li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.list li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:.84rem}
 .list li:last-child{border-bottom:0}
-.ok-t{color:var(--ok);font-weight:700}
+.ok-t{color:var(--good);font-weight:700}
 .bad-t{color:var(--bad);font-weight:700}
 .warn-t{color:var(--warn);font-weight:700}
-.footer{margin-top:34px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:14px}
-.footer a{margin-left:10px}
-.chart{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:8px 0 14px}
-details summary{cursor:pointer;color:var(--brand);font-size:.85rem;margin-top:6px}
-@media (max-width:640px){.wrap{padding:12px}h1{font-size:1.15rem}th,td{padding:7px 8px}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:14px 0}
+.stat .k{color:var(--muted);font-size:.76rem}
+.stat .v{font-size:1.45rem;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.sep{height:1px;background:var(--line);margin:34px 0 0}
+.footer{margin-top:42px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.footer a{margin-inline-end:12px;color:var(--muted)}
+.footer a:hover{color:var(--accent)}
+.chart{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:4px 0 16px;display:block}
+details summary{cursor:pointer;color:var(--accent);font-size:.82rem;margin-top:6px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.radar-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px}
+.site-link{font-size:.78rem;color:var(--muted);border-bottom:1px dashed var(--line)}
+.site-link:hover{color:var(--accent);border-color:var(--accent)}
+.new-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.footer-note{color:var(--dim);font-size:.72rem;margin-top:8px}
+
+@media (max-width:1050px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .podium{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .wrap,.shell,.topbar-in{padding-inline:15px}
+  .topbar-in{height:60px;gap:8px}
+  .brand-txt span{display:none}
+  nav.nav{display:none}
+  .hero{padding:26px 0 22px}
+  .podium{grid-template-columns:1fr}
+  th,td{padding:9px 9px}
+  input[type=search]{min-width:0;width:100%}
+  .search{flex:1}
+  .footer{flex-direction:column}
+}
 `;
 
 const filterScript = `
 (function(){
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('fradar-theme');if(t)root.setAttribute('data-theme',t);}catch(e){}
+  var btn=document.getElementById('theme-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('fradar-theme',next);}catch(e){}
+  });
   var input=document.getElementById('model-filter');
   if(!input) return;
   var rows=Array.prototype.slice.call(document.querySelectorAll('tr[data-search]'));
@@ -408,62 +569,134 @@ const filterScript = `
 function historyChart() {
   const pts = historyAsc.filter((h) => Number.isFinite(Number(h.topScore))).slice(-40);
   if (pts.length < 2) return "";
-  const W = 760;
-  const H = 170;
-  const padL = 42;
-  const padR = 14;
-  const padT = 16;
-  const padB = 26;
+  const W = 1000;
+  const H = 190;
+  const padL = 44;
+  const padR = 34;
+  const padT = 18;
+  const padB = 28;
   const minS = Math.max(0, Math.floor(Math.min(...pts.map((p) => Number(p.topScore))) / 10) * 10 - 5);
   const maxS = Math.min(100, Math.ceil(Math.max(...pts.map((p) => Number(p.topScore))) / 10) * 10 + 5);
   const span = Math.max(1, maxS - minS);
-  const x = (i) => padL + (i * (W - padL - padR)) / (pts.length - 1);
+  // RTL page: the oldest version sits on the right and time moves leftwards.
+  const x = (i) => padR + ((pts.length - 1 - i) * (W - padL - padR)) / (pts.length - 1);
   const y = (s) => padT + ((maxS - s) * (H - padT - padB)) / span;
   const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(Number(p.topScore)).toFixed(1)}`).join(" ");
+  const area = `${x(0).toFixed(1)},${(H - padB).toFixed(1)} ${line} ${x(pts.length - 1).toFixed(1)},${(H - padB).toFixed(1)}`;
   const dots = pts
     .map(
       (p, i) =>
-        `<circle cx="${x(i).toFixed(1)}" cy="${y(Number(p.topScore)).toFixed(1)}" r="2.6" fill="#0f766e"><title>${esc(p.version)} — ${esc(p.topModel || "")} — ${esc(p.topScore)}</title></circle>`,
+        `<circle cx="${x(i).toFixed(1)}" cy="${y(Number(p.topScore)).toFixed(1)}" r="3" style="fill:var(--card);stroke:var(--accent)" stroke-width="2"><title>${esc(p.version)} — ${esc(p.topModel || "")} — ${esc(p.topScore)}</title></circle>`,
     )
     .join("");
   const grid = [minS, Math.round((minS + maxS) / 2), maxS]
     .map(
       (s) =>
-        `<line x1="${padL}" y1="${y(s).toFixed(1)}" x2="${W - padR}" y2="${y(s).toFixed(1)}" stroke="#e3e8ef" stroke-width="1"/><text x="${padL - 6}" y="${(y(s) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#637083">${esc(s)}</text>`,
+        `<line x1="${padL}" y1="${y(s).toFixed(1)}" x2="${W - padR}" y2="${y(s).toFixed(1)}" style="stroke:var(--line)" stroke-width="1" stroke-dasharray="3 5"/><text x="${padL - 8}" y="${(y(s) + 4).toFixed(1)}" text-anchor="end" font-size="11" style="fill:var(--dim)">${esc(s)}</text>`,
     )
     .join("");
+  const last = pts[pts.length - 1];
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="نمودار امتیاز بهترین مدل در نسخه‌ها">
+    <defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--accent);stop-opacity:.22"/><stop offset="100%" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs>
     ${grid}
-    <polyline points="${line}" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <polygon points="${area}" fill="url(#areaFill)"/>
+    <polyline points="${line}" fill="none" style="stroke:var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
     ${dots}
-    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="10" fill="#637083">${esc(pts[0].version)} → ${esc(pts[pts.length - 1].version)}</text>
+    <circle cx="${x(pts.length - 1).toFixed(1)}" cy="${y(Number(last.topScore)).toFixed(1)}" r="6" style="fill:var(--accent)" opacity=".22"/>
+    <text x="${W - padR}" y="${H - 8}" text-anchor="end" font-size="11" style="fill:var(--dim)">${esc(pts[0].version)}</text>
+    <text x="${padL}" y="${H - 8}" text-anchor="start" font-size="11" style="fill:var(--dim)">${esc(last.version)}</text>
   </svg>`;
 }
 
+const PALETTE = ["#e8a574", "#8fd3c1", "#b9a8e8", "#7fb2e5", "#e7c66b", "#ef9db3", "#9ad18b"];
+function pcolor(id) {
+  let h = 0;
+  for (const c of String(id || "?")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return PALETTE[h % PALETTE.length];
+}
+function pbadge(id) {
+  const c = pcolor(id);
+  const ch = (String(id || "?").trim()[0] || "?").toUpperCase();
+  return `<span class="pbadge" style="--pc:${c}">${esc(ch)}</span>`;
+}
+const mbar = (frac, color) =>
+  `<div class="mbar"><i style="width:${Math.max(0, Math.min(100, Math.round((Number(frac) || 0) * 100)))}%;${color ? `background:${color}` : ""}"></i></div>`;
+const providerLabel = (id) => {
+  const raw = providerById[id]?.label || id;
+  return String(raw).replace(/\s*\(.*?\)\s*/g, "").trim() || id;
+};
+
 const top = ranked[0];
 const backups = ranked.slice(1, 4);
+const podium = ranked.slice(0, 4);
 const newModels = latestRadar?.newModels || [];
 const radarSources = latestRadar?.sources || [];
 const radarProviders = latestRadar?.providers || [];
+
+const stabilityBuckets = {
+  stable: ranked.filter((e) => Number(e.stability) >= 0.9).length,
+  mid: ranked.filter((e) => Number(e.stability) >= 0.6 && Number(e.stability) < 0.9).length,
+  low: ranked.filter((e) => Number(e.stability) < 0.6).length,
+  blocked: blocked.length,
+};
+const distTotal = Math.max(1, stabilityBuckets.stable + stabilityBuckets.mid + stabilityBuckets.low + stabilityBuckets.blocked);
+const segPct = (n) => `${((n / distTotal) * 100).toFixed(2)}%`;
+const legendRows = [
+  { label: "پایدار (≥ ۹۰٪)", n: stabilityBuckets.stable, color: "var(--teal)", cls: "seg-good" },
+  { label: "نسبتاً پایدار (۶۰–۹۰٪)", n: stabilityBuckets.mid, color: "var(--yellow)", cls: "seg-mid" },
+  { label: "ناپایدار (< ۶۰٪)", n: stabilityBuckets.low, color: "var(--lav)", cls: "seg-low" },
+  { label: "مسدود / خطا", n: stabilityBuckets.blocked, color: "var(--bad)", cls: "seg-bad" },
+];
+const distBar = legendRows
+  .filter((r) => r.n > 0)
+  .map((r) => `<i class="${r.cls}" style="width:${segPct(r.n)}"></i>`)
+  .join("");
+const legendHtml = legendRows
+  .map(
+    (r) => `<li>
+      <span class="dot" style="background:${r.color}"></span>
+      <span>${esc(r.label)}</span>
+      <span class="c">${esc(fmtNum(r.n, 0))}</span>
+      <span class="bar"><i style="width:${segPct(r.n)};background:${r.color}"></i></span>
+    </li>`,
+  )
+  .join("");
+
+const podiumHtml = podium
+  .map((e, i) => {
+    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری همین اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "بدون قدرت";
+    return `<article class="pcard${i === 0 ? " first" : ""}">
+      <div class="rk">
+        <span class="rk-badge">${esc(e.rank)}</span>
+        <span>${i === 0 ? "بهترین انتخاب امروز" : `پشتیبان ${esc(fmtNum(i, 0))}`}</span>
+      </div>
+      <div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}${e.specialized ? " · فقط‌ابزار" : ""}</span><span class="model mid">${esc(e.model)}</span></div></div>
+      <div class="pscore"><b>${esc(e.rankScore)}</b><span>از ۱۰۰</span><span style="margin-inline-start:auto" class="tiny dim">خام ${esc(e.rankScoreBase ?? "—")}</span></div>
+      <div class="metrics">
+        <div class="metric"><div class="k">پایداری</div><div class="v">${esc(pct(e.stability))}</div>${mbar(e.stability)}</div>
+        <div class="metric"><div class="k">تأخیر</div><div class="v">${esc(fmtMs(e.latencyMs))}</div></div>
+        <div class="metric"><div class="k">توانایی پایه (T1)</div><div class="v">${esc(pct(e.t1?.total))}</div>${mbar(e.t1?.total ?? 0)}</div>
+        <div class="metric"><div class="k">قدرت</div><div class="v">${e.capability === null || e.capability === undefined ? "—" : esc(pct(e.capability))}</div><div class="tiny dim">${esc(capSrc)}</div></div>
+      </div>
+      <div class="foot">سقف رایگان: <b>${esc(limitCell(e))}</b> · ${siteCell(e.provider)}</div>
+    </article>`;
+  })
+  .join("");
 
 const rankingRows = ranked
   .map((e) => {
     const obs = observedSummary(e);
     const search = `${e.provider}/${e.model} ${providerById[e.provider]?.label || ""}`.toLowerCase();
     const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری این اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "—";
-    return `<tr data-search="${esc(search)}">
-      <td>${esc(e.rank)}</td>
-      <td class="wrapcell"><span class="model">${esc(e.provider)}/${esc(e.model)}</span>${e.specialized ? ' <span class="pill warn">فقط‌ابزار</span>' : ""}</td>
-      <td><b>${esc(e.rankScore)}</b></td>
-      <td>${esc(e.rankScoreBase ?? "—")}</td>
-      <td>${esc(pct(e.stability))}</td>
-      <td>${esc(fmtMs(e.latencyMs))}</td>
-      <td>${esc(pct(e.t1?.total))}</td>
-      <td>${e.capability === null || e.capability === undefined ? "—" : `${esc(pct(e.capability))} <span class="muted small">(${esc(capSrc)})</span>`}</td>
-      <td title="${esc(e.limitPerDay ?? "اعلام نشده")}">${esc(limitCell(e))}</td>
-      <td class="wrapcell"><span title="${esc(obs.title)}">${esc(obs.short)}</span>${e.rateLimit?.statuses?.includes(429) ? ' <span class="pill bad">429</span>' : ""}</td>
-      <td>${siteCell(e.provider)}</td>
-      <td class="wrapcell small muted">${quotaCell(e.provider)}</td>
+    return `<tr class="${e.rank <= 3 ? `r${e.rank}` : ""}" data-search="${esc(search)}">
+      <td><span class="rank-n">${esc(e.rank)}</span></td>
+      <td class="wrapcell"><div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}${e.specialized ? ' <span class="pill warn">فقط‌ابزار</span>' : ""}</span><span class="model mid">${esc(e.model)}</span><span class="tiny">${siteCell(e.provider)}</span></div></div></td>
+      <td><div class="score-cell"><b>${esc(e.rankScore)}</b><div class="score-bar"><i style="width:${Math.max(0, Math.min(100, Number(e.rankScore) || 0))}%"></i></div><span class="raw">خام ${esc(e.rankScoreBase ?? "—")}</span></div></td>
+      <td><div class="cell-main">${esc(pct(e.stability))}</div>${mbar(e.stability)}</td>
+      <td><div class="cell-main">${esc(fmtMs(e.latencyMs))}</div></td>
+      <td><div class="cell-main">${esc(pct(e.t1?.total))} <span class="cell-sub">T1</span></div><div class="cell-sub">قدرت ${e.capability === null || e.capability === undefined ? "—" : esc(pct(e.capability))} · ${esc(capSrc)}</div></td>
+      <td><span class="pill${e.limitFactor >= 0.85 ? " ok" : e.limitFactor >= 0.5 ? "" : " warn"}">${esc(limitCell(e))}</span><div class="cell-sub" title="${esc(obs.title)}">${esc(obs.short)}</div></td>
+      <td>${e.rateLimit?.statuses?.includes(429) ? '<span class="pill bad">429</span>' : '<span class="pill ok">سالم</span>'}</td>
     </tr>`;
   })
   .join("");
@@ -471,10 +704,10 @@ const rankingRows = ranked
 const blockedRows = blocked
   .map(
     (e) => `<tr>
-      <td class="wrapcell"><span class="model">${esc(e.provider)}/${esc(e.model)}</span></td>
-      <td class="wrapcell">${esc(e.blockedReason || e.error || "نامشخص")}</td>
-      <td>${esc(e.t0 ? `${e.t0.passes}/${e.t0.attempts}` : "—")}</td>
-      <td>${esc(fmtMs(e.latencyMs))}</td>
+      <td class="wrapcell"><div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}</span><span class="model mid">${esc(e.model)}</span></div></div></td>
+      <td class="wrapcell"><span class="pill bad">مسدود</span> <span class="small">${esc(e.blockedReason || e.error || "نامشخص")}</span></td>
+      <td><span class="mono">${esc(e.t0 ? `${e.t0.passes}/${e.t0.attempts}` : "—")}</span></td>
+      <td><span class="mono">${esc(fmtMs(e.latencyMs))}</span></td>
     </tr>`,
   )
   .join("");
@@ -566,7 +799,7 @@ const statusBanner = benchOk
   : `<div class="banner bad">اجرای آخر تست کامل نشد (کد خروج <span class="code">${esc(benchStatus)}</span>)؛ این صفحه با آخرین نسخهٔ سالم موجود ساخته شده است.${runUrl ? ` <a href="${esc(runUrl)}" target="_blank" rel="noopener">مشاهدهٔ اجرا</a>` : ""}</div>`;
 
 const bestHtml = top
-  ? `<div class="card best">
+  ? `<div class="card best" style="display:none">
       <h2>بهترین مدل بر اساس تست واقعی</h2>
       <p><span class="model" style="font-size:1.05rem">${esc(top.provider)}/${esc(top.model)}</span></p>
       <p><b>امتیاز ${esc(top.rankScore)}</b> · پایداری ${esc(pct(top.stability))} · تأخیر ${esc(fmtMs(top.latencyMs))} · قدرت ${top.capability === null || top.capability === undefined ? "—" : esc(pct(top.capability))} · سقف ${esc(limitCell(top))}</p>
@@ -577,69 +810,129 @@ const bestHtml = top
   : `<div class="banner bad">هیچ مدل سالمی در آخرین نسخه وجود ندارد. ${runUrl ? `<a href="${esc(runUrl)}" target="_blank" rel="noopener">لاگ اجرا</a> · ` : ""}<a href="admin/">پنل ادمین و وضعیت کلیدها</a></div>`;
 
 const indexHtml = `<!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رادار و بنچمارک مدل‌های رایگان</title>
+<meta name="description" content="رتبه‌بندی زندهٔ مدل‌های رایگان بر اساس تست واقعی سرعت، پایداری و توانایی — به‌روزرسانی خودکار">
+<meta name="theme-color" content="#11120f">
+<title>رادار مدل‌های رایگان — کدام مدل رایگان امروز بهتر است؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('fradar-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>${CSS}</style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="brand">
-      <div class="logo">ر</div>
-      <div>
-        <h1>رادار و بنچمارک مدل‌های رایگان</h1>
-        <div class="sub">تست واقعی سرعت، پایداری، قدرت و سقف رایگان — به‌روزرسانی خودکار با GitHub Actions</div>
-      </div>
-    </div>
-    <nav>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6" opacity=".7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 12 19 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <span class="brand-txt"><b>رادار مدل‌های رایگان</b><span>Free LLM Radar</span></span>
+    </a>
+    <nav class="nav">
       <a href="#ranking">رتبه‌بندی</a>
       <a href="#radar">رادار</a>
       <a href="#limits">محدودیت‌ها</a>
       <a href="#history">تاریخچه</a>
+      <a href="#blocked">مسدودها</a>
       <a href="admin/">پنل ادمین</a>
-      <a href="${repoBase}" target="_blank" rel="noopener">GitHub</a>
     </nav>
+    <div class="top-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" title="تغییر تم روشن/تاریک" aria-label="تغییر تم روشن یا تاریک">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a class="cta" href="${repoBase}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
   </div>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><span class="live"></span> به‌روزرسانی خودکار هر ۶ ساعت · نسخهٔ <span class="mono">${esc(versionName || "—")}</span></span>
+      <h1>کدام مدل رایگان<br>امروز <em>واقعاً بهتر</em> است؟</h1>
+      <p class="lead">همهٔ اعداد از تست واقعی روی همین مخزن می‌آید: سرعت، پایداری، توانایی پایه و پروب‌های سخت — بدون داوری انسانی، بدون تبلیغ، و بدون چاپ هیچ کلیدی.</p>
+      <div class="hero-stats">
+        ${top ? `<div class="big-stat"><div class="v">${esc(top.rankScore)}<small> / ۱۰۰</small></div><div class="k">امتیاز بهترین مدل · <span class="model">${esc(top.provider)}/${esc(top.model)}</span></div></div>` : ""}
+        <div class="mini-stat"><div class="v">${esc(fmtNum(ranked.length, 0))}</div><div class="k">مدل سالم</div></div>
+        <div class="mini-stat"><div class="v">${esc(fmtNum(activeProviders.length, 0))}</div><div class="k">منبع فعال</div></div>
+        <div class="mini-stat"><div class="v">${esc(fmtNum(historyAll.length, 0))}</div><div class="k">نسخهٔ ثبت‌شده</div></div>
+      </div>
+      <div class="hero-cta">
+        <a class="cta" href="#ranking">دیدن جدول رتبه‌بندی ↓</a>
+        <a class="ghost" href="admin/">پنل ادمین و کلیدها</a>
+        <a class="ghost" href="${repoBase}" target="_blank" rel="noopener">مخزن GitHub</a>
+      </div>
+      <div class="hero-meta">آخرین اجرا: ${esc(fmtTime(data.generatedAt))} (تهران) · حالت ${esc(data.mode || "—")} · پروتکل ${esc(data.probeVersion || "hard@3")}</div>
+    </div>
+    <aside class="panel">
+      <div class="panel-head"><b>وضعیت مدل‌ها در آخرین اجرا</b><span>${esc(fmtNum(distTotal, 0))} ردیف</span></div>
+      <div class="stack">${distBar}</div>
+      <ul class="legend">${legendHtml}</ul>
+      <div class="panel-foot">
+        <span>${esc(fmtNum(activeProviders.length, 0))} منبع پیکربندی‌شده</span>
+        <span>${esc(fmtNum(newModels.length, 0))} مدل تازه</span>
+        <span>${esc(fmtNum(specialized.length, 0))} فقط‌ابزار</span>
+      </div>
+    </aside>
+  </section>
+
   ${statusBanner}
-  <div class="grid">
-    <div class="card stat"><div class="k">آخرین به‌روزرسانی</div><div class="v" style="font-size:1.05rem">${esc(fmtTime(data.generatedAt))}</div></div>
-    <div class="card stat"><div class="k">نسخه / حالت</div><div class="v" style="font-size:1.15rem">${esc(versionName || "—")} · ${esc(data.mode || "—")}</div></div>
-    <div class="card stat"><div class="k">مدل سالم</div><div class="v">${esc(fmtNum(ranked.length, 0))}</div></div>
-    <div class="card stat"><div class="k">مسدود / خطا</div><div class="v">${esc(fmtNum(blocked.length, 0))}</div></div>
-    <div class="card stat"><div class="k">مدل تازه در رادار</div><div class="v">${esc(fmtNum(newModels.length, 0))}</div></div>
-    <div class="card stat"><div class="k">پروتکل تست</div><div class="v" style="font-size:1.05rem">${esc(data.probeVersion || "hard@3")}</div></div>
-  </div>
-  ${bestHtml}
+
+  ${podium.length ? `<section id="podium" style="margin-top:6px">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>سکوی برترین‌ها</h2>
+        <p class="sec-desc">بر اساس امتیاز واقعی: پایداری، سرعت، توانایی و ضریب سقف رایگان. عدد «خام» بدون ضریب سقف است.</p>
+      </div>
+    </div>
+    <div class="podium">${podiumHtml}</div>
+    ${!benchOk && runUrl ? `<p class="small" style="margin-top:10px"><a href="${esc(runUrl)}" target="_blank" rel="noopener">لاگ اجرای Actions</a></p>` : ""}
+  </section>` : bestHtml}
+
   <section id="ranking">
-    <h2 class="sec"><span class="dot"></span>رتبه‌بندی کامل</h2>
-    <div class="controls">
-      <input type="search" id="model-filter" placeholder="فیلتر بر اساس نام مدل یا منبع…">
-      <span class="small muted" id="filter-count">${esc(fmtNum(ranked.length, 0))} / ${esc(fmtNum(ranked.length, 0))}</span>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>رتبه‌بندی کامل</h2>
+        <p class="sec-desc">امتیاز = ۱۰۰ × (۰٫۵۵×پایداری + ۰٫۲۵×سرعت نرمال‌شده + ۰٫۲۰×قدرت) × ضریب سقف رایگان. «~» یعنی سقف اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده.</p>
+      </div>
+      <div class="controls" style="margin:0">
+        <span class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="search" id="model-filter" placeholder="فیلتر بر اساس نام مدل یا منبع…">
+        </span>
+        <span class="small muted num" id="filter-count">${esc(fmtNum(ranked.length, 0))} / ${esc(fmtNum(ranked.length, 0))}</span>
+      </div>
     </div>
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th>#</th><th>مدل</th><th>امتیاز</th><th>خام</th><th>پایداری</th><th>تأخیر</th><th>T1</th><th>قدرت</th><th>سقف</th><th>محدودیت مشاهده‌شده</th><th>سایت</th><th>سقف رایگان (توضیح منبع)</th>
+          <th>#</th><th>مدل و منبع</th><th>امتیاز</th><th>پایداری</th><th>تأخیر</th><th>توانایی (T1 / قدرت)</th><th>سقف (ضریب / مشاهده)</th><th>وضعیت</th>
         </tr></thead>
-        <tbody>${rankingRows || '<tr><td colspan="12" class="muted">موردی نیست.</td></tr>'}</tbody>
+        <tbody>${rankingRows || '<tr><td colspan="8" class="muted">موردی نیست.</td></tr>'}</tbody>
       </table>
     </div>
-    <p class="small muted">امتیاز = ۱۰۰ × (۰٫۵۵×پایداری + ۰٫۲۵×سرعت نرمال‌شده + ۰٫۲۰×قدرت) × ضریب سقف رایگان. «~» یعنی سقف روزانه اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده. T1 میانگین سه پروب سادهٔ json/استدلال/فارسی است؛ T0 تست PONG و سرعت است.</p>
+    <p class="footer-note">T1 میانگین سه پروب سادهٔ json / استدلال / فارسی است؛ T0 تست PONG و سرعت است و T2 پروب‌های سخت. ستون «سقف» ضریب اعمال‌شده روی امتیاز است.</p>
     ${specialized.length ? `<p class="small muted">فقط‌ابزار (برای چت آزاد مناسب نیست، از رتبه‌بندی خارج است): ${specialized.map((e) => `<span class="model">${esc(e.provider)}/${esc(e.model)}</span>`).join("، ")}</p>` : ""}
   </section>
 
   <section id="radar">
-    <h2 class="sec"><span class="dot"></span>رادار مدل‌های رایگان</h2>
-    <p class="small muted">هر اجرا کاتالوگ عمومی منابع و کاتالوگ‌های بیرونی را اسکن می‌کند؛ مدل‌های تازه نسبت به نسخهٔ قبل علامت می‌خورند و در انتخاب تست اولویت می‌گیرند.${latestRadar?.generatedAt ? ` آخرین اسکن: ${esc(fmtTime(latestRadar.generatedAt))}${latestRadar.carriedFrom ? ` (از ${esc(latestRadar.carriedFrom)})` : ""}` : ""}</p>
-    <div class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>رادار مدل‌های رایگان</h2>
+        <p class="sec-desc">هر اجرا کاتالوگ عمومی منابع و کاتالوگ‌های بیرونی را اسکن می‌کند؛ مدل‌های تازه نسبت به نسخهٔ قبل علامت می‌خورند و در انتخاب تست اولویت می‌گیرند.${latestRadar?.generatedAt ? ` آخرین اسکن: ${esc(fmtTime(latestRadar.generatedAt))}${latestRadar.carriedFrom ? ` (از ${esc(latestRadar.carriedFrom)})` : ""}` : ""}</p>
+      </div>
+    </div>
+    <div class="card soft-card" style="margin-bottom:14px">
       <b>مدل‌های رایگان تازه در این اجرا</b>
       ${newModelsHtml}
     </div>
-    ${radarSourceCards ? `<div class="grid" style="margin-top:12px">${radarSourceCards}</div>` : ""}
-    ${radarProviderRows ? `<div class="tablewrap" style="margin-top:12px">
+    ${radarSourceCards ? `<div class="radar-cards">${radarSourceCards}</div>` : ""}
+    ${radarProviderRows ? `<div class="tablewrap">
       <table>
         <thead><tr><th>منبع</th><th>روش کشف</th><th>کل کاتالوگ</th><th>رایگان</th><th>انتخاب‌شده برای تست</th><th>تازه</th><th>خطا</th></tr></thead>
         <tbody>${radarProviderRows}</tbody>
@@ -648,8 +941,12 @@ const indexHtml = `<!doctype html>
   </section>
 
   <section id="limits">
-    <h2 class="sec"><span class="dot"></span>میزان محدودیت رایگان (مستند + مشاهده‌شده)</h2>
-    <p class="small muted">سقف مستند از <span class="code">rank/providers.json</span> می‌آید؛ ستون مشاهده‌شده از هدرهای واقعی پاسخ (<span class="code">x-ratelimit-*</span>، <span class="code">ratelimit-*</span>، <span class="code">retry-after</span>) و پاسخ‌های <span class="code">429</span> در T0/T1/T2 ساخته می‌شود. هیچ درخواست اضافه‌ای فقط برای شکستن سقف زده نمی‌شود.</p>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>میزان محدودیت رایگان</h2>
+        <p class="sec-desc">سقف مستند از <span class="code">rank/providers.json</span> می‌آید؛ ستون مشاهده‌شده از هدرهای واقعی پاسخ (<span class="code">x-ratelimit-*</span>، <span class="code">ratelimit-*</span>، <span class="code">retry-after</span>) و پاسخ‌های <span class="code">429</span> در T0/T1/T2 ساخته می‌شود. هیچ درخواست اضافه‌ای فقط برای شکستن سقف زده نمی‌شود.</p>
+      </div>
+    </div>
     <div class="tablewrap">
       <table>
         <thead><tr><th>منبع</th><th>توضیح سقف رایگان</th><th>سقف محاسبه‌شده</th><th>مشاهده‌شده در آخرین اجرا</th></tr></thead>
@@ -659,7 +956,12 @@ const indexHtml = `<!doctype html>
   </section>
 
   <section id="history">
-    <h2 class="sec"><span class="dot"></span>تاریخچهٔ نسخه‌ها</h2>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>تاریخچهٔ نسخه‌ها</h2>
+        <p class="sec-desc">روند امتیاز بهترین مدل در نسخه‌های ثبت‌شده؛ هر نسخه در مخزن دست‌نخورده می‌ماند.</p>
+      </div>
+    </div>
     ${historyChart()}
     <div class="tablewrap">
       <table>
@@ -670,7 +972,12 @@ const indexHtml = `<!doctype html>
   </section>
 
   <section id="blocked">
-    <h2 class="sec"><span class="dot"></span>مسدود / خطا در آخرین اجرا</h2>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>مسدود / خطا در آخرین اجرا</h2>
+        <p class="sec-desc">منابعی که کلید ندارند، پاسخ نمی‌دهند یا محدود شده‌اند؛ «مسدود» یعنی خطای دسترسی/سقف، نه لزوماً کیفیت پایین.</p>
+      </div>
+    </div>
     <div class="tablewrap">
       <table>
         <thead><tr><th>مدل</th><th>دلیل</th><th>T0</th><th>تأخیر</th></tr></thead>
@@ -679,20 +986,21 @@ const indexHtml = `<!doctype html>
     </div>
   </section>
 
-  <div class="footer">
-    <p>همهٔ اعداد از تست واقعی روی اجراکنندهٔ همین مخزن می‌آید؛ هیچ داوری انسانی یا مدل قاضی در کار نیست. کلیدها هرگز در خروجی‌ها چاپ نمی‌شوند و فقط نام متغیر می‌آید.</p>
-    <p>
-      <a href="admin/">پنل ادمین و وضعیت توکن‌ها</a>
+  <footer class="footer">
+    <div>
+      <b>رادار مدل‌های رایگان</b> — همهٔ اعداد از تست واقعی روی اجراکنندهٔ همین مخزن می‌آید؛ هیچ داوری انسانی یا مدل قاضی در کار نیست. کلیدها هرگز چاپ نمی‌شوند.
+      <div class="footer-note">زمان‌بندی: هر ۶ ساعت quick و روزانه یک‌بار deep · اجرای دستی از Actions → Free Models Radar.</div>
+    </div>
+    <div>
+      <a href="admin/">پنل ادمین و توکن‌ها</a>
       <a href="data/latest.json">latest.json</a>
       <a href="data/history.json">history.json</a>
       <a href="data/radar.json">radar.json</a>
       <a href="data/limits.json">limits.json</a>
-      <a href="data/admin.json">admin.json</a>
-      <a href="${repoBase}" target="_blank" rel="noopener">مخزن GitHub</a>
-    </p>
-    <p>زمان‌بندی: هر ۶ ساعت حالت quick و روزانه یک بار حالت deep؛ اجرای دستی از تب Actions → Free Models Radar → Run workflow.</p>
-  </div>
-</div>
+      <a href="${repoBase}" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</main>
 <script>${filterScript}</script>
 </body>
 </html>
@@ -742,7 +1050,7 @@ const activeTokenRows = activeAdminRows
   .join("");
 
 const missingListHtml = missingActive.length
-  ? `<div class="card" style="border-color:#fecaca;background:#fff7f7">
+  ? `<div class="alert-card">
       <b class="bad-t">این کلیدها/متغیرها را باید اضافه کنی (${esc(fmtNum(missingActive.length, 0))} منبع):</b>
       <ul class="list">
         ${missingActive
@@ -769,7 +1077,7 @@ const missingListHtml = missingActive.length
   : `<div class="banner ok">همهٔ کلیدهای منابع فعال موجودند ✅ (منابع بدون کلید هم نیازی ندارند.)</div>`;
 
 const missingOptionalHtml = missingOptional.length
-  ? `<div class="card" style="margin-top:12px;border-color:#fed7aa;background:#fffbeb">
+  ? `<div class="alert-card warn" style="margin-top:12px">
       <b class="warn-t">کلیدهای اختیاری که الان در Actions نیستند (${esc(fmtNum(missingOptional.length, 0))} مورد):</b>
       <p class="small muted">این‌ها برای منابع فعال لازم نیستند؛ فقط اگر بخواهی منابع غیرفعال (بخش پایین‌تر) را فعال کنی، کلیدشان را اضافه کن. اسم‌ها همان نام secret در GitHub Actions هم هستند.</p>
       <ul class="list">
