@@ -86,10 +86,10 @@ export function rankEntries(entries, { priorModels = null } = {}) {
     if (e.status !== "ok") e.blockedReason = classifyBlock(e);
   }
 
-  const rankable = entries.filter((e) => !e.specialized);
+  const rankable = entries.filter((e) => !e.specialized && e.status === "ok");
   rankable.sort((a, b) => b.rankScore - a.rankScore || b.stability - a.stability || (a.latencyMs ?? 1e9) - (b.latencyMs ?? 1e9));
   rankable.forEach((e, i) => (e.rank = i + 1));
-  for (const e of entries.filter((x) => x.specialized)) e.rank = null;
+  for (const e of entries.filter((x) => x.specialized || x.status !== "ok")) e.rank = null;
   return entries;
 }
 
