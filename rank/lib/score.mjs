@@ -1,8 +1,12 @@
-// Ranking: speed + stability first, capability second, free-tier ceiling as a multiplier.
+// Ranking: three factors with equal importance — (speed+stability) as one,
+// capability, and the free-tier ceiling. If capability is unknown it is dropped
+// from the average and the remaining two factors share the weight equally.
 import { readFileSync } from "node:fs";
 import { priorCapability } from "./capability.mjs";
 
-export const W = { stability: 0.55, speed: 0.25, capability: 0.2 };
+export const W = { performance: 1 / 3, capability: 1 / 3, limit: 1 / 3 };
+// Stability and speed form the single performance factor; they keep the old 0.55 : 0.25 ratio.
+export const PERF_SPLIT = { stability: 0.55 / 0.8, speed: 0.25 / 0.8 };
 
 /**
  * The free-tier ceiling is part of the score. A model that answers well but allows
@@ -66,20 +70,28 @@ export function rankEntries(entries, { priorModels = null } = {}) {
     const measured = Number.isFinite(e.t2?.total) ? e.t2.total : null;
     const prior = measured === null ? priorCapability(priorModels, e) : null;
     const capability = measured ?? prior;
+    const { perDay, limitFactor, limitKnown, unlimited } = freeLimit(e.provider, e.model);
 
-    const wSum = capability === null ? W.stability + W.speed : W.stability + W.speed + W.capability;
-    const raw = W.stability * stability + W.speed * speedNorm + (capability === null ? 0 : W.capability * capability);
+    // Three equally-weighted factors: performance (stability+speed), capability (if known), limit.
+    const performance = PERF_SPLIT.stability * stability + PERF_SPLIT.speed * speedNorm;
+    const parts = [performance, limitFactor];
+    if (capability !== null) parts.push(capability);
+    const raw = parts.reduce((sum, v) => sum + v, 0) / parts.length;
+    // "Base" is the same average with a perfect limit factor (1) — score before the ceiling.
+    const baseParts = [performance, 1];
+    if (capability !== null) baseParts.push(capability);
+    const baseRaw = baseParts.reduce((sum, v) => sum + v, 0) / baseParts.length;
+
     e.stability = round(stability);
     e.speedNorm = round(speedNorm);
     e.capability = capability === null ? null : round(capability);
     e.capabilitySource = measured !== null ? "measured" : prior !== null ? "prior" : null;
-    const { perDay, limitFactor, limitKnown, unlimited } = freeLimit(e.provider, e.model);
     e.limitPerDay = perDay;
     e.limitFactor = limitFactor;
     e.limitUnlimited = unlimited;
     e.limitAssumed = !limitKnown && !unlimited;
-    e.rankScoreBase = Math.round((100 * raw) / wSum);
-    e.rankScore = Math.round(((100 * raw) / wSum) * limitFactor);
+    e.rankScoreBase = Math.round(100 * baseRaw);
+    e.rankScore = Math.round(100 * raw);
     e.scoreComplete = capability !== null;
     e.specialized = Boolean(e.specialized);
     // Derived from the raw attempts every time, so reused runs never show a stale reason.

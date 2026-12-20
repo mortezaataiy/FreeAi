@@ -317,7 +317,7 @@ const siteCell = (providerId) => {
 };
 const limitCell = (e) => {
   if (e.limitFactor === null || e.limitFactor === undefined) return "—";
-  return `${e.limitAssumed ? "~" : ""}×${e.limitFactor}`;
+  return `${e.limitAssumed ? "~" : ""}${e.limitFactor}`;
 };
 const quotaCell = (providerId) => {
   const q = providerById[providerId]?.quota;
@@ -887,7 +887,7 @@ const indexHtml = `<!doctype html>
     <div class="sec-head">
       <div>
         <h2 class="sec"><span class="dot"></span>سکوی برترین‌ها</h2>
-        <p class="sec-desc">بر اساس امتیاز واقعی: پایداری، سرعت، توانایی و ضریب سقف رایگان. عدد «خام» بدون ضریب سقف است.</p>
+        <p class="sec-desc">بر اساس امتیاز واقعی: سه ضریب هم‌وزن (سرعت+پایداری، قدرت، سقف رایگان). عدد «خام» همان امتیاز بدون جریمهٔ سقف است.</p>
       </div>
     </div>
     <div class="podium">${podiumHtml}</div>
@@ -898,7 +898,7 @@ const indexHtml = `<!doctype html>
     <div class="sec-head">
       <div>
         <h2 class="sec"><span class="dot"></span>رتبه‌بندی کامل</h2>
-        <p class="sec-desc">امتیاز = ۱۰۰ × (۰٫۵۵×پایداری + ۰٫۲۵×سرعت نرمال‌شده + ۰٫۲۰×قدرت) × ضریب سقف رایگان. «~» یعنی سقف اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده.</p>
+        <p class="sec-desc">امتیاز = ۱۰۰ × میانگین مساوی سه ضریب: «سرعت+پایداری» (پایداری ۰٫۶۸۷۵ + سرعت ۰٫۳۱۲۵ درون آن)، «قدرت» و «سقف رایگان». اگر قدرت نامعلوم باشد، فقط دو ضریب دیگر میانگین گرفته می‌شوند. «~» یعنی سقف اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده.</p>
       </div>
       <div class="controls" style="margin:0">
         <span class="search">
@@ -916,7 +916,7 @@ const indexHtml = `<!doctype html>
         <tbody>${rankingRows || '<tr><td colspan="8" class="muted">موردی نیست.</td></tr>'}</tbody>
       </table>
     </div>
-    <p class="footer-note">T1 میانگین سه پروب سادهٔ json / استدلال / فارسی است؛ T0 تست PONG و سرعت است و T2 پروب‌های سخت. ستون «سقف» ضریب اعمال‌شده روی امتیاز است.</p>
+    <p class="footer-note">T1 میانگین سه پروب سادهٔ json / استدلال / فارسی است؛ T0 تست PONG و سرعت است و T2 پروب‌های سخت. ستون «سقف» ضریب هم‌وزن در میانگین امتیاز است.</p>
     ${specialized.length ? `<p class="small muted">فقط‌ابزار (برای چت آزاد مناسب نیست، از رتبه‌بندی خارج است): ${specialized.map((e) => `<span class="model">${esc(e.provider)}/${esc(e.model)}</span>`).join("، ")}</p>` : ""}
   </section>
 

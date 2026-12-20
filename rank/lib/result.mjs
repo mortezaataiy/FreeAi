@@ -28,7 +28,7 @@ function quotaCell(providerId) {
 // `~` means the ceiling is not published, so the factor comes from the assumed cap.
 function limitCell(e) {
   if (e.limitFactor === null || e.limitFactor === undefined) return "—";
-  return `${e.limitAssumed ? "~" : ""}×${e.limitFactor}`;
+  return `${e.limitAssumed ? "~" : ""}${e.limitFactor}`;
 }
 
 const MODE_LABEL = {
@@ -81,7 +81,7 @@ export function renderRootResult({ mode, runId, at, entries, meta }) {
 - زمان: ${at}
 - runId: \`${runId}\`${meta.sourceRunId && meta.sourceRunId !== runId ? ` (دادهٔ تست از اجرای \`${meta.sourceRunId}\`)` : ""}
 - نسخهٔ پروب: \`${meta.probeVersion}\`
-- وزن‌ها: پایداری ${meta.weights.stability} · سرعت ${meta.weights.speed} · قدرت ${meta.weights.capability}
+- وزن‌ها: سه ضریب مساوی ۱/۳ — سرعت+پایداری ۱/۳ (پایداری 0.6875 · سرعت 0.3125) · قدرت ۱/۳ · سقف ۱/۳
 - منبع قدرت: ${capSource}
 - checksum \`config.json\`: ${meta.configPresent ? (meta.configUnchanged ? "بدون تغییر ✅" : "تغییر کرد ⚠️") : "فایلی وجود ندارد (کلیدها فقط از `.env`) — هیچ فایلی نوشته نشد ✅"}
 
@@ -100,13 +100,13 @@ ${rows || "| — | — | — | — | — | — | — | — | — | — |"}
 
 > T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی (T0 تست PONG و سرعت است؛ T2 پروب‌های سخت).
 >
-> ستون «سقف» ضریب سقف رایگان است: امتیاز در آن ضرب می‌شود تا مدلی که سقف روزانهٔ
-> کمی دارد رتبهٔ یک نگیرد. «~» یعنی سقف روزانه‌اش اعلام نشده و فرض ۱٬۰۰۰ درخواست در
-> روز اعمال شده است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در
-> AGENTS.md بند ۵ و docs/providers.md است.
-${unlimitedProviders.length ? `>\n> این منابع در ستون محدودیت «نامشخص» هستند ولی در امتیاز نامحدود (×1) فرض شده‌اند: ${unlimitedProviders.map((id) => "`" + id + "`").join("، ")}.\n` : ""}
+> ستون «سقف» ضریب سقف رایگان است و در میانگین مساوی سه ضریب (سرعت+پایداری، قدرت، سقف)
+> هم‌وزن است. «~» یعنی سقف روزانه‌اش اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده
+> است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در AGENTS.md بند ۵ و
+> docs/providers.md است.
+${unlimitedProviders.length ? `>\n> این منابع در ستون محدودیت «نامشخص» هستند ولی ضریب سقفشان ۱ فرض شده است: ${unlimitedProviders.map((id) => "`" + id + "`").join("، ")}.\n` : ""}
 ${fromPrior ? `٭ قدرتِ این مدل‌ها از تحقیقات قبلی آمده (` + "`rank/capability.json`" + `) و در همین اجرا اندازه‌گیری نشده.\n` : ""}
-${noCap.length ? `> این مدل‌ها نه T2 داشتند نه رکورد قبلی، پس قدرتشان در امتیاز لحاظ نشده: ${noCap
+${noCap.length ? `> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ امتیازشان میانگین مساوی «سرعت+پایداری» و «سقف» است (بدون ضریب قدرت): ${noCap
     .map((e) => `\`${e.provider}/${e.model}\``)
     .join("، ")}\n` : ""}
 ${specialized.length ? `> فقط-ابزار (\`specialized\`، برای چت آزاد مناسب نیست): ${specialized.map((e) => `\`${e.provider}/${e.model}\``).join("، ")}\n` : ""}

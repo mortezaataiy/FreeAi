@@ -37,7 +37,7 @@ function quotaCell(providerId) {
 // `~` means the ceiling is not published, so the factor comes from the assumed cap.
 function limitCell(e) {
   if (e.limitFactor === null || e.limitFactor === undefined) return "—";
-  return `${e.limitAssumed ? "~" : ""}×${e.limitFactor}`;
+  return `${e.limitAssumed ? "~" : ""}${e.limitFactor}`;
 }
 
 function chainEntry(e, { inline, secrets }) {
@@ -196,7 +196,7 @@ function renderReport({ version, runId, meta, ranked, all }) {
 - runId: \`${runId}\`${meta.sourceRunId && meta.sourceRunId !== runId ? ` (دادهٔ تست از اجرای \`${meta.sourceRunId}\`)` : ""}
 - حالت: \`${meta.mode || "quick"}\`${meta.mode === "deep" ? " (قدرت همین‌جا اندازه‌گیری شده)" : " (سرعت/پایداری؛ قدرت از rank/capability.json)"}
 - probeVersion: \`${meta.probeVersion}\`
-- وزن‌ها: سرعت ${meta.weights.speed} · پایداری ${meta.weights.stability} · قدرت ${meta.weights.capability}
+- وزن‌ها: سه ضریب مساوی ۱/۳ — سرعت+پایداری ۱/۳ (پایداری 0.6875 · سرعت 0.3125) · قدرت ۱/۳ · سقف ۱/۳
 - checksum \`config.json\` قبل/بعد: ${
     meta.configPresent === false
       ? "فایلی وجود ندارد و نوشته نشد ✅"
@@ -217,13 +217,14 @@ ${backups.length ? backups.map((e, i) => `${i + 1}. ${e.provider}/${e.model} —
 ${rows || "| — | — | — | — | — | — | — | — | — | — | — |"}
 
 > T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی.
-> ستون «سقف» ضریب سقف رایگان است (AGENTS.md بند ۵). «~×» یعنی سقف روزانه در آن منبع
-> اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز به کار رفته؛ «×» بدون «~» از مستندات منبع است.
+> ستون «سقف» ضریب سقف رایگان است و در میانگین مساوی سه ضریب (سرعت+پایداری، قدرت، سقف)
+> هم‌وزن است (AGENTS.md بند ۵). «~» یعنی سقف روزانه در آن منبع اعلام نشده و فرض ۱٬۰۰۰
+> درخواست در روز به کار رفته؛ بدون «~» عدد از مستندات منبع است.
 > امتیاز خام هر مدل در models.json زیر rankScoreBase است.
 
-${unlimitedProviders.length ? `> این منابع «نامشخص» نمایش داده می‌شوند ولی در امتیاز نامحدود (×1) فرض شده‌اند: ${unlimitedProviders.join("، ")}\n` : ""}
+${unlimitedProviders.length ? `> این منابع «نامشخص» نمایش داده می‌شوند ولی در امتیاز ضریب سقفشان ۱ فرض شده است: ${unlimitedProviders.join("، ")}\n` : ""}
 ${ranked.some((e) => e.capabilitySource === "prior") ? "٭ قدرت از تحقیقات قبلی (rank/capability.json) آمده و در همین اجرا اندازه‌گیری نشده.\n" : ""}
-${pending.length ? `> این مدل‌ها نه T2 دادند نه رکورد قبلی دارند؛ امتیازشان فقط بر پایهٔ سرعت/پایداری است: ${pending.map((e) => `${e.provider}/${e.model}`).join(", ")}\n` : ""}
+${pending.length ? `> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ امتیازشان میانگین مساوی «سرعت+پایداری» و «سقف» است (بدون ضریب قدرت): ${pending.map((e) => `${e.provider}/${e.model}`).join(", ")}\n` : ""}
 ## ۴. مسدود/خطا
 ${blocked.length ? blocked.map((e) => `- ${e.provider}/${e.model}: ${e.blockedReason || e.error || "نامشخص"}`).join("\n") : "- موردی نیست."}
 ${renderRadar(meta.radar)}
