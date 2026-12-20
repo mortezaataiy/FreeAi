@@ -128,7 +128,9 @@ export async function t0Probe(provider, model, ctx) {
     const r = await callModel(provider, model, {
       apiKey: ctx.apiKey,
       prompt: T0_PROMPT,
-      maxTokens: 32,
+      // Reasoning models spend their budget on reasoning_content before answering;
+      // 32 tokens cut them off with an empty content (HTTP 200 without PONG).
+      maxTokens: 512,
       timeoutMs: ctx.timeoutMs,
       stream,
     });
