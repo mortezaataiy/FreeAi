@@ -1,0 +1,461 @@
+{
+  "version": "v049",
+  "runId": "2026-12-20T12-40-49Z",
+  "generatedAt": "2026-12-20T12:57:06.678Z",
+  "previousVersion": "v048",
+  "providers": [
+    {
+      "provider": "kilo",
+      "keySource": null,
+      "source": "api",
+      "status": 200,
+      "listed": 461,
+      "freeCount": 17,
+      "freeIds": [
+        "kilo-auto/free",
+        "upstage/solar-mini-4-5-free",
+        "prime-intellect/intellect-4:free",
+        "scaledown/toolcall-fast:free",
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "openrouter/free",
+        "recursive/flint-v1.1",
+        "subquadratic/subq-savant-1.4",
+        "scaledown/toolcall",
+        "stealth/glyph-cluster"
+      ],
+      "newIds": [],
+      "tested": [
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "tokenharbor",
+      "keySource": "tokenharbor_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 101,
+      "freeCount": 4,
+      "freeIds": [
+        "mimo-v2.5:free",
+        "deepseek-v4-flash:free",
+        "deepseek-v4.1-flash:free",
+        "mimo-v2.6-flash:free"
+      ],
+      "newIds": [],
+      "tested": [
+        "mimo-v2.6-flash:free",
+        "deepseek-v4-flash:free",
+        "deepseek-v4.1-flash:free",
+        "mimo-v2.5:free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "tokenrouter",
+      "keySource": "TOKENROUTER_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 152,
+      "freeCount": 2,
+      "freeIds": [
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "newIds": [],
+      "tested": [
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "orcarouter",
+      "keySource": "ORCAROUTER_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 180,
+      "freeCount": 3,
+      "freeIds": [
+        "orcarouter/free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "z-ai/glm-5.3-flash-free"
+      ],
+      "newIds": [],
+      "tested": [
+        "z-ai/glm-5.3-flash-free",
+        "deepseek/deepseek-v4.1-flash-1214-free",
+        "orcarouter/free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "mistral",
+      "keySource": "MISTRAL_API_KEY",
+      "source": "api",
+      "status": 200,
+      "listed": 36,
+      "freeCount": 36,
+      "freeIds": [
+        "codestral-2508",
+        "codestral-latest",
+        "mistral-code-latest",
+        "mistral-code-fim-latest",
+        "ministral-14b-2512",
+        "ministral-14b-latest",
+        "ministral-3b-2512",
+        "ministral-3b-latest",
+        "ministral-8b-2512",
+        "ministral-8b-latest",
+        "mistral-medium-latest",
+        "mistral-medium",
+        "mistral-medium-3-5",
+        "mistral-medium-3.5",
+        "mistral-medium-3",
+        "mistral-medium-2604",
+        "mistral-vibe-cli-latest",
+        "mistral-vibe-cli-with-tools",
+        "magistral-medium-latest",
+        "mistral-small-2603",
+        "mistral-small-latest",
+        "mistral-vibe-cli-fast",
+        "magistral-small-latest",
+        "voxtral-small-2507",
+        "voxtral-small-latest",
+        "voxtral-mini-2602",
+        "voxtral-mini-latest",
+        "voxtral-mini-transcribe-3",
+        "voxtral-mini-transcribe-3-0",
+        "voxtral-mini-transcribe-realtime-2602",
+        "voxtral-mini-realtime-2602",
+        "voxtral-mini-realtime-latest",
+        "voxtral-mini-transcribe-realtime-3",
+        "voxtral-mini-transcribe-realtime-3-0",
+        "voxtral-small-transcribe-3",
+        "voxtral-small-transcribe-3-0"
+      ],
+      "newIds": [],
+      "tested": [
+        "codestral-2508"
+      ],
+      "error": null
+    },
+    {
+      "provider": "zai",
+      "keySource": "ZAI_API_KEY",
+      "source": "seed",
+      "status": null,
+      "listed": 0,
+      "freeCount": 3,
+      "freeIds": [
+        "glm-4.7-flash",
+        "glm-4.5-flash",
+        "glm-4.6v-flash"
+      ],
+      "newIds": [],
+      "tested": [
+        "glm-4.7-flash",
+        "glm-4.5-flash",
+        "glm-4.6v-flash"
+      ],
+      "error": null
+    },
+    {
+      "provider": "gemini",
+      "keySource": "GEMINI_API_KEY",
+      "source": "seed",
+      "status": null,
+      "listed": 0,
+      "freeCount": 3,
+      "freeIds": [
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemma-4-31b-it"
+      ],
+      "newIds": [],
+      "tested": [
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemma-4-31b-it"
+      ],
+      "error": null
+    },
+    {
+      "provider": "pollinations",
+      "keySource": null,
+      "source": "seed",
+      "status": 200,
+      "listed": 0,
+      "freeCount": 2,
+      "freeIds": [
+        "openai",
+        "openai-fast"
+      ],
+      "newIds": [],
+      "tested": [
+        "openai",
+        "openai-fast"
+      ],
+      "error": null
+    },
+    {
+      "provider": "grexlabs",
+      "keySource": null,
+      "source": "api",
+      "status": 200,
+      "listed": 303,
+      "freeCount": 21,
+      "freeIds": [
+        "auto:free",
+        "deepseek/deepseek-v4:free",
+        "nvidia/nemotron-3-ultra-550b:free",
+        "meta/llama-3.2-3b:free",
+        "google/gemma-3-4b:free",
+        "meta/llama-3-70b:free",
+        "mistralai/mistral-small-2409:free",
+        "meta/llama-4-maverick:free",
+        "moonshotai/kimi-k4:free",
+        "zhipu/glm-5.3:free",
+        "deepseek/deepseek-r2:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "baidu/ernie-5.5-flash-preview:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "particle-ai/particle-1:free",
+        "inclusionai/ling-3.2-flash:free",
+        "recursive/flint-v1.0:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-31b-it:free",
+        "google/gemma-4-26b-a4b-it:free"
+      ],
+      "newIds": [],
+      "tested": [
+        "zhipu/glm-5.3:free",
+        "moonshotai/kimi-k4:free",
+        "deepseek/deepseek-v4:free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "freeinference",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "aihubmix",
+      "keySource": "AIHUBMIX_API_KEY",
+      "source": "seed",
+      "status": 200,
+      "listed": 0,
+      "freeCount": 5,
+      "freeIds": [
+        "glm-4.7-flash-free",
+        "coding-glm-5.3-flash-free",
+        "coding-glm-5.4-free",
+        "xiaomi-mimo-v2.6-pro-free",
+        "nemotron-3-ultra-550b-a55b-free"
+      ],
+      "newIds": [],
+      "tested": [
+        "glm-4.7-flash-free",
+        "coding-glm-5.3-flash-free",
+        "coding-glm-5.4-free",
+        "xiaomi-mimo-v2.6-pro-free",
+        "nemotron-3-ultra-550b-a55b-free"
+      ],
+      "error": null
+    },
+    {
+      "provider": "requesty",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "aethercomputee",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "regolo",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "kado",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "cloudflare",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "llmtr",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "llmkiwi",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "inferbase",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "bf16",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    },
+    {
+      "provider": "uncensoredlabs",
+      "keySource": null,
+      "source": "none",
+      "status": null,
+      "listed": 0,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "tested": [],
+      "error": "کلید تنظیم نشده"
+    }
+  ],
+  "sources": [
+    {
+      "id": "openrouter",
+      "label": "OpenRouter (public catalogue)",
+      "url": "https://openrouter.ai/api/v1/models",
+      "site": "https://openrouter.ai",
+      "type": "openrouter",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "keyUrl": "https://openrouter.ai/keys",
+      "hasKey": false,
+      "listed": 465,
+      "freeCount": 15,
+      "freeIds": [
+        "prime-intellect/intellect-4:free",
+        "scaledown/toolcall-fast:free",
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "google/gemma-4-31b-it:free",
+        "openrouter/free"
+      ],
+      "newIds": [],
+      "baseline": false,
+      "status": 200,
+      "error": null,
+      "scannedAt": "2026-12-20T12:40:49.423Z"
+    },
+    {
+      "id": "llm7",
+      "label": "LLM7.io (public catalogue)",
+      "url": "https://api.llm7.io/v1/models",
+      "site": "https://llm7.io",
+      "type": "openai",
+      "keyEnv": "LLM7_API_KEY",
+      "keyUrl": "https://llm7.io",
+      "hasKey": false,
+      "listed": 76,
+      "freeCount": 0,
+      "freeIds": [],
+      "newIds": [],
+      "baseline": false,
+      "status": 200,
+      "error": null,
+      "scannedAt": "2026-12-20T12:40:50.012Z"
+    }
+  ],
+  "newModels": []
+}

@@ -3,8 +3,8 @@
 > این فایل بعد از هر اجرا از نو نوشته می‌شود. نسخه‌های تاریخی و کامل در `rank/versions/vNNN/` می‌مانند.
 
 - حالت: **بررسی کن (سریع)**
-- زمان: 2026-12-20T12:22:30.144Z
-- runId: `2026-12-20T12-04-56Z`
+- زمان: 2026-12-20T12:57:06.679Z
+- runId: `2026-12-20T12-40-49Z`
 - نسخهٔ پروب: `hard@3`
 - وزن‌ها: سه ضریب مساوی ۱/۳ — سرعت+پایداری ۱/۳ (پایداری 0.6875 · سرعت 0.3125) · قدرت ۱/۳ · سقف ۱/۳
 - منبع قدرت: `rank/capability.json` — hard@3 · 2026-12-06 (2 مدل)
@@ -13,39 +13,40 @@
 در این حالت فقط سرعت، پایداری و دسترسی‌پذیری اندازه‌گیری شده و قدرت مدل‌ها از تحقیقات قبلی (`rank/capability.json`) آمده است.
 
 ## ۱. بهترین
-gemini/gemini-3.5-flash-lite — امتیاز 79٪، پایداری 100%، تأخیر 1695ms، قدرت —
+gemini/gemini-3.5-flash-lite — امتیاز 71٪، پایداری 100%، تأخیر 379ms، قدرت —
 
 ## ۲. سه پشتیبان
-1. pollinations/openai — امتیاز 75٪، پایداری 100%، تأخیر 189ms، قدرت —
-2. tokenrouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 73٪، پایداری 67%، تأخیر 8460ms، قدرت —
-3. grexlabs/zhipu/glm-5.3:free — امتیاز 72٪، پایداری 83%، تأخیر 2857ms، قدرت —
+1. tokenrouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 70٪، پایداری 100%، تأخیر 22618ms، قدرت —
+2. grexlabs/deepseek/deepseek-v4:free — امتیاز 70٪، پایداری 100%، تأخیر 28622ms، قدرت —
+3. grexlabs/zhipu/glm-5.3:free — امتیاز 66٪، پایداری 83%، تأخیر 2855ms، قدرت —
 
 ## ۳. جدول کامل
 | # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 (پایه) | قدرت | سقف | سایت | محدودیت رایگان |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `gemini/gemini-3.5-flash-lite` | 79 | 100% | 1695 | 100% | — | ~0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 2 | `pollinations/openai` | 75 | 100% | 189 | 100% | — | 0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
-| 3 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 73 | 67% | 8460 | 67% | — | 1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
-| 4 | `grexlabs/zhipu/glm-5.3:free` | 72 | 83% | 2857 | 68% | — | ~0.85 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
-| 5 | `grexlabs/moonshotai/kimi-k4:free` | 71 | 83% | 22672 | 90% | — | ~0.85 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
-| 6 | `grexlabs/deepseek/deepseek-v4:free` | 71 | 83% | 28743 | 79% | — | ~0.85 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
-| 7 | `gemini/gemini-2.5-flash-lite` | 70 | 50% | 285 | 0% | — | 0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 8 | `pollinations/openai-fast` | 69 | 83% | 191 | 67% | — | 0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
-| 9 | `gemini/gemini-2.5-flash` | 58 | 100% | 513 | 100% | — | 0.35 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 10 | `gemini/gemma-4-31b-it` | 56 | 17% | 26152 | 0% | — | 1 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 2.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 1 | `gemini/gemini-3.5-flash-lite` | 71 | 100% | 379 | 100% | — | ~1 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 2 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 70 | 100% | 22618 | 100% | — | 1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
+| 3 | `grexlabs/deepseek/deepseek-v4:free` | 70 | 100% | 28622 | 90% | — | ~1 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
+| 4 | `grexlabs/zhipu/glm-5.3:free` | 66 | 83% | 2855 | 90% | — | ~1 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
+| 5 | `grexlabs/moonshotai/kimi-k4:free` | 66 | 83% | 22552 | 90% | — | ~1 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
+| 6 | `gemini/gemma-4-31b-it` | 58 | 50% | 12771 | 0% | — | 1 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 7 | `aihubmix/xiaomi-mimo-v2.6-pro-free` | 56 | 67% | 40 | 0% | — | 0.5 | [aihubmix.com](https://aihubmix.com) | بدون کارت؛ ۵ درخواست/دقیقه؛ ۱۰۰ درخواست + ۱M توکن در روز به‌ازای هر حساب/مدل (برخی مدل‌ها ۵۰۰ درخواست/روز) |
+| 8 | `pollinations/openai` | 55 | 100% | 217 | 100% | — | 0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
+| 9 | `pollinations/openai-fast` | 51 | 83% | 224 | 67% | — | 0.5 | [pollinations.ai](https://pollinations.ai) | بدون کلید: ۱ درخواست هر ۴۵ ثانیه و حداکثر ۱۰۰ پاسخ در روز برای هر IP (ریست ۰۰:۰۰ UTC)؛ با حساب: ۲۰ درخواست در دقیقه و ۲٬۰۰۰ در روز |
+| 10 | `aihubmix/coding-glm-5.3-flash-free` | 50 | 67% | 95 | 0% | — | 0.5 | [aihubmix.com](https://aihubmix.com) | بدون کارت؛ ۵ درخواست/دقیقه؛ ۱۰۰ درخواست + ۱M توکن در روز به‌ازای هر حساب/مدل (برخی مدل‌ها ۵۰۰ درخواست/روز) |
+| 11 | `gemini/gemini-2.5-flash` | 49 | 100% | 514 | 100% | — | 0.35 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
 
 > T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی (T0 تست PONG و سرعت است؛ T2 پروب‌های سخت).
 >
 > ستون «سقف» ضریب سقف رایگان است و در میانگین مساوی سه ضریب (سرعت+پایداری، قدرت، سقف)
-> هم‌وزن است. «~» یعنی سقف روزانه‌اش اعلام نشده و فرض ۱٬۰۰۰ درخواست در روز اعمال شده
-> است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در AGENTS.md بند ۵ و
-> docs/providers.md است.
+> هم‌وزن است. «~» یعنی سقف روزانه‌اش اعلام نشده و ضریب ۱ (بدون جریمه؛ ممکن است نامحدود
+> باشد) اعمال شده است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در
+> AGENTS.md بند ۵ و docs/providers.md است.
 >
 > این منابع در ستون محدودیت «نامشخص» هستند ولی ضریب سقفشان ۱ فرض شده است: `tokenrouter`.
 
 ٭ قدرتِ این مدل‌ها از تحقیقات قبلی آمده (`rank/capability.json`) و در همین اجرا اندازه‌گیری نشده.
 
-> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ امتیازشان میانگین مساوی «سرعت+پایداری» و «سقف» است (بدون ضریب قدرت): `gemini/gemini-3.5-flash-lite`، `pollinations/openai`، `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`، `grexlabs/zhipu/glm-5.3:free`، `grexlabs/moonshotai/kimi-k4:free`، `grexlabs/deepseek/deepseek-v4:free`، `gemini/gemini-2.5-flash-lite`، `pollinations/openai-fast`، `gemini/gemini-2.5-flash`، `gemini/gemma-4-31b-it`
+> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ در میانگین با مقدار پیش‌فرض ۰٫۴ (کمی پایین‌تر از متوسط) حساب شده‌اند: `gemini/gemini-3.5-flash-lite`، `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`، `grexlabs/deepseek/deepseek-v4:free`، `grexlabs/zhipu/glm-5.3:free`، `grexlabs/moonshotai/kimi-k4:free`، `gemini/gemma-4-31b-it`، `aihubmix/xiaomi-mimo-v2.6-pro-free`، `pollinations/openai`، `pollinations/openai-fast`، `aihubmix/coding-glm-5.3-flash-free`، `gemini/gemini-2.5-flash`
 
 
 ## ۴. مسدود / تست‌نشده
@@ -61,15 +62,14 @@ gemini/gemini-3.5-flash-lite — امتیاز 79٪، پایداری 100%، تأ�
 - `orcarouter/z-ai/glm-5.3-flash-free` — HTTP 200
 - `orcarouter/deepseek/deepseek-v4.1-flash-1214-free` — 429 — محدودیت ظرفیت/نرخ
 - `orcarouter/orcarouter/free` — 402 — نیاز به اعتبار/پرداخت
-- `miarouter/deepseek-v4.1-flash-1017-uncensored` — timeout/شبکه
-- `miarouter/kimi-k3` — timeout/شبکه
-- `miarouter/gpt-6.2-sol` — HTTP 503
 - `mistral/codestral-2508` — 402 — نیاز به اعتبار/پرداخت
-- `zai/glm-4.7-flash` — 429 — محدودیت ظرفیت/نرخ
+- `zai/glm-4.7-flash` — HTTP 200
 - `zai/glm-4.5-flash` — HTTP 200
 - `zai/glm-4.6v-flash` — 429 — محدودیت ظرفیت/نرخ
 - `freeinference/(none)` — کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)
-- `aihubmix/(none)` — کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)
+- `aihubmix/glm-4.7-flash-free` — HTTP 200
+- `aihubmix/coding-glm-5.4-free` — HTTP 200
+- `aihubmix/nemotron-3-ultra-550b-a55b-free` — HTTP 400
 - `requesty/(none)` — کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)
 - `aethercomputee/(none)` — کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)
 - `regolo/(none)` — کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)
@@ -83,7 +83,7 @@ gemini/gemini-3.5-flash-lite — امتیاز 79٪، پایداری 100%، تأ�
 
 ## ۵. رادار مدل‌های رایگان
 
-- مدل رایگان تازه در این اجرا: `miarouter/gpt-6.2-astra`، `miarouter/gpt-6.2-sol`، `miarouter/claude-sonnet-5-5`، `miarouter/gpt-6.3-astra`، `miarouter/kimi-k3`، `miarouter/deepseek-v4.1-flash-1017-uncensored`، `miarouter/Matilda-Noxious-II`
+- مدل رایگان تازه در این اجرا: موردی نیست
 - کاتالوگ‌های بیرونی: OpenRouter (public catalogue): 15 رایگان از 465 · LLM7.io (public catalogue): 0 رایگان از 76
 
 ---
