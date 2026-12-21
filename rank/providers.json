@@ -79,6 +79,7 @@
       "freeFilter": "auto",
       "maxModels": 4,
       "minIntervalMs": 1100,
+      "retry429Ms": 5000,
       "seedModels": [
         "deepseek/deepseek-v4.1-flash-1017-free",
         "deepseek/deepseek-v4.1-flash-1214-free",

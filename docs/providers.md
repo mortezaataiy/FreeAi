@@ -137,6 +137,8 @@ permission_error` می‌دهد: «无头批处理 (codex exec / Batch / SDK) پ
 سقف روزانه‌اش اعلام نشده؛ در `rank/providers.json` به‌درخواست کاربر `quota: "نامشخص"`
 و `limitUnlimited: true` ثبت شده یعنی در جدول «نامشخص» می‌آید ولی امتیازش ضریب ۱
 می‌گیرد. ⚠️ در شرایط استفاده، ایران جزو کشورهای مجاز نیست؛ با احتیاط.
+مدل `-free` گاهی زیر بار درخواست‌های پشت‌سرهم `429 Too many requests` می‌دهد ولی کمی
+بعد دوباره جواب می‌دهد؛ برای همین `retry429Ms: 5000` دارد (یک تلاش مجدد با تأخیر).
 
 ### orcarouter — OrcaRouter
 کلید: `https://orcarouter.ai` → `ORCAROUTER_API_KEY`، Base: `https://api.orcarouter.ai/v1`.

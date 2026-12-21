@@ -9,6 +9,16 @@ const T1_IDS = ["json", "reason", "persian"];
 
 const num = (x) => (Number.isFinite(x) ? x : null);
 
+// Some free gateways (e.g. TokenRouter) throttle rapid bursts with a short 429
+// even though the next request works. A provider can opt into one delayed retry.
+async function callWithRateRetry(provider, model, opts) {
+  const r = await callModel(provider, model, opts);
+  const waitMs = Number(provider.retry429Ms) || 0;
+  if (r.ok || r.status !== 429 || waitMs <= 0) return r;
+  await new Promise((res) => setTimeout(res, waitMs));
+  return callModel(provider, model, opts);
+}
+
 async function httpCall({ provider, model, apiKey, prompt, maxTokens = 1024, timeoutMs = 90000, stream = false, tools }) {
   const r = await chat({
     baseUrl: provider.baseUrl,
@@ -125,7 +135,7 @@ export async function t0Probe(provider, model, ctx) {
   const n = ctx.attempts;
   for (let i = 0; i < n; i++) {
     const stream = i === 0 && provider.transport === "http";
-    const r = await callModel(provider, model, {
+    const r = await callWithRateRetry(provider, model, {
       apiKey: ctx.apiKey,
       prompt: T0_PROMPT,
       // Reasoning models spend their budget on reasoning_content before answering;
@@ -168,7 +178,7 @@ export async function t1Probe(provider, model, ctx) {
   const probes = [];
   for (const suite of suites) {
     const prompt = suite.messages()[0].content;
-    const r = await callModel(provider, model, {
+    const r = await callWithRateRetry(provider, model, {
       apiKey: ctx.apiKey,
       prompt,
       maxTokens: suite.maxTokens,
@@ -201,7 +211,7 @@ export async function t2Textual(provider, model, ctx, suites) {
       out.push({ probe: suite.id, score: 0, detail: "skipped (tool API not supported on this transport)", skipped: true });
       continue;
     }
-    const r = await callModel(provider, model, {
+    const r = await callWithRateRetry(provider, model, {
       apiKey: ctx.apiKey,
       prompt: suite.messages()[0].content,
       maxTokens: suite.maxTokens,
