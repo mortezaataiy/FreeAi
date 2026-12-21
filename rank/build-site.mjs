@@ -319,6 +319,44 @@ const limitCell = (e) => {
   if (e.limitFactor === null || e.limitFactor === undefined) return "—";
   return `${e.limitAssumed ? "~" : ""}${e.limitFactor}`;
 };
+const tok = (n) => {
+  if (!Number.isFinite(n) || n <= 0) return "—";
+  if (n >= 1000000) return `${(n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1)}M`;
+  if (n >= 1000) return `${Math.round(n / 1000)}k`;
+  return String(Math.round(n));
+};
+const contextCell = (e) => {
+  const c = e.context;
+  const decl = c?.declaredTokens ?? e.contextDeclared ?? null;
+  if (!c) return decl ? `${tok(decl)} (تست‌نشده)` : "—";
+  if (c.passed) {
+    const ver = c.verifiedTokens ?? c.testedTokens;
+    if (decl && ver && decl > ver * 1.15) return `${tok(decl)} → تأیید ${tok(ver)}`;
+    if (decl && c.full === false) return `${tok(decl)} → ${tok(ver)} (ناقص)`;
+    return `${tok(decl || ver)} ✓`;
+  }
+  return `${decl ? tok(decl) + " · " : ""}✗ در ${tok(c.testedTokens)}`;
+};
+const contextTitle = (e) => {
+  const c = e.context;
+  if (!c) return e.contextDeclared ? `declared ${e.contextDeclared} (not tested)` : "";
+  const bits = [];
+  if (c.declaredTokens) bits.push(`declared ${c.declaredTokens} (${c.declaredSource || "spec"})`);
+  if (c.verifiedTokens) bits.push(`verified ~${c.verifiedTokens}`);
+  if (c.testedTokens && !c.verifiedTokens) bits.push(`tested ~${c.testedTokens}`);
+  if (c.at) bits.push(`at ${c.at}`);
+  bits.push(c.detail || "");
+  return bits.filter(Boolean).join(" · ");
+};
+const scorePct = (v) => (v === null || v === undefined ? "—" : `${Math.round(Number(v) * 100)}`);
+const capSourceLabel = (e) =>
+  e.capabilitySource === "measured"
+    ? "اندازه‌گیری همین اجرا"
+    : e.capabilitySource === "previous"
+      ? `اندازه‌گیری ${e.capabilityRef?.version || "نسخهٔ قبل"}`
+      : e.capabilitySource === "prior"
+        ? "تحقیقات قبلی"
+        : "نامعلوم · فرض ۰٫۴";
 const quotaCell = (providerId) => {
   const q = providerById[providerId]?.quota;
   return q ? esc(String(q)).replace(/\n/g, " ") : "—";
@@ -664,7 +702,7 @@ const legendHtml = legendRows
 
 const podiumHtml = podium
   .map((e, i) => {
-    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری همین اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "نامعلوم · فرض ۰٫۴";
+    const capSrc = capSourceLabel(e);
     return `<article class="pcard${i === 0 ? " first" : ""}">
       <div class="rk">
         <span class="rk-badge">${esc(e.rank)}</span>
@@ -673,12 +711,12 @@ const podiumHtml = podium
       <div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}${e.specialized ? " · فقط‌ابزار" : ""}</span><span class="model mid">${esc(e.model)}</span></div></div>
       <div class="pscore"><b>${esc(e.rankScore)}</b><span>از ۱۰۰</span><span style="margin-inline-start:auto" class="tiny dim">خام ${esc(e.rankScoreBase ?? "—")}</span></div>
       <div class="metrics">
-        <div class="metric"><div class="k">پایداری</div><div class="v">${esc(pct(e.stability))}</div>${mbar(e.stability)}</div>
-        <div class="metric"><div class="k">تأخیر</div><div class="v">${esc(fmtMs(e.latencyMs))}</div></div>
-        <div class="metric"><div class="k">توانایی پایه (T1)</div><div class="v">${esc(pct(e.t1?.total))}</div>${mbar(e.t1?.total ?? 0)}</div>
-        <div class="metric"><div class="k">قدرت</div><div class="v">${e.capability === null || e.capability === undefined ? "—" : esc(pct(e.capability))}</div><div class="tiny dim">${esc(capSrc)}</div></div>
+        <div class="metric"><div class="k">سرعت + پایداری</div><div class="v">${esc(scorePct(e.performance))}</div><div class="tiny dim">پایداری ${esc(pct(e.stability))} · سرعت ${esc(scorePct(e.speedScore ?? e.speedNorm))}</div>${mbar(e.performance ?? 0)}</div>
+        <div class="metric"><div class="k">قدرت</div><div class="v">${e.capability === null || e.capability === undefined ? "—" : esc(pct(e.capability))}</div><div class="tiny dim">${esc(capSrc)}</div>${mbar(e.capabilityUsed ?? e.capability ?? 0)}</div>
+        <div class="metric"><div class="k">محدودیت</div><div class="v">${esc(scorePct(e.limitScore ?? e.limitFactor))}</div><div class="tiny dim">ضریب ${esc(limitCell(e))}</div>${mbar(e.limitFactor ?? 0)}</div>
+        <div class="metric"><div class="k">کانتکست</div><div class="v" style="font-size:1rem">${esc(contextCell(e))}</div><div class="tiny dim">${esc(fmtMs(e.latencyMs))} · T1 ${esc(pct(e.t1?.total))}</div></div>
       </div>
-      <div class="foot">سقف رایگان: <b>${esc(limitCell(e))}</b> · ${siteCell(e.provider)}</div>
+      <div class="foot">سایت منبع: ${siteCell(e.provider)}</div>
     </article>`;
   })
   .join("");
@@ -687,16 +725,17 @@ const rankingRows = ranked
   .map((e) => {
     const obs = observedSummary(e);
     const search = `${e.provider}/${e.model} ${providerById[e.provider]?.label || ""}`.toLowerCase();
-    const capSrc = e.capabilitySource === "measured" ? "اندازه‌گیری این اجرا" : e.capabilitySource === "prior" ? "تحقیقات قبلی" : "نامعلوم (فرض ۰٫۴)";
+    const capSrc = capSourceLabel(e);
     return `<tr class="${e.rank <= 3 ? `r${e.rank}` : ""}" data-search="${esc(search)}">
       <td><span class="rank-n">${esc(e.rank)}</span></td>
       <td class="wrapcell"><div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}${e.specialized ? ' <span class="pill warn">فقط‌ابزار</span>' : ""}</span><span class="model mid">${esc(e.model)}</span><span class="tiny">${siteCell(e.provider)}</span></div></div></td>
       <td><div class="score-cell"><b>${esc(e.rankScore)}</b><div class="score-bar"><i style="width:${Math.max(0, Math.min(100, Number(e.rankScore) || 0))}%"></i></div><span class="raw">خام ${esc(e.rankScoreBase ?? "—")}</span></div></td>
-      <td><div class="cell-main">${esc(pct(e.stability))}</div>${mbar(e.stability)}</td>
-      <td><div class="cell-main">${esc(fmtMs(e.latencyMs))}</div></td>
-      <td><div class="cell-main">${esc(pct(e.t1?.total))} <span class="cell-sub">T1</span></div><div class="cell-sub">قدرت ${e.capability === null || e.capability === undefined ? "—" : esc(pct(e.capability))} · ${esc(capSrc)}</div></td>
-      <td><span class="pill${e.limitFactor >= 0.85 ? " ok" : e.limitFactor >= 0.5 ? "" : " warn"}">${esc(limitCell(e))}</span><div class="cell-sub" title="${esc(obs.title)}">${esc(obs.short)}</div></td>
-      <td>${e.rateLimit?.statuses?.includes(429) ? '<span class="pill bad">429</span>' : '<span class="pill ok">سالم</span>'}</td>
+      <td><div class="cell-main">${esc(scorePct(e.performance))}</div><div class="cell-sub">پایداری ${esc(pct(e.stability))} · سرعت ${esc(scorePct(e.speedScore ?? e.speedNorm))}</div>${mbar(e.performance ?? 0)}</td>
+      <td><div class="cell-main">${e.capability === null || e.capability === undefined ? "—" : esc(pct(e.capability))}</div><div class="cell-sub">${esc(capSrc)}</div>${mbar(e.capabilityUsed ?? e.capability ?? 0)}</td>
+      <td><div class="cell-main">${esc(scorePct(e.limitScore ?? e.limitFactor))}</div><div class="cell-sub">ضریب ${esc(limitCell(e))} · ${esc(obs.short)}</div>${mbar(e.limitFactor ?? 0)}</td>
+      <td><div class="cell-main">${esc(contextCell(e))}</div><div class="cell-sub" title="${esc(contextTitle(e))}">${e.context?.passed === false ? "ناموفق" : e.context?.passed ? (e.context?.full === false ? "جزئی" : "تأییدشده") : e.contextDeclared ? "تست‌نشده" : "—"}</div></td>
+      <td><div class="cell-main">${esc(pct(e.t1?.total))}</div><div class="cell-sub">T1 · ${esc(fmtMs(e.latencyMs))}</div></td>
+      <td>${e.rateLimit?.statuses?.includes(429) ? '<span class="pill warn">429</span>' : '<span class="pill ok">سالم</span>'}</td>
     </tr>`;
   })
   .join("");
@@ -888,7 +927,7 @@ const indexHtml = `<!doctype html>
     <div class="sec-head">
       <div>
         <h2 class="sec"><span class="dot"></span>سکوی برترین‌ها</h2>
-        <p class="sec-desc">بر اساس امتیاز واقعی: سه ضریب هم‌وزن (سرعت+پایداری، قدرت، سقف رایگان). عدد «خام» همان امتیاز بدون جریمهٔ سقف است.</p>
+        <p class="sec-desc">بر اساس امتیاز واقعی: میانگین مساوی سه امتیاز «سرعت+پایداری»، «قدرت» و «محدودیت»؛ به‌علاوه نتیجهٔ تست واقعی «کانتکست». عدد «خام» همان امتیاز بدون جریمهٔ سقف است.</p>
       </div>
     </div>
     <div class="podium">${podiumHtml}</div>
@@ -899,7 +938,7 @@ const indexHtml = `<!doctype html>
     <div class="sec-head">
       <div>
         <h2 class="sec"><span class="dot"></span>رتبه‌بندی کامل</h2>
-        <p class="sec-desc">امتیاز = ۱۰۰ × میانگین مساوی سه ضریب: «سرعت+پایداری» (پایداری ۰٫۶۸۷۵ + سرعت ۰٫۳۱۲۵ درون آن)، «قدرت» و «سقف رایگان». قدرت نامعلوم با مقدار پیش‌فرض ۰٫۴ و سقف نامعلوم با ضریب ۱ (بدون جریمه) حساب می‌شود. «~» یعنی سقف اعلام نشده.</p>
+        <p class="sec-desc">امتیاز = میانگین مساوی سه امتیاز ۰..۱۰۰: «سرعت+پایداری» (درون آن پایداری ۰٫۶۸۷۵ و سرعت ۰٫۳۱۲۵)، «قدرت» (میانگین پروب‌های T2) و «محدودیت» (ضریب سقف × ۱۰۰). اگر مدلی در این اجرا T2 نداده باشد از آخرین اندازه‌گیری معتبر همان مدل استفاده می‌شود؛ فقط اگر هیچ سابقه‌ای نباشد ۰٫۴ فرض می‌شود. «کانتکست» هم سقف اعلامی از Metadata اتصال و نتیجهٔ تست واقعی است.</p>
       </div>
       <div class="controls" style="margin:0">
         <span class="search">
@@ -912,12 +951,12 @@ const indexHtml = `<!doctype html>
     <div class="tablewrap">
       <table>
         <thead><tr>
-          <th>#</th><th>مدل و منبع</th><th>امتیاز</th><th>پایداری</th><th>تأخیر</th><th>توانایی (T1 / قدرت)</th><th>سقف (ضریب / مشاهده)</th><th>وضعیت</th>
+          <th>#</th><th>مدل و منبع</th><th>امتیاز نهایی</th><th>سرعت + پایداری</th><th>قدرت</th><th>محدودیت</th><th>کانتکست (اعلامی/تست)</th><th>T1 / تأخیر</th><th>وضعیت</th>
         </tr></thead>
-        <tbody>${rankingRows || '<tr><td colspan="8" class="muted">موردی نیست.</td></tr>'}</tbody>
+        <tbody>${rankingRows || '<tr><td colspan="9" class="muted">موردی نیست.</td></tr>'}</tbody>
       </table>
     </div>
-    <p class="footer-note">T1 میانگین سه پروب سادهٔ json / استدلال / فارسی است؛ T0 تست PONG و سرعت است و T2 پروب‌های سخت. ستون «سقف» ضریب هم‌وزن در میانگین امتیاز است.</p>
+    <p class="footer-note">T1 میانگین سه پروب سادهٔ json / استدلال / فارسی است؛ T0 تست PONG و سرعت است و T2 پروب‌های سخت (قدرت). ستون «محدودیت» = ضریب سقف روزانه × ۱۰۰؛ «~» یعنی سقف اعلام نشده و ضریب ۱ (بدون جریمه). کانتکست: سقف اعلامی از Metadata مدل هنگام اتصال و تست واقعی با کلید پنهان در انتهای متن؛ «→ تأیید X» یعنی عدد اعلامی بزرگ‌تر از بازهٔ تست عملی بوده.</p>
     ${specialized.length ? `<p class="small muted">فقط‌ابزار (برای چت آزاد مناسب نیست، از رتبه‌بندی خارج است): ${specialized.map((e) => `<span class="model">${esc(e.provider)}/${esc(e.model)}</span>`).join("، ")}</p>` : ""}
   </section>
 

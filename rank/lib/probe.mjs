@@ -235,3 +235,105 @@ export async function t2Textual(provider, model, ctx, suites) {
   }
   return out;
 }
+
+// Context-limit verification: put a unique key near the end of a long filler and
+// ask the model to return it. Tokens are estimated (4 chars ~ 1 token); the prompt
+// is intentionally a bit below the declared window to leave room for output.
+const CTX_SENTENCE = "the quick brown fox jumps over the lazy dog and checks the log. ";
+
+function contextPrompt(targetTokens, key) {
+  const chars = Math.max(2048, Math.round(targetTokens * 4.8));
+  const reps = Math.max(1, Math.ceil(chars / CTX_SENTENCE.length));
+  const body = CTX_SENTENCE.repeat(reps).slice(0, chars);
+  const at = Math.floor(body.length * 0.85);
+  const needle = `\nCONTEXT_KEY = "${key}"\n`;
+  return (
+    `The log below contains a literal assigned to CONTEXT_KEY. Read the whole log and reply with ONLY the exact value of CONTEXT_KEY.\n\n` +
+    body.slice(0, at) +
+    needle +
+    body.slice(at) +
+    `\n\nWhat is the exact value of CONTEXT_KEY? Reply with the value only.`
+  );
+}
+
+async function contextAttempt(provider, model, ctx, targetTokens, key) {
+  const t = Date.now();
+  let r = await callModel(provider, model, {
+    apiKey: ctx.apiKey,
+    prompt: contextPrompt(targetTokens, key),
+    maxTokens: 512,
+    timeoutMs: Math.min(Number(ctx.contextTimeoutMs || process.env.CONTEXT_TIMEOUT_MS || 180000), 180000),
+  });
+  const waitMs = Number(provider.retry429Ms) || 0;
+  if (!r.ok && r.status === 429 && waitMs > 0) {
+    await new Promise((res) => setTimeout(res, waitMs));
+    r = await callModel(provider, model, {
+      apiKey: ctx.apiKey,
+      prompt: contextPrompt(targetTokens, key),
+      maxTokens: 512,
+      timeoutMs: Math.min(Number(ctx.contextTimeoutMs || process.env.CONTEXT_TIMEOUT_MS || 180000), 180000),
+    });
+  }
+  const hit = r.ok && new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(r.text || "");
+  return {
+    targetTokens,
+    status: r.status ?? null,
+    ok: Boolean(hit),
+    ms: r.totalMs ?? Date.now() - t,
+    detail: r.ok ? (hit ? "key found" : `key missing (${String(r.text || "").slice(0, 60)})`) : r.error || "request failed",
+  };
+}
+
+/**
+ * Verify the usable input context. `spec` is { contextWindow, maxOutputTokens, source }
+ * extracted from /models. When a declared window is unknown we still verify a floor
+ * of 32k tokens (or smaller tiers if that fails).
+ */
+export async function contextProbe(provider, model, ctx, spec = null) {
+  const declared = Number.isFinite(spec?.contextWindow) && spec.contextWindow > 0 ? spec.contextWindow : null;
+  const maxOutput = Number.isFinite(spec?.maxOutputTokens) && spec.maxOutputTokens > 0 ? spec.maxOutputTokens : null;
+  const maxTest = Math.max(8192, Number(ctx.contextMaxTokens || process.env.CONTEXT_TEST_MAX_TOKENS || 131072));
+  const ceiling = declared ? Math.min(Math.floor(declared * 0.85), maxTest) : Math.min(65536, maxTest);
+  const tiers = [ceiling, 65536, 32768, 16384, 8192, 4096, 2048];
+  const uniqueTiers = [...new Set(tiers.filter((n) => n >= 1024 && n <= ceiling))].sort((a, b) => b - a);
+
+  const started = Date.now();
+  const attempts = [];
+  const key = `CTX-${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
+  let verified = null;
+  let last = null;
+  for (const target of uniqueTiers) {
+    const a = await contextAttempt(provider, model, ctx, target, key);
+    attempts.push(a);
+    last = a;
+    if (a.ok) {
+      verified = target;
+      break;
+    }
+    // An auth/quota/network error won't improve at a smaller size; stop early.
+    if ([401, 402, 403, 404, 429].includes(a.status)) break;
+    if (a.status === null && /timeout|network/i.test(String(a.detail || ""))) break;
+  }
+  const passed = verified !== null;
+  const tested = verified ?? (last?.targetTokens ?? ceiling);
+  const full = declared ? passed && verified >= Math.max(1024, Math.floor(declared * 0.8)) : passed;
+  return {
+    declaredTokens: declared,
+    declaredSource: spec?.source || null,
+    maxOutputTokens: maxOutput,
+    testedTokens: tested,
+    verifiedTokens: verified,
+    passed,
+    full: declared ? Boolean(full) : null,
+    capped: Boolean(declared && declared > maxTest && passed),
+    status: last?.status ?? null,
+    ms: Date.now() - started,
+    detail: passed
+      ? declared && declared > maxTest
+        ? `تأیید تا ~${tested} توکن (سقف تست ${maxTest}) از اعلام ${declared}`
+        : `تأیید تا ~${tested} توکن${declared ? ` از ${declared}` : ""}`
+      : `ناموفق در ~${tested} توکن: ${last?.detail || "پاسخی نرسید"}`,
+    attempts,
+    source: "current",
+  };
+}

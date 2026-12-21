@@ -2,7 +2,7 @@
 // capability, and the free-tier ceiling. Unknown capability gets a low default
 // (UNKNOWN_CAPABILITY) instead of a free pass; unknown quota is not penalized.
 import { readFileSync } from "node:fs";
-import { priorCapability } from "./capability.mjs";
+import { priorCapability, priorMeasured } from "./capability.mjs";
 
 export const W = { performance: 1 / 3, capability: 1 / 3, limit: 1 / 3 };
 // Stability and speed form the single performance factor; they keep the old 0.55 : 0.25 ratio.
@@ -51,7 +51,7 @@ export function freeLimit(providerId, model) {
  * capability = T2 measured in this run, else the prior-research table (quick mode).
  * `capabilitySource` says which one was used, so the output never lies about it.
  */
-export function rankEntries(entries, { priorModels = null } = {}) {
+export function rankEntries(entries, { priorModels = null, measuredModels = null } = {}) {
   // Only models that actually answered set the speed baseline; a fast 429/refusal
   // must not flatten every real latency towards zero.
   const lat = entries.filter((e) => e.status === "ok").map((e) => e.latencyMs).filter((n) => Number.isFinite(n) && n > 0);
@@ -64,8 +64,24 @@ export function rankEntries(entries, { priorModels = null } = {}) {
 
     const speedNorm = fastest && e.latencyMs ? Math.min(1, fastest / e.latencyMs) : 0;
     const measured = Number.isFinite(e.t2?.total) ? e.t2.total : null;
-    const prior = measured === null ? priorCapability(priorModels, e) : null;
-    const knownCapability = measured ?? prior;
+    let knownCapability = measured;
+    let capSource = measured !== null ? "measured" : null;
+    let capRef = null;
+    if (knownCapability === null) {
+      const prev = priorMeasured(measuredModels, e);
+      if (prev && Number.isFinite(prev.value)) {
+        knownCapability = prev.value;
+        capSource = "previous";
+        capRef = { version: prev.version || null, at: prev.at || null, probeVersion: prev.probeVersion || null };
+      }
+    }
+    if (knownCapability === null) {
+      const prior = priorCapability(priorModels, e);
+      if (prior !== null) {
+        knownCapability = prior;
+        capSource = "prior";
+      }
+    }
     // Unknown capability is scored at UNKNOWN_CAPABILITY, not dropped from the average.
     const capability = knownCapability === null ? UNKNOWN_CAPABILITY : knownCapability;
     const { perDay, limitFactor, limitKnown, unlimited } = freeLimit(e.provider, e.model);
@@ -79,7 +95,14 @@ export function rankEntries(entries, { priorModels = null } = {}) {
     e.stability = round(stability);
     e.speedNorm = round(speedNorm);
     e.capability = knownCapability === null ? null : round(knownCapability);
-    e.capabilitySource = measured !== null ? "measured" : prior !== null ? "prior" : null;
+    e.capabilityUsed = round(capability);
+    e.capabilitySource = capSource;
+    e.capabilityRef = capRef;
+    e.performance = round(performance);
+    e.stabilityScore = round(stability);
+    e.speedScore = round(speedNorm);
+    e.capabilityScore = round(capability);
+    e.limitScore = round(limitFactor);
     e.limitPerDay = perDay;
     e.limitFactor = limitFactor;
     e.limitUnlimited = unlimited;

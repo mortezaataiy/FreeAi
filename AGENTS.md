@@ -110,7 +110,18 @@ rank/providers.json ──▶ discover ──▶ rank/runs/<runId>/discovered.js
 
 **T2 — پروب‌های سخت:** از `probes/hard.mjs` با `probeVersion: "hard@3"`:
 `code-hard`، `bug-hunt`، `needle-deep`، `constraint-stack`، `tool-chain`،
-`persian-rule`، `long-output`. سقف پیش‌فرض: ۳ مدل برتر هر اجرا (`--t2-limit`).
+`persian-rule`، `long-output`. در `--mode=deep` پیش‌فرض همهٔ مدل‌های سالم تست می‌شوند
+(`--t2-limit=0` یا `--t2-limit=all`) تا قدرت هیچ مدلی «نامعلوم» نماند؛ برای اجرای
+سبک‌تر می‌توان عدد داد (`--t2-limit=3`).
+
+**تست کانتکست (در deep، برای همهٔ مدل‌های سالم):** سقف اعلامی از Metadata اتصال
+(`/models`: `context_window` / `context_length` / `max_context_length` / `max_model_len` و
+توصیف مدل) استخراج و در `contextDeclared` ثبت می‌شود. سپس با یک کلید پنهان نزدیک انتهای
+متن، کارکرد واقعی تا همان اندازه (سقف عملی پیش‌فرض ۱۳۱٬۰۷۲ توکن، قابل تغییر با
+`--context-max=`) تست می‌شود و اگر پاسخ ۴۰۰/۴۱۳ گرفت، پله‌های کوچک‌تر را امتحان می‌کند تا
+سقف واقعی مشخص شود. نتیجه در `context` هر مدل ذخیره می‌شود: `declaredTokens`،
+`verifiedTokens`، `passed`، `full`، `detail`. این تست امتیاز سه‌ضریبی را تغییر نمی‌دهد و
+به‌عنوان یک ستون/تست جدا در گزارش و سایت می‌آید.
 
 ---
 
@@ -125,9 +136,16 @@ rankScore   = round( 100 × میانگین‌مساوی(performance, capability,
 
 - `stability` = میانگین نرخ موفقیت T0/T1 (۰..۱)
 - `speedNorm` = نرمال‌شدهٔ معکوس میانهٔ latency نسبت به سریع‌ترین مدل همان اجرا
+- **سه امتیاز جداگانهٔ ۰..۱۰۰** در خروجی ذخیره می‌شوند تا ترتیب قابل بازبینی باشد:
+  `performance` (= `performanceScore`) = ۱۰۰ × همان فرمول سرعت+پایداری،
+  `capabilityScore` = ۱۰۰ × قدرت، `limitScore` = ۱۰۰ × `limitFactor`؛
+  و `rankScore` = گردشدهٔ میانگین همان سه امتیاز.
 - `قدرت` = میانگین امتیاز پروب‌های سخت: در `--mode=deep` اندازه‌گیریِ همین اجرا و در
-  `--mode=quick` از `rank/capability.json` (با تاریخ و نسخهٔ پروب). منبعش در
-  `capabilitySource` ثبت می‌شود: `measured` | `prior` | `null`.
+  `--mode=quick` از آخرین اندازه‌گیری T2 همان مدل در نسخه‌های قبلی (`capabilitySource: "previous"`
+  با مرجع `capabilityRef`) و اگر نبود از `rank/capability.json` (`"prior"`). این‌ها هنگام
+  بارگذاری از `rank/versions/vNNN/models.json` خوانده می‌شوند؛ پس برای مدلی که یک بار deep
+  تست شده، دیگر «نامعلوم» نیست. منبعش در `capabilitySource` ثبت می‌شود:
+  `measured` | `previous` | `prior` | `null`.
 - اگر نه T2 بود نه رکورد قبلی (`capability` نامعلوم): از میانگین حذف نمی‌شود؛ با مقدار
   پیش‌فرض `UNKNOWN_CAPABILITY = 0.4` (کمی پایین‌تر از متوسط) حساب می‌شود و
   `scoreComplete: false` می‌ماند. یعنی نبودِ قدرت به مدل امتیاز اضافه نمی‌دهد.
@@ -190,9 +208,10 @@ rankScore   = round( 100 × میانگین‌مساوی(performance, capability,
 ```bash
 node rank/run.mjs --discover                    # فقط کشف و وضعیت منابع
 node rank/run.mjs --mode=quick --emit           # «بررسی کن»: سرعت/پایداری + نسخهٔ جدید
-node rank/run.mjs --mode=deep --emit            # «بررسی عمیق»: T2 هم همین‌جا
+node rank/run.mjs --mode=deep --emit            # «بررسی عمیق»: T2 + تست کانتکست برای همهٔ سالم‌ها
 node rank/run.mjs --tier=t0,t1 --emit           # همان quick، با صراحت مرحله‌ها
-node rank/run.mjs --t2-only --t2-limit=3 --emit # فقط T2 روی برترین‌های اجرای قبل
+node rank/run.mjs --t2-only --t2-limit=0 --emit # فقط T2 روی همهٔ سالم‌های اجرای قبل
+node rank/run.mjs --mode=deep --context-max=65536 --emit # سقف تست کانتکست را محدود کن
 node rank/run.mjs --emit-only --emit            # انتشار مجدد نتایج، بدون شبکه
 node rank/run.mjs --emit-only --reuse=<runId> --emit
 node rank/run.mjs --provider=tokenharbor --models=<m> --emit

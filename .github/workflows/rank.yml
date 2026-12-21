@@ -18,8 +18,8 @@ on:
         default: "omniroute"
         type: string
       t2_limit:
-        description: "T2 model limit (deep mode)"
-        default: "3"
+        description: "T2 model limit (0 = all healthy models)"
+        default: "0"
         type: string
 
 concurrency:
@@ -34,7 +34,7 @@ permissions:
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     permissions:
       contents: write
       pages: write
@@ -114,11 +114,11 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             MODE="${INPUT_MODE:-quick}"
             SKIP="${INPUT_SKIP:-omniroute}"
-            T2="${INPUT_T2:-3}"
+            T2="${INPUT_T2:-0}"
           elif [ "$SCHEDULE" = "47 2 * * *" ]; then
-            MODE="deep"; SKIP="omniroute"; T2="3"
+            MODE="deep"; SKIP="omniroute"; T2="0"
           else
-            MODE="quick"; SKIP="omniroute"; T2="3"
+            MODE="quick"; SKIP="omniroute"; T2="0"
           fi
           case "$MODE" in quick|deep) ;; *) MODE="quick" ;; esac
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"

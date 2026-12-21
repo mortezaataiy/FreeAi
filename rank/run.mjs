@@ -14,10 +14,10 @@ import dns from "node:dns";
 dns.setDefaultResultOrder("ipv4first");
 import { SUITES as T2_SUITES } from "../probes/hard.mjs";
 import { loadEnv, loadChains, resolveKey, envValue } from "./lib/env.mjs";
-import { loadCapability } from "./lib/capability.mjs";
+import { loadCapability, priorContext } from "./lib/capability.mjs";
 import { discover } from "./lib/discover.mjs";
 import { loadRadarSources, scanRadarSources } from "./lib/radar.mjs";
-import { t0Probe, t1Probe, t2Textual } from "./lib/probe.mjs";
+import { t0Probe, t1Probe, t2Textual, contextProbe } from "./lib/probe.mjs";
 import { rankEntries, classifyBlock, W } from "./lib/score.mjs";
 import { emitVersion } from "./lib/emit.mjs";
 import { writeRootResult } from "./lib/result.mjs";
@@ -301,6 +301,10 @@ for (const provider of t2Only || emitOnly ? [] : providers) {
       keySource: source,
       tokenRef: tokenRef(source),
       specialized: (provider.requireTools || []).includes(model),
+      contextDeclared: disc.specs?.[model]?.contextWindow ?? null,
+      maxOutputDeclared: disc.specs?.[model]?.maxOutputTokens ?? null,
+      specSource: disc.specs?.[model]?.source ?? null,
+      context: priorContext(capability.context, { provider: provider.id, model }) || null,
       status: "pending",
     };
     const ctx = {
@@ -373,13 +377,15 @@ if (discoverOnly) {
 
 // ---- 2) T2 for the strongest verified models ------------------------------
 if (tiers.has("t2")) {
-  const limit = Number(flag("t2-limit") ?? defaults.t2Limit);
+  const limitFlag = flag("t2-limit");
+  const limit = Number(limitFlag ?? defaults.t2Limit);
+  const all = limitFlag === "all" || limitFlag === true || limit === 0 || !Number.isFinite(limit);
   const cands = entries
     .filter((e) => e.status === "ok" && (e.t1?.total ?? 0) >= Number(flag("t2-gate") ?? 0.3) && !e.specialized)
-    .sort((a, b) => (b.t1?.total ?? 0) - (a.t1?.total ?? 0))
-    .slice(0, limit);
+    .sort((a, b) => (b.t1?.total ?? 0) - (a.t1?.total ?? 0));
+  const picked = all ? cands : cands.slice(0, limit);
 
-  for (const e of cands) {
+  for (const e of picked) {
     const provider = providers.find((p) => p.id === e.provider);
     const ctx = {
       apiKey: keys[e.provider],
@@ -392,6 +398,27 @@ if (tiers.has("t2")) {
     const recs = await t2Textual(provider, e.model, ctx, suites);
     for (const r of recs) console.log(`   ${r.probe}: ${Math.round(r.score * 100)}% ${String(r.detail).slice(0, 70)}`);
     e.t2 = { probes: recs, total: avg(recs.filter((r) => !r.skipped).map((r) => r.score)) };
+  }
+
+  // Context-limit verification for every healthy model (not limited to T2 picks).
+  if (!emitOnly) {
+    const ctxMax = Number(flag("context-max") || 0) || undefined;
+    const ctxCands = entries.filter((e) => e.status === "ok" && !e.specialized && (e.t1?.total ?? 1) > 0);
+    for (const e of ctxCands) {
+      const provider = providers.find((p) => p.id === e.provider);
+      const res = await contextProbe(
+        provider,
+        e.model,
+        {
+          apiKey: keys[e.provider],
+          contextMaxTokens: ctxMax,
+          minIntervalMs: provider.minIntervalMs ?? defaults.minIntervalMs,
+        },
+        { contextWindow: e.contextDeclared, maxOutputTokens: e.maxOutputDeclared, source: e.specSource },
+      );
+      e.context = res;
+      console.log(`   context ${e.provider}/${e.model}: ${res.passed ? "PASS" : "FAIL"} · ${res.detail}`);
+    }
   }
 }
 
@@ -416,7 +443,7 @@ for (const e of entries) {
     retryAfter: t0rl.retryAfter ?? null,
   };
 }
-rankEntries(entries, { priorModels: capability.models });
+rankEntries(entries, { priorModels: capability.models, measuredModels: capability.measured });
 entries.sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
 const configHashAfter = configPresent ? sha(CONFIG_PATH) : null;
 

@@ -14,6 +14,32 @@ export function nextVersion(versionsDir) {
 }
 
 const pct = (n) => (n === null || n === undefined ? "—" : `${Math.round(n * 100)}%`);
+const tok = (n) => {
+  if (!Number.isFinite(n) || n <= 0) return "—";
+  if (n >= 1000000) return `${(n / 1000000).toFixed(n % 1000000 === 0 ? 0 : 1)}M`;
+  if (n >= 1000) return `${Math.round(n / 1000)}k`;
+  return String(Math.round(n));
+};
+const contextCell = (e) => {
+  const c = e.context;
+  const decl = c?.declaredTokens ?? e.contextDeclared ?? null;
+  if (!c) return decl ? `${tok(decl)} (تست‌نشده)` : "—";
+  if (c.passed) {
+    const ver = c.verifiedTokens ?? c.testedTokens;
+    if (decl && ver && decl > ver * 1.15) return `${tok(decl)} → تأیید ${tok(ver)}`;
+    if (decl && c.full === false) return `${tok(decl)} → ${tok(ver)} (ناقص)`;
+    return `${tok(decl || ver)} ✓`;
+  }
+  return `${decl ? tok(decl) + " · " : ""}✗ در ${tok(c.testedTokens)}`;
+};
+const capSourceLabel = (e) =>
+  e.capabilitySource === "measured"
+    ? "همین اجرا"
+    : e.capabilitySource === "previous"
+      ? `اندازه‌گیری ${e.capabilityRef?.version || "نسخهٔ قبل"}`
+      : e.capabilitySource === "prior"
+        ? "تحقیقات قبلی"
+        : "فرض ۰٫۴";
 
 const PROVIDERS = JSON.parse(readFileSync(new URL("../providers.json", import.meta.url), "utf8"));
 const PROVIDER_INFO = Object.fromEntries((PROVIDERS.providers || []).map((p) => [p.id, p]));
@@ -106,15 +132,26 @@ export function emitVersion({ root, runId, entries, meta, inline = false, secret
           rank: e.rank,
           rankScore: e.rankScore,
           rankScoreBase: e.rankScoreBase ?? null,
+          performance: e.performance ?? null,
+          stabilityScore: e.stabilityScore ?? null,
+          speedScore: e.speedScore ?? null,
+          capabilityScore: e.capabilityScore ?? null,
+          limitScore: e.limitScore ?? null,
           limitPerDay: e.limitPerDay ?? null,
           limitFactor: e.limitFactor ?? null,
           limitAssumed: e.limitAssumed ?? null,
           limitUnlimited: e.limitUnlimited ?? false,
           scoreComplete: e.scoreComplete,
           capability: e.capability ?? null,
+          capabilityUsed: e.capabilityUsed ?? e.capability ?? null,
           capabilitySource: e.capabilitySource ?? null,
+          capabilityRef: e.capabilityRef ?? null,
           stability: e.stability,
           latencyMs: e.latencyMs,
+          contextDeclared: e.contextDeclared ?? null,
+          maxOutputDeclared: e.maxOutputDeclared ?? null,
+          specSource: e.specSource ?? null,
+          context: e.context ?? null,
           t0Passes: e.t0 ? `${e.t0.passes}/${e.t0.attempts}` : null,
           streamOk: e.t0?.streamOk ?? null,
           t1: e.t1 ? { total: e.t1.total, probes: e.t1.probes } : null,
@@ -187,9 +224,12 @@ function renderReport({ version, runId, meta, ranked, all }) {
   const rows = ranked
     .map(
       (e, i) =>
-        `| ${i + 1} | ${e.provider}/${e.model} | ${e.rankScore} | ${pct(e.stability)} | ${e.latencyMs ?? "—"} | ${pct(e.t1?.total ?? null)} | ${pct(e.t2?.total ?? null)} | ${pct(e.capability)}${e.capabilitySource === "prior" ? " ٭" : ""} | ${limitCell(e)} | ${siteCell(e.provider)} | ${quotaCell(e.provider)} |`,
+        `| ${i + 1} | ${e.provider}/${e.model} | **${e.rankScore}** | ${Math.round((e.performance ?? 0) * 100)} (پایداری ${pct(e.stabilityScore ?? e.stability)} · سرعت ${Math.round((e.speedScore ?? e.speedNorm ?? 0) * 100)}) | ${pct(e.capability)}${e.capabilitySource === "measured" ? "" : " ٭"} | ${Math.round((e.limitScore ?? e.limitFactor ?? 0) * 100)} (${limitCell(e)}) | ${contextCell(e)} | ${pct(e.t1?.total ?? null)} | ${e.latencyMs ?? "—"} | ${siteCell(e.provider)} | ${quotaCell(e.provider)} |`,
     )
     .join("\n");
+
+  const scoreLine = (e) =>
+    `${e.provider}/${e.model} — امتیاز **${e.rankScore}** = میانگین مساوی: سرعت+پایداری **${Math.round((e.performance ?? 0) * 100)}** (پایداری ${pct(e.stability)}، سرعت ${Math.round((e.speedScore ?? e.speedNorm ?? 0) * 100)}) · قدرت **${pct(e.capability)}** (${capSourceLabel(e)}) · محدودیت **${Math.round((e.limitScore ?? e.limitFactor ?? 0) * 100)}** (ضریب ${limitCell(e)}) · کانتکست ${contextCell(e)}`;
 
   return `# گزارش رتبه‌بندی مدل‌های رایگان — ${version}
 
@@ -206,24 +246,26 @@ function renderReport({ version, runId, meta, ranked, all }) {
   }
 
 ## ۱. بهترین
-${best ? `${best.provider}/${best.model} — امتیاز ${best.rankScore}، پایداری ${pct(best.stability)}، تأخیر ${best.latencyMs}ms` : "هیچ مدل معتبری در این اجرا پیدا نشد."}
+${best ? scoreLine(best) : "هیچ مدل معتبری در این اجرا پیدا نشد."}
 
 ## ۲. سه پشتیبان
-${backups.length ? backups.map((e, i) => `${i + 1}. ${e.provider}/${e.model} — ${e.rankScore}`).join("\n") : "—"}
+${backups.length ? backups.map((e, i) => `${i + 1}. ${scoreLine(e)}`).join("\n") : "—"}
 
 ## ۳. جدول کامل
-| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 (پایه) | T2 | قدرت | سقف | سایت | محدودیت رایگان |
+| # | مدل | امتیاز | سرعت+پایداری | قدرت | محدودیت | کانتکست | T1 (پایه) | تأخیر (ms) | سایت | محدودیت رایگان |
 |---|---|---|---|---|---|---|---|---|---|---|
 ${rows || "| — | — | — | — | — | — | — | — | — | — | — |"}
 
 > T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی.
-> ستون «سقف» ضریب سقف رایگان است و در میانگین مساوی سه ضریب (سرعت+پایداری، قدرت، سقف)
-> هم‌وزن است (AGENTS.md بند ۵). «~» یعنی سقف روزانه در آن منبع اعلام نشده و ضریب ۱
-> (بدون جریمه؛ ممکن است نامحدود باشد) به کار رفته؛ بدون «~» عدد از مستندات منبع است.
+> امتیاز = میانگین مساوی سه امتیاز ۰..۱۰۰: «سرعت+پایداری»، «قدرت» (T2) و «محدودیت» (ضریب سقف × ۱۰۰).
+> درون «سرعت+پایداری»: پایداری ۰٫۶۸۷۵ و سرعت ۰٫۳۱۲۵. «~» یعنی سقف روزانه اعلام نشده و ضریب ۱ (بدون جریمه) به کار رفته.
+> «کانتکست»: عدد اعلامی از Metadata مدل هنگام اتصال / نتیجهٔ تست واقعی تا همان اندازه (یا نزدیک‌ترین اندازهٔ قابل تست).
+> ٭ قدرت از همین اجرا اندازه‌گیری نشده (اندازه‌گیری نسخهٔ قبل یا تحقیقات قبلی یا فرض ۰٫۴).
 > امتیاز خام هر مدل در models.json زیر rankScoreBase است.
 
 ${unlimitedProviders.length ? `> این منابع «نامشخص» نمایش داده می‌شوند ولی در امتیاز ضریب سقفشان ۱ فرض شده است: ${unlimitedProviders.join("، ")}\n` : ""}
-${ranked.some((e) => e.capabilitySource === "prior") ? "٭ قدرت از تحقیقات قبلی (rank/capability.json) آمده و در همین اجرا اندازه‌گیری نشده.\n" : ""}
+${ranked.some((e) => e.capabilitySource === "previous") ? "٭ قدرت بعضی مدل‌ها از اندازه‌گیری نسخهٔ قبل آمده و در همین اجرا تکرار نشده است.\n" : ""}
+${ranked.some((e) => e.capabilitySource === "prior") ? "٭ قدرت بعضی مدل‌ها از تحقیقات قبلی (rank/capability.json) آمده و در همین اجرا اندازه‌گیری نشده.\n" : ""}
 ${pending.length ? `> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ در میانگین با مقدار پیش‌فرض ۰٫۴ (کمی پایین‌تر از متوسط) حساب شده‌اند: ${pending.map((e) => `${e.provider}/${e.model}`).join(", ")}\n` : ""}
 ## ۴. مسدود/خطا
 ${blocked.length ? blocked.map((e) => `- ${e.provider}/${e.model}: ${e.blockedReason || e.error || "نامشخص"}`).join("\n") : "- موردی نیست."}
