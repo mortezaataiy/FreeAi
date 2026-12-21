@@ -701,11 +701,12 @@ const rankingRows = ranked
   })
   .join("");
 
+const isTransientRate = (e) => /^429\b/.test(String(e.blockedReason || ""));
 const blockedRows = blocked
   .map(
     (e) => `<tr>
       <td class="wrapcell"><div class="pwrap">${pbadge(e.provider)}<div class="ptxt"><span class="prov">${esc(providerLabel(e.provider))}</span><span class="model mid">${esc(e.model)}</span></div></div></td>
-      <td class="wrapcell"><span class="pill bad">مسدود</span> <span class="small">${esc(e.blockedReason || e.error || "نامشخص")}</span></td>
+      <td class="wrapcell"><span class="pill ${isTransientRate(e) ? "warn" : "bad"}">${isTransientRate(e) ? "محدودیت موقت" : "مسدود"}</span> <span class="small">${esc(e.blockedReason || e.error || "نامشخص")}</span></td>
       <td><span class="mono">${esc(e.t0 ? `${e.t0.passes}/${e.t0.attempts}` : "—")}</span></td>
       <td><span class="mono">${esc(fmtMs(e.latencyMs))}</span></td>
     </tr>`,
@@ -975,7 +976,7 @@ const indexHtml = `<!doctype html>
     <div class="sec-head">
       <div>
         <h2 class="sec"><span class="dot"></span>مسدود / خطا در آخرین اجرا</h2>
-        <p class="sec-desc">منابعی که کلید ندارند، پاسخ نمی‌دهند یا محدود شده‌اند؛ «مسدود» یعنی خطای دسترسی/سقف، نه لزوماً کیفیت پایین.</p>
+        <p class="sec-desc">منابعی که کلید ندارند، پاسخ نمی‌دهند یا محدود شده‌اند؛ «مسدود» یعنی خطای دسترسی/سقف، نه لزوماً کیفیت پایین. «محدودیت موقت» یعنی در آن اجرا پاسخ 429 گرفته؛ ممکن است چند دقیقه بعد دوباره جواب بدهد.</p>
       </div>
     </div>
     <div class="tablewrap">
