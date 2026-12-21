@@ -2,55 +2,56 @@
 
 > این فایل بعد از هر اجرا از نو نوشته می‌شود. نسخه‌های تاریخی و کامل در `rank/versions/vNNN/` می‌مانند.
 
-- حالت: **بررسی کن (سریع)**
-- زمان: 2026-12-21T09:59:18.852Z
-- runId: `2026-12-21T09-40-34Z`
+- حالت: **بررسی عمیق**
+- زمان: 2026-12-21T14:31:48.451Z
+- runId: `2026-12-21T13-38-17Z`
 - نسخهٔ پروب: `hard@3`
 - وزن‌ها: سه ضریب مساوی ۱/۳ — سرعت+پایداری ۱/۳ (پایداری 0.6875 · سرعت 0.3125) · قدرت ۱/۳ · سقف ۱/۳
-- منبع قدرت: `rank/capability.json` — hard@3 · 2026-12-06 (2 مدل)
+- منبع قدرت: اندازه‌گیری T2 همین اجرا (16 مدل) + اندازه‌گیری نسخه‌های قبل (6 مدل)
 - checksum `config.json`: فایلی وجود ندارد (کلیدها فقط از `.env`) — هیچ فایلی نوشته نشد ✅
 
-در این حالت فقط سرعت، پایداری و دسترسی‌پذیری اندازه‌گیری شده و قدرت مدل‌ها از تحقیقات قبلی (`rank/capability.json`) آمده است.
+در این حالت قدرت همهٔ مدل‌های سالم با پروب‌های سخت (T2) و محدودیت کانتکست آن‌ها هم در همین اجرا تست و اندازه‌گیری شده است.
 
 ## ۱. بهترین
-orcarouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 75٪، پایداری 100%، تأخیر 998ms، قدرت —
+gemini/gemini-3.5-flash-lite — امتیاز 82٪ = سرعت+پایداری 87 (پایداری 100%، سرعت 58) · قدرت 75% (همین اجرا) · محدودیت 85 (ضریب 0.85) · کانتکست 1.0M · ✗ در 131k · تأخیر 460ms
 
 ## ۲. سه پشتیبان
-1. orcarouter/z-ai/glm-5.3-flash-free — امتیاز 72٪، پایداری 100%، تأخیر 1708ms، قدرت —
-2. kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free — امتیاز 72٪، پایداری 100%، تأخیر 1818ms، قدرت —
-3. kilo/nvidia/nemotron-3.5-super-vl:free — امتیاز 72٪، پایداری 100%، تأخیر 1841ms، قدرت —
+1. zai/glm-4.5-flash — امتیاز 80٪ = سرعت+پایداری 66 (پایداری 50%، سرعت 100) · قدرت 75% (همین اجرا) · محدودیت 100 (ضریب ~1) · کانتکست 66k ✓ · تأخیر 266ms
+2. kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free — امتیاز 77٪ = سرعت+پایداری 73 (پایداری 100%، سرعت 12) · قدرت 59% (همین اجرا) · محدودیت 100 (ضریب 1) · کانتکست 256k → تأیید 66k · تأخیر 2221ms
+3. kilo/nvidia/nemotron-3.5-super-vl:free — امتیاز 75٪ = سرعت+پایداری 74 (پایداری 100%، سرعت 17) · قدرت 50% (همین اجرا) · محدودیت 100 (ضریب 1) · کانتکست 1M → تأیید 131k · تأخیر 1541ms
 
 ## ۳. جدول کامل
-| # | مدل | امتیاز | پایداری | تأخیر (ms) | T1 (پایه) | قدرت | سقف | سایت | محدودیت رایگان |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 | `orcarouter/deepseek/deepseek-v4.1-flash-1214-free` | 75 | 100% | 998 | 100% | — | ~1 | [orcarouter.ai](https://orcarouter.ai) | اعلام نشده؛ پلن رایگان Hacker فقط مارک‌آپ صفر دارد و مدل‌های free در عمل 429 می‌دهند |
-| 2 | `orcarouter/z-ai/glm-5.3-flash-free` | 72 | 100% | 1708 | 100% | — | ~1 | [orcarouter.ai](https://orcarouter.ai) | اعلام نشده؛ پلن رایگان Hacker فقط مارک‌آپ صفر دارد و مدل‌های free در عمل 429 می‌دهند |
-| 3 | `kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | 72 | 100% | 1818 | 90% | — | 1 | [kilo.ai](https://kilo.ai) | حدود ۲۰۰ درخواست در ساعت برای هر IP (≈ ۴٬۸۰۰ در روز) |
-| 4 | `kilo/nvidia/nemotron-3.5-super-vl:free` | 72 | 100% | 1841 | 90% | — | 1 | [kilo.ai](https://kilo.ai) | حدود ۲۰۰ درخواست در ساعت برای هر IP (≈ ۴٬۸۰۰ در روز) |
-| 5 | `kilo/nvidia/nemotron-3.5-lightning:free` | 71 | 100% | 4040 | 100% | — | 1 | [kilo.ai](https://kilo.ai) | حدود ۲۰۰ درخواست در ساعت برای هر IP (≈ ۴٬۸۰۰ در روز) |
-| 6 | `zai/glm-4.5-flash` | 70 | 100% | 5544 | 67% | — | ~1 | [z.ai](https://z.ai) | سقف روزانه اعلام نشده؛ فقط مدل‌های flash رایگان و محدودیت واقعی 429 کد 1305 (بار سرور) |
-| 7 | `grexlabs/zhipu/glm-5.3:free` | 67 | 83% | 3265 | 57% | — | ~1 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
-| 8 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 66 | 67% | 1174 | 100% | — | 1 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
-| 9 | `gemini/gemini-3.5-flash-lite` | 62 | 83% | 2909 | 67% | — | 0.85 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 3.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 10 | `grexlabs/deepseek/deepseek-v4:free` | 62 | 67% | 21182 | 67% | — | ~1 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
-| 11 | `grexlabs/moonshotai/kimi-k4:free` | 62 | 67% | 23211 | 68% | — | ~1 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
-| 12 | `gemini/gemini-2.5-flash` | 58 | 100% | 475 | 100% | — | 0.35 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 3.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
-| 13 | `requesty/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | 56 | 100% | 1627 | 100% | — | 0.5 | [requesty.ai](https://www.requesty.ai) | بدون کارت؛ ۲۰۰ درخواست در روز؛ فقط مدل‌های رایگان؛ ۲۰ RPM |
-| 14 | `requesty/google/gemma-4-31b-it` | 55 | 100% | 2695 | 100% | — | 0.5 | [requesty.ai](https://www.requesty.ai) | بدون کارت؛ ۲۰۰ درخواست در روز؛ فقط مدل‌های رایگان؛ ۲۰ RPM |
-| 15 | `requesty/nvidia/nemotron-3.5-lightning-30b-a3b` | 51 | 83% | 3162 | 33% | — | 0.5 | [requesty.ai](https://www.requesty.ai) | بدون کارت؛ ۲۰۰ درخواست در روز؛ فقط مدل‌های رایگان؛ ۲۰ RPM |
+| # | مدل | امتیاز | سرعت+پایداری | قدرت | محدودیت | کانتکست | T1 (پایه) | تأخیر (ms) | سایت | محدودیت رایگان |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `gemini/gemini-3.5-flash-lite` | **82** | 87 (پایداری 100% · سرعت 58) | 75% | 85 (0.85) | 1.0M · ✗ در 131k | 100% | 460 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 3.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 2 | `zai/glm-4.5-flash` | **80** | 66 (پایداری 50% · سرعت 100) | 75% | 100 (~1) | 66k ✓ | 33% | 266 | [z.ai](https://z.ai) | سقف روزانه اعلام نشده؛ فقط مدل‌های flash رایگان و محدودیت واقعی 429 کد 1305 (بار سرور) |
+| 3 | `kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` | **77** | 73 (پایداری 100% · سرعت 12) | 59% | 100 (1) | 256k → تأیید 66k | 100% | 2221 | [kilo.ai](https://kilo.ai) | حدود ۲۰۰ درخواست در ساعت برای هر IP (≈ ۴٬۸۰۰ در روز) |
+| 4 | `kilo/nvidia/nemotron-3.5-super-vl:free` | **75** | 74 (پایداری 100% · سرعت 17) | 50% | 100 (1) | 1M → تأیید 131k | 90% | 1541 | [kilo.ai](https://kilo.ai) | حدود ۲۰۰ درخواست در ساعت برای هر IP (≈ ۴٬۸۰۰ در روز) |
+| 5 | `grexlabs/moonshotai/kimi-k4:free` | **73** | 69 (پایداری 100% · سرعت 1) | 50% | 100 (~1) | 262k → تأیید 2k | 90% | 22273 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
+| 6 | `grexlabs/deepseek/deepseek-v4:free` | **73** | 69 (پایداری 100% · سرعت 1) | 50% | 100 (~1) | 200k → تأیید 4k | 79% | 28583 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
+| 7 | `gemini/gemini-2.5-flash` | **72** | 80 (پایداری 100% · سرعت 35) | 100% | 35 (0.35) | 1.0M → تأیید 131k | 100% | 766 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 3.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 8 | `grexlabs/zhipu/glm-5.3:free` | **69** | 69 (پایداری 100% · سرعت 1) | 38% | 100 (~1) | 200k → تأیید 4k | 68% | 22267 | [grexlabs.in](https://www.grexlabs.in) | بدون کلید و ثبت‌نام برای شناسه‌های :free؛ ادعای رسمی «unlimited fair use» (سقف روزانه عددی اعلام نشده) |
+| 9 | `requesty/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | **62** | 76 (پایداری 100% · سرعت 23) | 59% | 50 (0.5) | 131k → تأیید 33k | 57% | 1164 | [requesty.ai](https://www.requesty.ai) | بدون کارت؛ ۲۰۰ درخواست در روز؛ فقط مدل‌های رایگان؛ ۲۰ RPM |
+| 10 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | **62** | 35 (پایداری 50% · سرعت 1) | 50% | 100 (1) | ✗ در 66k | 33% | 24801 | [tokenrouter.com](https://tokenrouter.com) | نامشخص |
+| 11 | `requesty/google/gemma-4-31b-it` | **61** | 72 (پایداری 100% · سرعت 12) | 59% | 50 (0.5) | 262k · ✗ در 131k | 100% | 2290 | [requesty.ai](https://www.requesty.ai) | بدون کارت؛ ۲۰۰ درخواست در روز؛ فقط مدل‌های رایگان؛ ۲۰ RPM |
+| 12 | `kilo/nvidia/nemotron-3.5-lightning:free` | **60** | 71 (پایداری 100% · سرعت 9) | 9% | 100 (1) | 1M → تأیید 33k | 90% | 3104 | [kilo.ai](https://kilo.ai) | حدود ۲۰۰ درخواست در ساعت برای هر IP (≈ ۴٬۸۰۰ در روز) |
+| 13 | `orcarouter/z-ai/glm-5.3-flash-free` | **55** | 66 (پایداری 83% · سرعت 29) | 0% | 100 (~1) | 1M · ✗ در 131k | 67% | 913 | [orcarouter.ai](https://orcarouter.ai) | اعلام نشده؛ پلن رایگان Hacker فقط مارک‌آپ صفر دارد و مدل‌های free در عمل 429 می‌دهند |
+| 14 | `zai/glm-4.7-flash` | **54** | 62 (پایداری 83% · سرعت 15) | 0% | 100 (~1) | ✗ در 33k | 57% | 1722 | [z.ai](https://z.ai) | سقف روزانه اعلام نشده؛ فقط مدل‌های flash رایگان و محدودیت واقعی 429 کد 1305 (بار سرور) |
+| 15 | `orcarouter/deepseek/deepseek-v4.1-flash-1214-free` | **51** | 54 (پایداری 67% · سرعت 25) | 0% | 100 (~1) | 1.0M · ✗ در 131k | 33% | 1070 | [orcarouter.ai](https://orcarouter.ai) | اعلام نشده؛ پلن رایگان Hacker فقط مارک‌آپ صفر دارد و مدل‌های free در عمل 429 می‌دهند |
+| 16 | `gemini/gemma-4-31b-it` | **51** | 12 (پایداری 17% · سرعت 1) | — ٭ | 100 (1) | — | 0% | 32288 | [aistudio.google.com](https://aistudio.google.com) | 2.5-flash حدود ۲۰ درخواست/روز؛ 3.5-flash-lite حدود ۵۰۰/روز؛ gemma-4 حدود ۱۴٬۴۰۰/روز |
+| 17 | `requesty/nvidia/nemotron-3.5-lightning-30b-a3b` | **43** | 71 (پایداری 100% · سرعت 6) | 9% | 50 (0.5) | 1.0M → تأیید 131k | 100% | 4501 | [requesty.ai](https://www.requesty.ai) | بدون کارت؛ ۲۰۰ درخواست در روز؛ فقط مدل‌های رایگان؛ ۲۰ RPM |
 
+> امتیاز = میانگین مساوی سه امتیاز ۰..۱۰۰: «سرعت+پایداری» (پایداری ۰٫۶۸۷۵ · سرعت ۰٫۳۱۲۵)، «قدرت» (T2) و «محدودیت» (ضریب سقف × ۱۰۰).
 > T1 (توانایی پایه) = میانگین نرخ موفقیت سه پروب سادهٔ json، استدلال و فارسی (T0 تست PONG و سرعت است؛ T2 پروب‌های سخت).
->
-> ستون «سقف» ضریب سقف رایگان است و در میانگین مساوی سه ضریب (سرعت+پایداری، قدرت، سقف)
-> هم‌وزن است. «~» یعنی سقف روزانه‌اش اعلام نشده و ضریب ۱ (بدون جریمه؛ ممکن است نامحدود
-> باشد) اعمال شده است؛ بدون «~» عدد از مستندات خود منبع می‌آید. جدول ضریب‌ها در
-> AGENTS.md بند ۵ و docs/providers.md است.
+> «کانتکست» = سقف اعلامی استخراج‌شده از Metadata اتصال / نتیجهٔ تست واقعی تا همان اندازه؛ «→ تأیید X» یعنی عدد اعلامی بزرگ‌تر از بازهٔ تست‌شده بوده.
+> ستون «محدودیت» ضریب سقف رایگان × ۱۰۰ است؛ «~» یعنی سقف روزانه اعلام نشده و ضریب ۱ (بدون جریمه) اعمال شده؛ بدون «~» عدد از مستندات منبع است.
 >
 > این منابع در ستون محدودیت «نامشخص» هستند ولی ضریب سقفشان ۱ فرض شده است: `tokenrouter`.
 
-٭ قدرتِ این مدل‌ها از تحقیقات قبلی آمده (`rank/capability.json`) و در همین اجرا اندازه‌گیری نشده.
+٭ قدرت این مدل‌ها از اندازه‌گیری نسخه‌های قبلی آمده و در همین اجرا تکرار نشده: 
 
-> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ در میانگین با مقدار پیش‌فرض ۰٫۴ (کمی پایین‌تر از متوسط) حساب شده‌اند: `orcarouter/deepseek/deepseek-v4.1-flash-1214-free`، `orcarouter/z-ai/glm-5.3-flash-free`، `kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`، `kilo/nvidia/nemotron-3.5-super-vl:free`، `kilo/nvidia/nemotron-3.5-lightning:free`، `zai/glm-4.5-flash`، `grexlabs/zhipu/glm-5.3:free`، `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`، `gemini/gemini-3.5-flash-lite`، `grexlabs/deepseek/deepseek-v4:free`، `grexlabs/moonshotai/kimi-k4:free`، `gemini/gemini-2.5-flash`، `requesty/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`، `requesty/google/gemma-4-31b-it`، `requesty/nvidia/nemotron-3.5-lightning-30b-a3b`
+
+> قدرت این مدل‌ها نامعلوم است (نه T2 داشتند نه رکورد قبلی)؛ در میانگین با مقدار پیش‌فرض ۰٫۴ (کمی پایین‌تر از متوسط) حساب شده‌اند: `gemini/gemma-4-31b-it`
 
 
 ## ۴. مسدود / تست‌نشده
@@ -65,9 +66,7 @@ orcarouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 75٪، پای
 - `miarouter/deepseek-v4.1-flash-1017-uncensored` — timeout/شبکه
 - `miarouter/kimi-k3` — timeout/شبکه
 - `mistral/codestral-2508` — 402 — نیاز به اعتبار/پرداخت
-- `zai/glm-4.7-flash` — 429 — محدودیت ظرفیت/نرخ
 - `zai/glm-4.6v-flash` — 429 — محدودیت ظرفیت/نرخ
-- `gemini/gemma-4-31b-it` — HTTP 503
 - `pollinations/openai` — 402 — نیاز به اعتبار/پرداخت
 - `pollinations/openai-fast` — 402 — نیاز به اعتبار/پرداخت
 - `freeinference/(none)` — کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)
@@ -90,7 +89,7 @@ orcarouter/deepseek/deepseek-v4.1-flash-1214-free — امتیاز 75٪، پای
 ## ۵. رادار مدل‌های رایگان
 
 - مدل رایگان تازه در این اجرا: موردی نیست
-- کاتالوگ‌های بیرونی: OpenRouter (public catalogue): 15 رایگان از 466 · LLM7.io (public catalogue): 0 رایگان از 76
+- کاتالوگ‌های بیرونی: OpenRouter (public catalogue): 15 رایگان از 468 · LLM7.io (public catalogue): 0 رایگان از 77
 
 ---
 
