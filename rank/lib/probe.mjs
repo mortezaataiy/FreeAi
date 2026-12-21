@@ -9,14 +9,24 @@ const T1_IDS = ["json", "reason", "persian"];
 
 const num = (x) => (Number.isFinite(x) ? x : null);
 
-// Some free gateways (e.g. TokenRouter) throttle rapid bursts with a short 429
-// even though the next request works. A provider can opt into one delayed retry.
-async function callWithRateRetry(provider, model, opts) {
-  const r = await callModel(provider, model, opts);
+// Some free gateways throttle bursts with a short 429, and T2/context calls can
+// also hit transient 502/503/504. T0/T1 keep their single-attempt semantics except
+// providers that explicitly opt into TokenRouter-style 429 retry; T2/context use
+// bounded transient retries so a momentary provider hiccup doesn't score as 0.
+async function callWithRateRetry(provider, model, opts, { recover = false, tries = null } = {}) {
   const waitMs = Number(provider.retry429Ms) || 0;
-  if (r.ok || r.status !== 429 || waitMs <= 0) return r;
-  await new Promise((res) => setTimeout(res, waitMs));
-  return callModel(provider, model, opts);
+  const maxTries = tries ?? (recover ? 3 : waitMs > 0 ? 2 : 1);
+  let r;
+  for (let i = 0; i < maxTries; i++) {
+    r = await callModel(provider, model, opts);
+    if (r.ok) return r;
+    const transientStatus = [429, 500, 502, 503, 504].includes(r.status);
+    const transientNet = r.status === null && /timeout|network|aborted/i.test(String(r.error || ""));
+    const retryable = r.status === 429 || (recover && (transientStatus || transientNet));
+    if (!retryable || i === maxTries - 1) return r;
+    await new Promise((res) => setTimeout(res, waitMs || (i === 0 ? 5000 : 10000)));
+  }
+  return r;
 }
 
 async function httpCall({ provider, model, apiKey, prompt, maxTokens = 1024, timeoutMs = 90000, stream = false, tools }) {
@@ -216,7 +226,7 @@ export async function t2Textual(provider, model, ctx, suites) {
       prompt: suite.messages()[0].content,
       maxTokens: suite.maxTokens,
       timeoutMs: Math.min(suite.timeoutMs, Number(process.env.T2_TIMEOUT_MS || 90000)),
-    });
+    }, { recover: true });
     let score = 0;
     let detail = "";
     if (!r.ok) detail = r.error || "request failed";
@@ -258,22 +268,17 @@ function contextPrompt(targetTokens, key) {
 
 async function contextAttempt(provider, model, ctx, targetTokens, key) {
   const t = Date.now();
-  let r = await callModel(provider, model, {
-    apiKey: ctx.apiKey,
-    prompt: contextPrompt(targetTokens, key),
-    maxTokens: 512,
-    timeoutMs: Math.min(Number(ctx.contextTimeoutMs || process.env.CONTEXT_TIMEOUT_MS || 180000), 180000),
-  });
-  const waitMs = Number(provider.retry429Ms) || 0;
-  if (!r.ok && r.status === 429 && waitMs > 0) {
-    await new Promise((res) => setTimeout(res, waitMs));
-    r = await callModel(provider, model, {
+  const r = await callWithRateRetry(
+    provider,
+    model,
+    {
       apiKey: ctx.apiKey,
       prompt: contextPrompt(targetTokens, key),
-      maxTokens: 512,
+      maxTokens: 1024,
       timeoutMs: Math.min(Number(ctx.contextTimeoutMs || process.env.CONTEXT_TIMEOUT_MS || 180000), 180000),
-    });
-  }
+    },
+    { recover: true, tries: 2 },
+  );
   const hit = r.ok && new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i").test(r.text || "");
   return {
     targetTokens,

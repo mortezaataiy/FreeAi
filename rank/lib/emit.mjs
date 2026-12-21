@@ -155,7 +155,7 @@ export function emitVersion({ root, runId, entries, meta, inline = false, secret
           t0Passes: e.t0 ? `${e.t0.passes}/${e.t0.attempts}` : null,
           streamOk: e.t0?.streamOk ?? null,
           t1: e.t1 ? { total: e.t1.total, probes: e.t1.probes } : null,
-          t2: e.t2 ? { total: e.t2.total, probes: e.t2.probes } : null,
+          t2: e.t2 ? { total: e.t2.total ?? null, answered: e.t2.answered ?? null, requested: e.t2.requested ?? null, probes: e.t2.probes } : null,
           specialized: e.specialized,
           blockedReason: e.blockedReason || null,
           error: e.error || null,

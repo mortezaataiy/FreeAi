@@ -140,7 +140,7 @@ rankScore   = round( 100 × میانگین‌مساوی(performance, capability,
   `performance` (= `performanceScore`) = ۱۰۰ × همان فرمول سرعت+پایداری،
   `capabilityScore` = ۱۰۰ × قدرت، `limitScore` = ۱۰۰ × `limitFactor`؛
   و `rankScore` = گردشدهٔ میانگین همان سه امتیاز.
-- `قدرت` = میانگین امتیاز پروب‌های سخت: در `--mode=deep` اندازه‌گیریِ همین اجرا و در
+- `قدرت` = میانگین امتیاز پروب‌های سختِ **پاسخ‌داده‌شده** (پروب‌هایی که خطای HTTP/شبکه مثل 429/503/timeout گرفته‌اند در قدرت حساب نمی‌شوند چون همان‌ها در پایداری T0/T1 لحاظ می‌شوند): در `--mode=deep` اندازه‌گیریِ همین اجرا و در
   `--mode=quick` از آخرین اندازه‌گیری T2 همان مدل در نسخه‌های قبلی (`capabilitySource: "previous"`
   با مرجع `capabilityRef`) و اگر نبود از `rank/capability.json` (`"prior"`). این‌ها هنگام
   بارگذاری از `rank/versions/vNNN/models.json` خوانده می‌شوند؛ پس برای مدلی که یک بار deep

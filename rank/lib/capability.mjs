@@ -47,7 +47,10 @@ export function loadCapability(root) {
         for (const e of doc.entries || []) {
           if (e.status !== "ok" || !e.model) continue;
           const key = `${e.provider}/${e.model}`;
-          if (!measured[key] && Number.isFinite(e.t2?.total) && e.capabilitySource === "measured") {
+          // Ignore a "measured" 0 that came only from HTTP errors (e.g. all probes 429):
+          // it is a rate-limit snapshot, not a capability measurement.
+          const answered = Number.isFinite(e.t2?.answered) ? e.t2.answered > 0 : (e.t2?.probes || []).some((p) => p.ok === true);
+          if (!measured[key] && Number.isFinite(e.t2?.total) && e.capabilitySource === "measured" && answered) {
             measured[key] = { value: clamp(e.t2.total), at: doc.generatedAt || null, version: v, probeVersion: pv };
           }
           const c = e.context;

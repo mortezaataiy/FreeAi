@@ -397,7 +397,15 @@ if (tiers.has("t2")) {
     // Same grading everywhere; single attempts with a hard per-probe cap (T2_TIMEOUT_MS).
     const recs = await t2Textual(provider, e.model, ctx, suites);
     for (const r of recs) console.log(`   ${r.probe}: ${Math.round(r.score * 100)}% ${String(r.detail).slice(0, 70)}`);
-    e.t2 = { probes: recs, total: avg(recs.filter((r) => !r.skipped).map((r) => r.score)) };
+    // Capability is measured only on probes the model actually answered; HTTP/network
+    // failures (429/503/timeout) are already penalized in stability, not double-counted here.
+    const answered = recs.filter((r) => !r.skipped && r.ok);
+    e.t2 = {
+      probes: recs,
+      answered: answered.length,
+      requested: recs.filter((r) => !r.skipped).length,
+      total: answered.length ? avg(answered.map((r) => r.score)) : null,
+    };
   }
 
   // Context-limit verification for every healthy model (not limited to T2 picks).

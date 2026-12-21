@@ -80,6 +80,10 @@
       "maxModels": 4,
       "minIntervalMs": 1100,
       "retry429Ms": 5000,
+      "modelSpecs": {
+        "deepseek/deepseek-v4.1-flash-1214-free": { "contextWindow": 1048576, "maxOutputTokens": 384000 },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": { "contextWindow": 131072, "maxOutputTokens": 20480 }
+      },
       "seedModels": [
         "deepseek/deepseek-v4.1-flash-1017-free",
         "deepseek/deepseek-v4.1-flash-1214-free",
