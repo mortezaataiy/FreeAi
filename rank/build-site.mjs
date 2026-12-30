@@ -337,12 +337,23 @@ const contextCell = (e) => {
   }
   return `${decl ? tok(decl) + " · " : ""}✗ در ${tok(c.testedTokens)}`;
 };
+const contextMaxMs = (c) => {
+  if (!c) return null;
+  if (Number.isFinite(c.verifiedMs)) return c.verifiedMs;
+  if (c.passed && Array.isArray(c.attempts)) {
+    const hit = [...c.attempts].reverse().find((a) => a && a.ok && Number.isFinite(a.ms));
+    if (hit) return hit.ms;
+  }
+  return null;
+};
 const contextTitle = (e) => {
   const c = e.context;
   if (!c) return e.contextDeclared ? `declared ${e.contextDeclared} (not tested)` : "";
   const bits = [];
   if (c.declaredTokens) bits.push(`declared ${c.declaredTokens} (${c.declaredSource || "spec"})`);
   if (c.verifiedTokens) bits.push(`verified ~${c.verifiedTokens}`);
+  const cms = contextMaxMs(c);
+  if (Number.isFinite(cms)) bits.push(`response ${Math.round(cms)} ms`);
   if (c.testedTokens && !c.verifiedTokens) bits.push(`tested ~${c.testedTokens}`);
   if (c.at) bits.push(`at ${c.at}`);
   bits.push(c.detail || "");
@@ -958,6 +969,61 @@ const indexHtml = `<!doctype html>
     </div>
     <p class="footer-note">T1 میانگین سه پروب سادهٔ json / استدلال / فارسی است؛ T0 تست PONG و سرعت است و T2 پروب‌های سخت (قدرت). ستون «محدودیت» = ضریب سقف روزانه × ۱۰۰؛ «~» یعنی سقف اعلام نشده و ضریب ۱ (بدون جریمه). کانتکست: سقف اعلامی از Metadata مدل هنگام اتصال و تست واقعی با کلید پنهان در انتهای متن؛ «→ تأیید X» یعنی عدد اعلامی بزرگ‌تر از بازهٔ تست عملی بوده.</p>
     ${specialized.length ? `<p class="small muted">فقط‌ابزار (برای چت آزاد مناسب نیست، از رتبه‌بندی خارج است): ${specialized.map((e) => `<span class="model">${esc(e.provider)}/${esc(e.model)}</span>`).join("، ")}</p>` : ""}
+  </section>
+
+  <section id="context-tests">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec"><span class="dot"></span>تست واقعی کانتکست و زمان پاسخ</h2>
+        <p class="sec-desc">این جدول در هر اجرای عمیق (deep) به‌صورت خودکار با ارسال متن واقعی و کلید پنهان در انتهای کانتکست به‌روز می‌شود. ستون «زمان پاسخ» مربوط به پاسخ موفق در بیشترین کانتکست ورودی تأییدشده است.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>مدل</th>
+          <th>اعلامی</th>
+          <th>بیشترین کانتکست تأییدشده</th>
+          <th>زمان پاسخ (بیشترین کانتکست)</th>
+          <th>نتیجه</th>
+        </tr></thead>
+        <tbody>${
+          (() => {
+            const ctxEntries = ranked
+              .filter((e) => e.context || e.contextDeclared)
+              .sort((a, b) => {
+                const av = a.context?.passed ? (a.context.verifiedTokens ?? a.context.testedTokens ?? 0) : -1;
+                const bv = b.context?.passed ? (b.context.verifiedTokens ?? b.context.testedTokens ?? 0) : -1;
+                if (bv !== av) return bv - av;
+                const am = contextMaxMs(a.context) ?? Number.MAX_SAFE_INTEGER;
+                const bm = contextMaxMs(b.context) ?? Number.MAX_SAFE_INTEGER;
+                return am - bm;
+              });
+            if (!ctxEntries.length) return '<tr><td colspan="5" class="muted">هنوز تست کانتکستی ثبت نشده است.</td></tr>';
+            return ctxEntries
+              .map((e) => {
+                const c = e.context;
+                const decl = c?.declaredTokens ?? e.contextDeclared ?? null;
+                const ver = c?.passed ? (c.verifiedTokens ?? c.testedTokens ?? null) : null;
+                const ms = contextMaxMs(c);
+                const status = !c
+                  ? '<span class="muted">تست‌نشده</span>'
+                  : c.passed
+                    ? `<span class="ok">✓ ${esc(c.detail || "موفق")}</span>`
+                    : `<span class="bad">✗ ${esc(c.detail || "ناموفق")}</span>`;
+                return `<tr>
+                  <td><div class="model">${esc(e.provider)}/${esc(e.model)}</div></td>
+                  <td>${esc(tok(decl))}</td>
+                  <td><strong>${esc(tok(ver))}</strong></td>
+                  <td>${esc(fmtMs(ms))}</td>
+                  <td class="small">${status}</td>
+                </tr>`;
+              })
+              .join("");
+          })()
+        }</tbody>
+      </table>
+    </div>
   </section>
 
   <section id="radar">

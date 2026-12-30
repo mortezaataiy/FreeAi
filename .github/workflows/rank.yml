@@ -147,6 +147,11 @@ jobs:
           fi
           exit 0
 
+      - name: Run autonomous scout (discovery & missing-key report)
+        shell: bash
+        continue-on-error: true
+        run: node rank/autonomous-scout.mjs
+
       - name: Build static site (public dashboard + admin checklist)
         run: node rank/build-site.mjs --out=site
 

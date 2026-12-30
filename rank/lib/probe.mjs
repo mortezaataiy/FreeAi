@@ -321,6 +321,7 @@ export async function contextProbe(provider, model, ctx, spec = null) {
   }
   const passed = verified !== null;
   const tested = verified ?? (last?.targetTokens ?? ceiling);
+  const verifiedMs = passed ? (last?.ms ?? null) : null;
   const full = declared ? passed && verified >= Math.max(1024, Math.floor(declared * 0.8)) : passed;
   return {
     declaredTokens: declared,
@@ -328,6 +329,7 @@ export async function contextProbe(provider, model, ctx, spec = null) {
     maxOutputTokens: maxOutput,
     testedTokens: tested,
     verifiedTokens: verified,
+    verifiedMs,
     passed,
     full: declared ? Boolean(full) : null,
     capped: Boolean(declared && declared > maxTest && passed),
