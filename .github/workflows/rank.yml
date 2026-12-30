@@ -2,8 +2,8 @@ name: Free Models Radar
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # quick run every 6 hours
-    - cron: "47 2 * * *"     # deep run once a day (T2 hard probes)
+    - cron: "17 */2 * * *"   # quick run every 2 hours
+    - cron: "47 */6 * * *"   # deep run every 6 hours (T2 hard probes + context)
   workflow_dispatch:
     inputs:
       mode:
@@ -115,7 +115,7 @@ jobs:
             MODE="${INPUT_MODE:-quick}"
             SKIP="${INPUT_SKIP:-omniroute}"
             T2="${INPUT_T2:-0}"
-          elif [ "$SCHEDULE" = "47 2 * * *" ]; then
+          elif [ "$SCHEDULE" = "47 */6 * * *" ]; then
             MODE="deep"; SKIP="omniroute"; T2="0"
           else
             MODE="quick"; SKIP="omniroute"; T2="0"
