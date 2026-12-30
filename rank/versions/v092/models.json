@@ -1,0 +1,4348 @@
+{
+  "version": "v092",
+  "runId": "2026-12-30T19-55-29Z",
+  "generatedAt": "2026-12-30T20:25:05.625Z",
+  "probeVersion": "hard@3",
+  "mode": "deep",
+  "weights": {
+    "performance": 0.3333333333333333,
+    "capability": 0.3333333333333333,
+    "limit": 0.3333333333333333
+  },
+  "entries": [
+    {
+      "provider": "orcarouter",
+      "model": "deepseek/deepseek-v4.1-flash-1214-free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 1,
+      "rankScore": 93,
+      "rankScoreBase": 93,
+      "performance": 0.803,
+      "stabilityScore": 1,
+      "speedScore": 0.369,
+      "capabilityScore": 1,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 575,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": 384000,
+      "specSource": "description",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "description",
+        "maxOutputTokens": 384000,
+        "testedTokens": 16384,
+        "verifiedTokens": 16384,
+        "verifiedMs": 1032,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 1872,
+        "detail": "تأیید تا ~16384 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 400,
+            "ok": false,
+            "ms": 501,
+            "detail": "HTTP 400: {\"error\":{\"message\":\"This prompt is longer than the free tier allows for a single request. Shorten it, or add credits to use this model without the free-tier cap: https://www.orcarouter.ai/console/billing (request id: 202612302022572573535348268d9d6rFxCVNxN)\","
+          },
+          {
+            "targetTokens": 65536,
+            "status": 400,
+            "ok": false,
+            "ms": 105,
+            "detail": "HTTP 400: {\"error\":{\"message\":\"This prompt is longer than the free tier allows for a single request. Shorten it, or add credits to use this model without the free-tier cap: https://www.orcarouter.ai/console/billing (request id: 202612302022577531323748268d9d6r3trbAvv)\","
+          },
+          {
+            "targetTokens": 32768,
+            "status": 400,
+            "ok": false,
+            "ms": 234,
+            "detail": "HTTP 400: {\"error\":{\"message\":\"This prompt is longer than the free tier allows for a single request. Shorten it, or add credits to use this model without the free-tier cap: https://www.orcarouter.ai/console/billing (request id: 202612302022579037325978268d9d6IOZnqs9q)\","
+          },
+          {
+            "targetTokens": 16384,
+            "status": 200,
+            "ok": true,
+            "ms": 1032,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 630,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 951,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 1146,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 1,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 2263,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 898,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 1199,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 895,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kado",
+      "model": "kado",
+      "transport": "http",
+      "status": "ok",
+      "rank": 2,
+      "rankScore": 88,
+      "rankScoreBase": 93,
+      "performance": 0.792,
+      "stabilityScore": 1,
+      "speedScore": 0.335,
+      "capabilityScore": 1,
+      "limitScore": 0.85,
+      "limitPerDay": 1000,
+      "limitFactor": 0.85,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 632,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 65536,
+        "verifiedTokens": 65536,
+        "verifiedMs": 4544,
+        "passed": true,
+        "full": null,
+        "capped": false,
+        "status": 200,
+        "ms": 4544,
+        "detail": "تأیید تا ~65536 توکن",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": true,
+            "ms": 4544,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 827,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 48841,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 3347,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 1,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 1474,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 624,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 785,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 773,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "transport": "http",
+      "status": "ok",
+      "rank": 3,
+      "rankScore": 85,
+      "rankScoreBase": 90,
+      "performance": 0.702,
+      "stabilityScore": 1,
+      "speedScore": 0.046,
+      "capabilityScore": 1,
+      "limitScore": 0.85,
+      "limitPerDay": 500,
+      "limitFactor": 0.85,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 4608,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": 65536,
+      "specSource": null,
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": null,
+        "maxOutputTokens": 65536,
+        "testedTokens": 131072,
+        "verifiedTokens": null,
+        "verifiedMs": null,
+        "passed": false,
+        "full": false,
+        "capped": false,
+        "status": 429,
+        "ms": 5411,
+        "detail": "ناموفق در ~131072 توکن: HTTP 429: [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistu",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 429,
+            "ok": false,
+            "ms": 208,
+            "detail": "HTTP 429: [{ \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistu"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 5051,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 4850,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 3430,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 1,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 1037,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 5687,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 3691,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 5287,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "kilo-auto/free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 4,
+      "rankScore": 84,
+      "rankScoreBase": 84,
+      "performance": 0.783,
+      "stabilityScore": 1,
+      "speedScore": 0.306,
+      "capabilityScore": 0.75,
+      "limitScore": 1,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.75,
+      "capabilityUsed": 0.75,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 693,
+      "contextDeclared": 256000,
+      "maxOutputDeclared": 32768,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 256000,
+        "declaredSource": "field",
+        "maxOutputTokens": 32768,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "verifiedMs": 3300,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 3301,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 256000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 3300,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "1/1",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 1681,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 4434,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 1742,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.75,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · file:///home/runner/work/FreeAi/FreeAi/.sandbox/candidate-run-1798661612360-7l1nd.mjs:28 const SyntaxError: Unexpected end of input at compileSourceTextModule (node:internal/modules/esm/utils:346:16) ",
+            "ms": 15779,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 8571,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 3569,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 1318,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1214-free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 5,
+      "rankScore": 82,
+      "rankScoreBase": 82,
+      "performance": 0.473,
+      "stabilityScore": 0.667,
+      "speedScore": 0.048,
+      "capabilityScore": 1,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": true,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 0.667,
+      "latencyMs": 4461,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": 384000,
+      "specSource": "provider-spec",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "provider-spec",
+        "maxOutputTokens": 384000,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "verifiedMs": 14641,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 28833,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 14641,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "2/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.6666666666666666,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 8706,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 0,
+            "detail": "HTTP 429: {\"error\":{\"message\":\"Too many requests. Please try again later.\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"},\"id\":459300,\"org_id\":\"\",\"role\":1}",
+            "ms": 368,
+            "status": 429,
+            "ok": false
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 12371,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 1,
+        "answered": 3,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 11322,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 0,
+            "detail": "HTTP 429: {\"error\":{\"message\":\"Too many requests. Please try again later.\",\"type\":\"bad_response_status_code\",\"param\":\"\",\"code\":\"bad_response_status_code\"},\"id\":459300,\"org_id\":\"\",\"role\":1}",
+            "ms": 399,
+            "status": 429,
+            "ok": false
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 7128,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 9975,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "orcarouter",
+      "model": "z-ai/glm-5.3-flash-free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 6,
+      "rankScore": 80,
+      "rankScoreBase": 80,
+      "performance": 0.723,
+      "stabilityScore": 1,
+      "speedScore": 0.114,
+      "capabilityScore": 0.688,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.688,
+      "capabilityUsed": 0.688,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 1855,
+      "contextDeclared": 1000000,
+      "maxOutputDeclared": null,
+      "specSource": "description",
+      "context": {
+        "declaredTokens": 1000000,
+        "declaredSource": "description",
+        "maxOutputTokens": null,
+        "testedTokens": 16384,
+        "verifiedTokens": 16384,
+        "verifiedMs": 3158,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 4098,
+        "detail": "تأیید تا ~16384 توکن (سقف تست 131072) از اعلام 1000000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 400,
+            "ok": false,
+            "ms": 624,
+            "detail": "HTTP 400: {\"error\":{\"message\":\"This prompt is longer than the free tier allows for a single request. Shorten it, or add credits to use this model without the free-tier cap: https://www.orcarouter.ai/console/billing (request id: 202612302022532515337148268d9d6lgxioQTc)\","
+          },
+          {
+            "targetTokens": 65536,
+            "status": 400,
+            "ok": false,
+            "ms": 175,
+            "detail": "HTTP 400: {\"error\":{\"message\":\"This prompt is longer than the free tier allows for a single request. Shorten it, or add credits to use this model without the free-tier cap: https://www.orcarouter.ai/console/billing (request id: 202612302022537956448318268d9d6WCsnphGM)\","
+          },
+          {
+            "targetTokens": 32768,
+            "status": 400,
+            "ok": false,
+            "ms": 140,
+            "detail": "HTTP 400: {\"error\":{\"message\":\"This prompt is longer than the free tier allows for a single request. Shorten it, or add credits to use this model without the free-tier cap: https://www.orcarouter.ai/console/billing (request id: 202612302022539501215718268d9d6siVlwFM1)\","
+          },
+          {
+            "targetTokens": 16384,
+            "status": 200,
+            "ok": true,
+            "ms": 3158,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 2223,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 3946,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 1444,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.6875,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · file:///home/runner/work/FreeAi/FreeAi/.sandbox/candidate-run-1798661335932-46i64.mjs:12 if (end > SyntaxError: Unexpected end of input at compileSourceTextModule (node:internal/modules/esm/utils:346:",
+            "ms": 22307,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 13836,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.75,
+            "detail": "6/8 constraints met → #3 #8",
+            "ms": 6754,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 2294,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 7,
+      "rankScore": 78,
+      "rankScoreBase": 78,
+      "performance": 0.735,
+      "stabilityScore": 1,
+      "speedScore": 0.153,
+      "capabilityScore": 0.594,
+      "limitScore": 1,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.594,
+      "capabilityUsed": 0.594,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 1388,
+      "contextDeclared": 1000000,
+      "maxOutputDeclared": 131072,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1000000,
+        "declaredSource": "field",
+        "maxOutputTokens": 131072,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "verifiedMs": 8554,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 8555,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1000000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 8554,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "1/1",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 1702,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 12112,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 2892,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.59375,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 14210,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 8566,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 8553,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب ()",
+            "ms": 5688,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "pollinations",
+      "model": "openai",
+      "transport": "http",
+      "status": "ok",
+      "rank": 8,
+      "rankScore": 75,
+      "rankScoreBase": 92,
+      "performance": 1,
+      "stabilityScore": 1,
+      "speedScore": 1,
+      "capabilityScore": 0.75,
+      "limitScore": 0.5,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.75,
+      "capabilityUsed": 0.75,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 212,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 2048,
+        "verifiedTokens": 2048,
+        "verifiedMs": 19558,
+        "passed": true,
+        "full": null,
+        "capped": false,
+        "status": 200,
+        "ms": 20586,
+        "detail": "تأیید تا ~2048 توکن",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 413,
+            "ok": false,
+            "ms": 306,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 32768,
+            "status": 413,
+            "ok": false,
+            "ms": 216,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 16384,
+            "status": 413,
+            "ok": false,
+            "ms": 168,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 8192,
+            "status": 413,
+            "ok": false,
+            "ms": 165,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 4096,
+            "status": 413,
+            "ok": false,
+            "ms": 172,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 2048,
+            "status": 200,
+            "ok": true,
+            "ms": 19558,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 178,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 208,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 192,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.75,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 441,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 386,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 344,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب (۳۱۵۰۰۰۰)",
+            "ms": 303,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "pollinations",
+      "model": "openai-fast",
+      "transport": "http",
+      "status": "ok",
+      "rank": 9,
+      "rankScore": 75,
+      "rankScoreBase": 92,
+      "performance": 0.996,
+      "stabilityScore": 1,
+      "speedScore": 0.986,
+      "capabilityScore": 0.75,
+      "limitScore": 0.5,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.75,
+      "capabilityUsed": 0.75,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 215,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 2048,
+        "verifiedTokens": null,
+        "verifiedMs": null,
+        "passed": false,
+        "full": null,
+        "capped": false,
+        "status": 402,
+        "ms": 1181,
+        "detail": "ناموفق در ~2048 توکن: HTTP 402: {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per network. Retry after 25s, or get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 413,
+            "ok": false,
+            "ms": 252,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 32768,
+            "status": 413,
+            "ok": false,
+            "ms": 172,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 16384,
+            "status": 413,
+            "ok": false,
+            "ms": 209,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 8192,
+            "status": 413,
+            "ok": false,
+            "ms": 161,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 4096,
+            "status": 413,
+            "ok": false,
+            "ms": 182,
+            "detail": "HTTP 413: {\"status\":413,\"success\":false,\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Prompt too long for the free Classic API: 16,000 characters max (about 4,000 tokens), counting messages and tools. Shorten it, or use long prompts and every model with a Pollinations "
+          },
+          {
+            "targetTokens": 2048,
+            "status": 402,
+            "ok": false,
+            "ms": 205,
+            "detail": "HTTP 402: {\"status\":402,\"success\":false,\"error\":{\"code\":\"FREE_LIMIT\",\"message\":\"Free limit reached: 1 reply every 45 seconds per network. Retry after 25s, or get unlimited replies with a Pollinations API key at https://enter.pollinations.ai/?ref=text\",\"timestamp\":\"2026-"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 205,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 216,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 210,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.75,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 327,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 308,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 302,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب (۳۱۵۰۰۰۰)",
+            "ms": 165,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash",
+      "transport": "http",
+      "status": "ok",
+      "rank": 10,
+      "rankScore": 71,
+      "rankScoreBase": 92,
+      "performance": 0.772,
+      "stabilityScore": 1,
+      "speedScore": 0.27,
+      "capabilityScore": 1,
+      "limitScore": 0.35,
+      "limitPerDay": 20,
+      "limitFactor": 0.35,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 784,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": 65536,
+      "specSource": null,
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": null,
+        "maxOutputTokens": 65536,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "verifiedMs": 719,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 720,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 719,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 2360,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 797,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 568,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 1,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 1149,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 4442,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 1,
+            "detail": "8/8 constraints met",
+            "ms": 2913,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 4406,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.6v-flash",
+      "transport": "http",
+      "status": "ok",
+      "rank": 11,
+      "rankScore": 70,
+      "rankScoreBase": 70,
+      "performance": 0.634,
+      "stabilityScore": 0.833,
+      "speedScore": 0.196,
+      "capabilityScore": 0.469,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.469,
+      "capabilityUsed": 0.469,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 0.833,
+      "latencyMs": 1084,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 65536,
+        "verifiedTokens": 65536,
+        "verifiedMs": 23392,
+        "passed": true,
+        "full": null,
+        "capped": false,
+        "status": 200,
+        "ms": 23392,
+        "detail": "تأیید تا ~65536 توکن",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": true,
+            "ms": 23392,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "2/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.9,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 17685,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 38107,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 1481,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.46875,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · file:///home/runner/work/FreeAi/FreeAi/.sandbox/candidate-run-1798661702803-qkokr.mjs:6 for (let i = SyntaxError: Unexpected end of input at compileSourceTextModule (node:internal/modules/esm/utils:34",
+            "ms": 73718,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 0,
+            "detail": "not runnable · no code returned",
+            "ms": 62930,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.875,
+            "detail": "7/8 constraints met → #3",
+            "ms": 23058,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 3404,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 12,
+      "rankScore": 69,
+      "rankScoreBase": 69,
+      "performance": 0.735,
+      "stabilityScore": 1,
+      "speedScore": 0.152,
+      "capabilityScore": 0.344,
+      "limitScore": 1,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.344,
+      "capabilityUsed": 0.344,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 1395,
+      "contextDeclared": 256000,
+      "maxOutputDeclared": 65536,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 256000,
+        "declaredSource": "field",
+        "maxOutputTokens": 65536,
+        "testedTokens": 32768,
+        "verifiedTokens": 32768,
+        "verifiedMs": 7895,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 53096,
+        "detail": "تأیید تا ~32768 توکن (سقف تست 131072) از اعلام 256000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": false,
+            "ms": 21356,
+            "detail": "key missing ()"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": false,
+            "ms": 23843,
+            "detail": "key missing ()"
+          },
+          {
+            "targetTokens": 32768,
+            "status": 200,
+            "ok": true,
+            "ms": 7895,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "1/1",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 1787,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 7254,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 3914,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.34375,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · file:///home/runner/work/FreeAi/FreeAi/.sandbox/candidate-run-1798661271390-u4yo9.mjs:31 if (unit === 'h') total += num * 3600; ^ TypeError: Assignment to constant variable. at parseDuration (file:///",
+            "ms": 19514,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 14854,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 16904,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب ()",
+            "ms": 7204,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "requesty",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "transport": "http",
+      "status": "ok",
+      "rank": 13,
+      "rankScore": 66,
+      "rankScoreBase": 83,
+      "performance": 0.638,
+      "stabilityScore": 0.5,
+      "speedScore": 0.942,
+      "capabilityScore": 0.844,
+      "limitScore": 0.5,
+      "limitPerDay": 200,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.844,
+      "capabilityUsed": 0.844,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 0.5,
+      "latencyMs": 225,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": 65536,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "field",
+        "maxOutputTokens": 65536,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "verifiedMs": 5380,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 5380,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 5380,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "1/3",
+      "streamOk": false,
+      "t1": {
+        "total": 0.6666666666666666,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 906,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 4712,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0,
+            "detail": "HTTP 429: {\"error\":{\"origin\":\"provider\",\"message\":\"The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy\"}} ",
+            "ms": 132,
+            "status": 429,
+            "ok": false
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.84375,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 1,
+            "detail": "16/16 tests",
+            "ms": 6311,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 2695,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 3692,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 704,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          429,
+          200
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "requesty",
+      "model": "google/gemma-4-31b-it",
+      "transport": "http",
+      "status": "ok",
+      "rank": 14,
+      "rankScore": 60,
+      "rankScoreBase": 77,
+      "performance": 0.716,
+      "stabilityScore": 1,
+      "speedScore": 0.09,
+      "capabilityScore": 0.594,
+      "limitScore": 0.5,
+      "limitPerDay": 200,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.594,
+      "capabilityUsed": 0.594,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 2346,
+      "contextDeclared": 262144,
+      "maxOutputDeclared": 8192,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 262144,
+        "declaredSource": "field",
+        "maxOutputTokens": 8192,
+        "testedTokens": 131072,
+        "verifiedTokens": null,
+        "verifiedMs": null,
+        "passed": false,
+        "full": false,
+        "capped": false,
+        "status": 429,
+        "ms": 5701,
+        "detail": "ناموفق در ~131072 توکن: HTTP 429: {\"error\":{\"origin\":\"provider\",\"message\":\"The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy\"}} ",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 429,
+            "ok": false,
+            "ms": 460,
+            "detail": "HTTP 429: {\"error\":{\"origin\":\"provider\",\"message\":\"The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy\"}} "
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 6087,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 18772,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 4849,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.59375,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · file:///home/runner/work/FreeAi/FreeAi/.sandbox/candidate-run-1798661477543-xbi1u.mjs:28 export ^^^^^^ SyntaxError: Unexpected token 'export' at compileSourceTextModule (node:internal/modules/esm/util",
+            "ms": 51453,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 36060,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 20139,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 1,
+            "detail": "2,520,000 درست",
+            "ms": 9158,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "kilo",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "transport": "http",
+      "status": "ok",
+      "rank": 15,
+      "rankScore": 60,
+      "rankScoreBase": 60,
+      "performance": 0.713,
+      "stabilityScore": 1,
+      "speedScore": 0.081,
+      "capabilityScore": 0.094,
+      "limitScore": 1,
+      "limitPerDay": 4800,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.094,
+      "capabilityUsed": 0.094,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 1,
+      "latencyMs": 2618,
+      "contextDeclared": 1000000,
+      "maxOutputDeclared": 65000,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1000000,
+        "declaredSource": "field",
+        "maxOutputTokens": 65000,
+        "testedTokens": 65536,
+        "verifiedTokens": 65536,
+        "verifiedMs": 7876,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 26848,
+        "detail": "تأیید تا ~65536 توکن (سقف تست 131072) از اعلام 1000000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": false,
+            "ms": 18971,
+            "detail": "key missing ()"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": true,
+            "ms": 7876,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "1/1",
+      "streamOk": true,
+      "t1": {
+        "total": 1,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 3492,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 10333,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 1,
+            "detail": "391 درست، فارسی",
+            "ms": 17914,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.09375,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · no code returned",
+            "ms": 20017,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 0,
+            "detail": "not runnable · no code returned",
+            "ms": 17365,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 8524,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب ()",
+            "ms": 6328,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "requesty",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "transport": "http",
+      "status": "ok",
+      "rank": 16,
+      "rankScore": 51,
+      "rankScoreBase": 67,
+      "performance": 0.504,
+      "stabilityScore": 0.667,
+      "speedScore": 0.147,
+      "capabilityScore": 0.516,
+      "limitScore": 0.5,
+      "limitPerDay": 200,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.516,
+      "capabilityUsed": 0.516,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 0.667,
+      "latencyMs": 1444,
+      "contextDeclared": 131072,
+      "maxOutputDeclared": 20480,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 131072,
+        "declaredSource": "field",
+        "maxOutputTokens": 20480,
+        "testedTokens": 32768,
+        "verifiedTokens": 32768,
+        "verifiedMs": 3395,
+        "passed": true,
+        "full": false,
+        "capped": false,
+        "status": 200,
+        "ms": 41469,
+        "detail": "تأیید تا ~32768 توکن از 131072",
+        "attempts": [
+          {
+            "targetTokens": 111411,
+            "status": 200,
+            "ok": false,
+            "ms": 19758,
+            "detail": "key missing ()"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": false,
+            "ms": 18315,
+            "detail": "key missing ()"
+          },
+          {
+            "targetTokens": 32768,
+            "status": 200,
+            "ok": true,
+            "ms": 3395,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "3/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.3333333333333333,
+        "probes": [
+          {
+            "id": "json",
+            "score": 0,
+            "detail": "HTTP 502: {\"error\":{\"origin\":\"provider\",\"message\":\"The provider is currently unavailable (502). Please retry or use a different model\"}} ",
+            "ms": 147,
+            "status": 502,
+            "ok": false
+          },
+          {
+            "id": "reason",
+            "score": 1,
+            "detail": "3/3 correct → [24, 2, 9]",
+            "ms": 9565,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "persian",
+            "score": 0,
+            "detail": "HTTP 502: {\"error\":{\"origin\":\"provider\",\"message\":\"The provider is currently unavailable (502). Please retry or use a different model\"}} ",
+            "ms": 126,
+            "status": 502,
+            "ok": false
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.515625,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0.6875,
+            "detail": "11/16 tests",
+            "ms": 29204,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 1,
+            "detail": "8/8 tests",
+            "ms": 14586,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 31582,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب ()",
+            "ms": 4992,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          502
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "requesty",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "transport": "http",
+      "status": "ok",
+      "rank": 17,
+      "rankScore": 36,
+      "rankScoreBase": 52,
+      "performance": 0.472,
+      "stabilityScore": 0.667,
+      "speedScore": 0.045,
+      "capabilityScore": 0.094,
+      "limitScore": 0.5,
+      "limitPerDay": 200,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.094,
+      "capabilityUsed": 0.094,
+      "capabilitySource": "measured",
+      "capabilityRef": null,
+      "stability": 0.667,
+      "latencyMs": 4734,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": 65536,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "field",
+        "maxOutputTokens": 65536,
+        "testedTokens": 65536,
+        "verifiedTokens": 65536,
+        "verifiedMs": 5702,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 18132,
+        "detail": "تأیید تا ~65536 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": false,
+            "ms": 12428,
+            "detail": "key missing ()"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": true,
+            "ms": 5702,
+            "detail": "key found"
+          }
+        ],
+        "source": "current"
+      },
+      "t0Passes": "2/3",
+      "streamOk": true,
+      "t1": {
+        "total": 0.5666666666666667,
+        "probes": [
+          {
+            "id": "json",
+            "score": 1,
+            "detail": "schema ok",
+            "ms": 3550,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "id": "reason",
+            "score": 0,
+            "detail": "HTTP 429: {\"error\":{\"origin\":\"provider\",\"message\":\"The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy\"}} ",
+            "ms": 276,
+            "status": 429,
+            "ok": false
+          },
+          {
+            "id": "persian",
+            "score": 0.7,
+            "detail": "عدد درست، زبان نه",
+            "ms": 6278,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "t2": {
+        "total": 0.09375,
+        "answered": 4,
+        "requested": 4,
+        "probes": [
+          {
+            "probe": "code-hard",
+            "score": 0,
+            "detail": "not runnable · no code returned",
+            "ms": 31119,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "bug-hunt",
+            "score": 0,
+            "detail": "not runnable · no code returned",
+            "ms": 19954,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "constraint-stack",
+            "score": 0.375,
+            "detail": "3/8 constraints met → #1 #2 #3 #4 #5",
+            "ms": 11119,
+            "status": 200,
+            "ok": true
+          },
+          {
+            "probe": "tool-chain",
+            "score": 0,
+            "detail": "skipped (tool API not supported on this transport)",
+            "skipped": true
+          },
+          {
+            "probe": "persian-rule",
+            "score": 0,
+            "detail": "عدد نهایی غلط یا غایب ()",
+            "ms": 4207,
+            "status": 200,
+            "ok": true
+          }
+        ]
+      },
+      "specialized": false,
+      "blockedReason": null,
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200,
+          502,
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "mimo-v2.6-flash:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 73,
+      "rankScoreBase": 73,
+      "performance": 0.179,
+      "stabilityScore": 0,
+      "speedScore": 0.571,
+      "capabilityScore": 1,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 371,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 11780,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 11780,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'mimo-v2.6-flash' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance across m | HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'mimo-v2.6-flash' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance across m",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "3600"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "3600"
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4-flash:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 66,
+      "rankScoreBase": 66,
+      "performance": 0.217,
+      "stabilityScore": 0,
+      "speedScore": 0.695,
+      "capabilityScore": 0.75,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.75,
+      "capabilityUsed": 0.75,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 305,
+      "contextDeclared": 1000000,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1000000,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 12270,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1000000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 12269,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'deepseek-v4-flash' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance across | HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'deepseek-v4-flash' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance across",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "3600"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "3600"
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "deepseek-v4.1-flash:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 66,
+      "rankScoreBase": 66,
+      "performance": 0.231,
+      "stabilityScore": 0,
+      "speedScore": 0.739,
+      "capabilityScore": 0.75,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.75,
+      "capabilityUsed": 0.75,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 287,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 4854,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 4853,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'deepseek-v4.1-flash' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance acro | HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'deepseek-v4.1-flash' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance acro",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "3600"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "3600"
+      }
+    },
+    {
+      "provider": "tokenharbor",
+      "model": "mimo-v2.5:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 73,
+      "rankScoreBase": 73,
+      "performance": 0.183,
+      "stabilityScore": 0,
+      "speedScore": 0.584,
+      "capabilityScore": 1,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 363,
+      "contextDeclared": 1048576,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 1048576,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 131072,
+        "verifiedTokens": 131072,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 6731,
+        "detail": "تأیید تا ~131072 توکن (سقف تست 131072) از اعلام 1048576",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 200,
+            "ok": true,
+            "ms": 6731,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'mimo-v2.5' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance across more mo | HTTP 429: {\"error\":{\"message\":\"You've used this period's free allowance. Your next rolling 7-day period starts on 2 Jan 2027 at 08:19 UTC. Use the paid model 'mimo-v2.5' to keep going, or subscribe to a Token Harbor Pass for a recurring included allowance across more mo",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "3600"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "3600"
+      }
+    },
+    {
+      "provider": "tokenrouter",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": true,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 62,
+      "contextDeclared": 131072,
+      "maxOutputDeclared": 20480,
+      "specSource": "provider-spec",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: {\"error\":{\"message\":\"Insufficient balance. (request id: 20261230195815779805560nJl7S7lA)\",\"type\":\"api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"},\"id\":459300,\"message\":\"Your account quota is running low ($0.00), Please recharge to continue using the se | HTTP 403: {\"error\":{\"message\":\"Insufficient balance. (request id: 20261230195816942648676emAvwm1z)\",\"type\":\"api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"},\"id\":459300,\"message\":\"Your account quota is running low ($0.00), Please recharge to continue using the se",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "orcarouter",
+      "model": "orcarouter/free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 68,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "402 — نیاز به اعتبار/پرداخت",
+      "error": "HTTP 402: {\"error\":{\"code\":\"free_quota_exhausted\",\"message\":\"your orcarouter/free allowance is used up — top up your balance and call a specific model with wallet billing to keep going https://www.orcarouter.ai/console/billing?ref=err_free_used#add-credits (request id:  | HTTP 402: {\"error\":{\"code\":\"free_quota_exhausted\",\"message\":\"your orcarouter/free allowance is used up — top up your balance and call a specific model with wallet billing to keep going https://www.orcarouter.ai/console/billing?ref=err_free_used#add-credits (request id: ",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          402
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "miarouter",
+      "model": "deepseek-v4.1-flash-1017",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0.003,
+      "stabilityScore": 0,
+      "speedScore": 0.009,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 22688,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/2",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "network: AbortError | HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.000234, required: ＄0.000500 (request id: 20261230195936870999631965124bd6sFTm5G6)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "miarouter",
+      "model": "deepseek-v4.1-flash-1017-uncensored",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 182,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/2",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.000234, required: ＄0.000750 (request id: 20261230195937059362850965124bdnGASNZeM)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}} | HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.000234, required: ＄0.000750 (request id: 20261230195938139687024965124bdQxFUDRFH)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "miarouter",
+      "model": "kimi-k3",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 77,
+      "rankScoreBase": 77,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 1,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v072",
+        "at": "2026-12-25T10:07:18.448Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 183,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 65536,
+        "verifiedTokens": null,
+        "passed": false,
+        "full": null,
+        "capped": false,
+        "status": 403,
+        "ms": 793,
+        "detail": "ناموفق در ~65536 توکن: HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.001734, required: ＄0.010000 (request id: 20261225100409113699672965124bd0SMCTIps)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 403,
+            "ok": false,
+            "ms": 793,
+            "detail": "HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.001734, required: ＄0.010000 (request id: 20261225100409113699672965124bd0SMCTIps)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-25T13:58:46.254Z",
+        "version": "v073"
+      },
+      "t0Passes": "0/2",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.000234, required: ＄0.001000 (request id: 20261230195938330387680965124bdUAESlgSX)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}} | HTTP 403: {\"error\":{\"message\":\"insufficient pay-as-you-go balance, remaining balance: ＄0.000234, required: ＄0.001000 (request id: 20261230195939407028963965124bdr5zq5uZs)\",\"type\":\"new_api_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "mistral",
+      "model": "codestral-2508",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 204,
+      "contextDeclared": 256000,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "402 — نیاز به اعتبار/پرداخت",
+      "error": "HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402}",
+      "rateLimit": {
+        "headers": {
+          "x-ratelimit-limit-req-minute": "2",
+          "x-ratelimit-remaining-req-minute": "0"
+        },
+        "statuses": [
+          402
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.7-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 45,
+      "rankScoreBase": 45,
+      "performance": 0.242,
+      "stabilityScore": 0,
+      "speedScore": 0.774,
+      "capabilityScore": 0.094,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.094,
+      "capabilityUsed": 0.094,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v084",
+        "at": "2026-12-28T10:55:34.019Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 274,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 65536,
+        "verifiedTokens": 65536,
+        "passed": true,
+        "full": null,
+        "capped": false,
+        "status": 200,
+        "ms": 34652,
+        "detail": "تأیید تا ~65536 توکن",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": true,
+            "ms": 28545,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-30T16:28:04.671Z",
+        "version": "v091"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "zai",
+      "model": "glm-4.5-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 75,
+      "rankScoreBase": 75,
+      "performance": 0.244,
+      "stabilityScore": 0,
+      "speedScore": 0.782,
+      "capabilityScore": 1,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 1,
+      "capabilityUsed": 1,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v087",
+        "at": "2026-12-29T10:40:54.201Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 271,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": {
+        "declaredTokens": null,
+        "declaredSource": null,
+        "maxOutputTokens": null,
+        "testedTokens": 65536,
+        "verifiedTokens": 65536,
+        "passed": true,
+        "full": null,
+        "capped": false,
+        "status": 200,
+        "ms": 42914,
+        "detail": "تأیید تا ~65536 توکن",
+        "attempts": [
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": true,
+            "ms": 42913,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-30T06:25:05.142Z",
+        "version": "v090"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "gemini",
+      "model": "gemma-4-31b-it",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": 14400,
+      "limitFactor": 1,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 125,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "timeout/شبکه",
+      "error": "network: AbortError | HTTP 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"status\": \"UNAVAILABLE\" } } ]",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          503
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "grexlabs",
+      "model": "zhipu/glm-5.3:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 62,
+      "rankScoreBase": 62,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.542,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.542,
+      "capabilityUsed": 0.542,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 128,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 200000,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 16384,
+        "verifiedTokens": 16384,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 48850,
+        "detail": "تأیید تا ~16384 توکن (سقف تست 131072) از اعلام 200000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 503,
+            "ok": false,
+            "ms": 5317,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"llmfreeapis\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\"apiaifree\",\"status\":403,\"error\":\"HTTP 403\"},{\"pr"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 503,
+            "ok": false,
+            "ms": 5948,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"cehpoint\",\"status\":401,\"error\":\"HTTP 401\"},{\"provider\":\"flm\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\""
+          },
+          {
+            "targetTokens": 32768,
+            "status": 503,
+            "ok": false,
+            "ms": 4350,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"blockrun\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\"murakumo\",\"status\":502,\"error\":\"HTTP 502\"},{\"provid"
+          },
+          {
+            "targetTokens": 16384,
+            "status": 200,
+            "ok": true,
+            "ms": 3669,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\"  | HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "grexlabs",
+      "model": "moonshotai/kimi-k4:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 58,
+      "rankScoreBase": 58,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.417,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.417,
+      "capabilityUsed": 0.417,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 124,
+      "contextDeclared": 262144,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 262144,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 8192,
+        "verifiedTokens": 8192,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 60522,
+        "detail": "تأیید تا ~8192 توکن (سقف تست 131072) از اعلام 262144",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 503,
+            "ok": false,
+            "ms": 4306,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"kepler\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\"cehpoint\",\"status\":401,\"error\":\"HTTP 401\"},{\"provider"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 503,
+            "ok": false,
+            "ms": 5208,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"kepler\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\"ch.at\",\"status\":500,\"error\":\"HTTP 500\"},{\"provider\":\""
+          },
+          {
+            "targetTokens": 32768,
+            "status": 503,
+            "ok": false,
+            "ms": 4520,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"apiaifree\",\"status\":403,\"error\":\"HTTP 403\"},{\"provider\":\"llmfreeapis\",\"status\":403,\"error\":\"HTTP 403\"},{\"pr"
+          },
+          {
+            "targetTokens": 16384,
+            "status": 503,
+            "ok": false,
+            "ms": 4328,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"blockrun\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\"megabrain\",\"status\":401,\"error\":\"HTTP 401\"},{\"provi"
+          },
+          {
+            "targetTokens": 8192,
+            "status": 200,
+            "ok": true,
+            "ms": 3613,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\"  | HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "grexlabs",
+      "model": "deepseek/deepseek-v4:free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 52,
+      "rankScoreBase": 52,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.25,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": true,
+      "capability": 0.25,
+      "capabilityUsed": 0.25,
+      "capabilitySource": "previous",
+      "capabilityRef": {
+        "version": "v076",
+        "at": "2026-12-26T09:46:43.379Z",
+        "probeVersion": "hard@3"
+      },
+      "stability": 0,
+      "latencyMs": 137,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": null,
+      "specSource": "field",
+      "context": {
+        "declaredTokens": 200000,
+        "declaredSource": "field",
+        "maxOutputTokens": null,
+        "testedTokens": 16384,
+        "verifiedTokens": 16384,
+        "passed": true,
+        "full": false,
+        "capped": true,
+        "status": 200,
+        "ms": 43866,
+        "detail": "تأیید تا ~16384 توکن (سقف تست 131072) از اعلام 200000",
+        "attempts": [
+          {
+            "targetTokens": 131072,
+            "status": 503,
+            "ok": false,
+            "ms": 5310,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"apiaifree\",\"status\":403,\"error\":\"HTTP 403\"},{\"provider\":\"llmfreeapis\",\"status\":403,\"error\":\"HTTP 403\"},{\"pr"
+          },
+          {
+            "targetTokens": 65536,
+            "status": 200,
+            "ok": false,
+            "ms": 2981,
+            "detail": "key missing (I'm happy to confirm that I am the model \"deepseek-v4\".\n)"
+          },
+          {
+            "targetTokens": 32768,
+            "status": 503,
+            "ok": false,
+            "ms": 4306,
+            "detail": "HTTP 503: {\"error\":\"All LLM providers are unavailable. Please retry shortly.\",\"attempts\":[{\"provider\":\"pollinations\",\"status\":413,\"error\":\"HTTP 413\"},{\"provider\":\"ukisai\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":\"kepler\",\"status\":429,\"error\":\"HTTP 429\"},{\"provider\":"
+          },
+          {
+            "targetTokens": 16384,
+            "status": 200,
+            "ok": true,
+            "ms": 2019,
+            "detail": "key found"
+          }
+        ],
+        "source": "previous",
+        "at": "2026-12-26T13:14:30.133Z",
+        "version": "v077"
+      },
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "403 — دسترسی ممنوع",
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\"  | HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" ",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          403
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "freeinference",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "aihubmix",
+      "model": "glm-4.7-flash-free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 52,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 0.85,
+      "limitPerDay": 500,
+      "limitFactor": 0.85,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 49,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "aihubmix",
+      "model": "coding-glm-5.3-flash-free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 40,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 0.5,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 56,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "aihubmix",
+      "model": "coding-glm-5.4-free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 40,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 0.5,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 44,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 404",
+      "error": "HTTP 404: {\"error\":{\"code\":\"model_retired\",\"message\":\"The model coding-glm-5.4-free has been retired and is no longer available. (tid: 2026123020030169477209743577683)\",\"type\":\"Aihubmix_api_error\"}} | HTTP 404: {\"error\":{\"code\":\"model_retired\",\"message\":\"The model coding-glm-5.4-free has been retired and is no longer available. (tid: 2026123020030293733629971869440)\",\"type\":\"Aihubmix_api_error\"}}",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          404
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "aihubmix",
+      "model": "xiaomi-mimo-v2.6-pro-free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 40,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 0.5,
+      "limitPerDay": 100,
+      "limitFactor": 0.5,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 45,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": true,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 200",
+      "error": null,
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          200
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "aihubmix",
+      "model": "nemotron-3-ultra-550b-a55b-free",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.313,
+      "stabilityScore": 0,
+      "speedScore": 1,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 46,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "HTTP 400",
+      "error": "HTTP 400: {\"error\":{\"code\":\"no_available_channel\",\"message\":\"The model nemotron-3-ultra-550b-a55b-free cannot be served at the moment. Check the model ID at https://aihubmix.com/models, try again later, or contact support with the request ID. (tid: 202612302003067595724 | HTTP 400: {\"error\":{\"code\":\"no_available_channel\",\"message\":\"The model nemotron-3-ultra-550b-a55b-free cannot be served at the moment. Check the model ID at https://aihubmix.com/models, try again later, or contact support with the request ID. (tid: 202612302003087200997",
+      "rateLimit": {
+        "headers": {},
+        "statuses": [
+          400
+        ],
+        "throttled": 0,
+        "retryAfter": null
+      }
+    },
+    {
+      "provider": "aethercomputee",
+      "model": "glm-5.3-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 57,
+      "rankScoreBase": 57,
+      "performance": 0.31,
+      "stabilityScore": 0,
+      "speedScore": 0.991,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 214,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": 128000,
+      "specSource": "field",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"Daily free token allowance (5,000,000 tokens / day) not claimed yet for today. Please click 'Claim 5M Tokens' on your dashboard at https://aethercomputee.com to activate today's quota.\",\"type\":\"insufficient_quota\",\"param\":null,\"code\":\"insu | HTTP 429: {\"error\":{\"message\":\"Daily free token allowance (5,000,000 tokens / day) not claimed yet for today. Please click 'Claim 5M Tokens' on your dashboard at https://aethercomputee.com to activate today's quota.\",\"type\":\"insufficient_quota\",\"param\":null,\"code\":\"insu",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "10"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "10"
+      }
+    },
+    {
+      "provider": "aethercomputee",
+      "model": "mimo-2.6-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 54,
+      "rankScoreBase": 54,
+      "performance": 0.205,
+      "stabilityScore": 0,
+      "speedScore": 0.656,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 323,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": 128000,
+      "specSource": "field",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"Daily free token allowance (5,000,000 tokens / day) not claimed yet for today. Please click 'Claim 5M Tokens' on your dashboard at https://aethercomputee.com to activate today's quota.\",\"type\":\"insufficient_quota\",\"param\":null,\"code\":\"insu | HTTP 429: {\"error\":{\"message\":\"Daily free token allowance (5,000,000 tokens / day) not claimed yet for today. Please click 'Claim 5M Tokens' on your dashboard at https://aethercomputee.com to activate today's quota.\",\"type\":\"insufficient_quota\",\"param\":null,\"code\":\"insu",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "10"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "10"
+      }
+    },
+    {
+      "provider": "aethercomputee",
+      "model": "deepseek-v4.1-flash",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0.008,
+      "stabilityScore": 0,
+      "speedScore": 0.025,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 8328,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": 128000,
+      "specSource": "field",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You have hit your 5 RPM limit (free plan). Please wait 60 seconds before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}} | HTTP 429: {\"error\":{\"message\":\"You have hit your 5 RPM limit (free plan). Please wait 60 seconds before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "10"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "10"
+      }
+    },
+    {
+      "provider": "aethercomputee",
+      "model": "glm-5.4",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 56,
+      "rankScoreBase": 56,
+      "performance": 0.277,
+      "stabilityScore": 0,
+      "speedScore": 0.887,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 239,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": 128000,
+      "specSource": "field",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You have hit your 5 RPM limit (free plan). Please wait 60 seconds before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}} | HTTP 429: {\"error\":{\"message\":\"You have hit your 5 RPM limit (free plan). Please wait 60 seconds before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "10"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "10"
+      }
+    },
+    {
+      "provider": "aethercomputee",
+      "model": "claude-fable-5.2",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 34,
+      "rankScoreBase": 56,
+      "performance": 0.273,
+      "stabilityScore": 0,
+      "speedScore": 0.872,
+      "capabilityScore": 0.4,
+      "limitScore": 0.35,
+      "limitPerDay": 20,
+      "limitFactor": 0.35,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": 243,
+      "contextDeclared": 200000,
+      "maxOutputDeclared": 128000,
+      "specSource": "field",
+      "context": null,
+      "t0Passes": "0/3",
+      "streamOk": false,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "429 — محدودیت ظرفیت/نرخ",
+      "error": "HTTP 429: {\"error\":{\"message\":\"You have hit your 5 RPM limit (free plan). Please wait 60 seconds before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}} | HTTP 429: {\"error\":{\"message\":\"You have hit your 5 RPM limit (free plan). Please wait 60 seconds before retrying.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}}",
+      "rateLimit": {
+        "headers": {
+          "retry-after": "10"
+        },
+        "statuses": [
+          429
+        ],
+        "throttled": 1,
+        "retryAfter": "10"
+      }
+    },
+    {
+      "provider": "regolo",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "cloudflare",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "متغیر تنظیم نشده: CLOUDFLARE_ACCOUNT_ID",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "llmtr",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "llmkiwi",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "inferbase",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 25,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 0.35,
+      "limitPerDay": 50,
+      "limitFactor": 0.35,
+      "limitAssumed": false,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "bf16",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    },
+    {
+      "provider": "uncensoredlabs",
+      "model": "(none)",
+      "transport": "http",
+      "status": "blocked",
+      "rank": null,
+      "rankScore": 47,
+      "rankScoreBase": 47,
+      "performance": 0,
+      "stabilityScore": 0,
+      "speedScore": 0,
+      "capabilityScore": 0.4,
+      "limitScore": 1,
+      "limitPerDay": null,
+      "limitFactor": 1,
+      "limitAssumed": true,
+      "limitUnlimited": false,
+      "scoreComplete": false,
+      "capability": null,
+      "capabilityUsed": 0.4,
+      "capabilitySource": null,
+      "capabilityRef": null,
+      "stability": 0,
+      "latencyMs": null,
+      "contextDeclared": null,
+      "maxOutputDeclared": null,
+      "specSource": null,
+      "context": null,
+      "t0Passes": null,
+      "streamOk": null,
+      "t1": null,
+      "t2": null,
+      "specialized": false,
+      "blockedReason": "کلید تنظیم نشده (در .env یا کانفیگ صریح نیست)",
+      "error": null,
+      "rateLimit": null
+    }
+  ]
+}
