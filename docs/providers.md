@@ -285,6 +285,34 @@ free را حذف کرد؛ `400 Model is unavailable`)، `aug/*` (۲۰۰ خالی
 تست‌شده در ۲۰۲۶-۱۲-۱۴ روی `glm-5.2` و `deepseek-v4-flash-0731` و `llama-3.3-70b` و
 `gpt-oss-120b`).
 
+**به‌روزرسانی ۲۰۲۶-۱۲-۲۶ (گیت‌وی روزانه):**
+
+- روشن‌کردن سرور: `PORT=20128 OMNIROUTE_SERVER_HOST=127.0.0.1 node <omniroute>/bin/omniroute.mjs serve --no-open --daemon`
+  (اگر `PORT` در محیط ست باشد، OmniRoute همان را می‌گیرد و ممکن است به جای ۲۰۱۲۸ روی پورت دیگری بیفتد).
+  نسخهٔ ۳.۸.۵۵ در `~/AppData/Local/Author Software/nvm/installs/v24.21.0/node_modules/omniroute` است.
+- رمز ادمین محلی در ۲۰۲۶-۱۲-۲۶ با `bin/reset-password.mjs --password-stdin` عوض شد (مقدار در چت یک‌بار گفته شد؛ در مستندات نوشته نمی‌شود).
+- اتصال‌های ساخته‌شده با کلید (همه با `POST /api/providers`، بعد `PATCH isActive=true` و `POST /sync-models`):
+  `gemini`، `tokenrouter`، `orcarouter`، `tokenharbor`، `zai` (همه built-in خود OmniRoute) به‌علاوهٔ nodeهای بی‌کلید `kilo` و `pollen`.
+  همه با `POST /api/providers/<id>/test` تأیید شدند (`valid: true`).
+- مدل‌های اضافه‌شده با `POST /api/provider-models`: سه مدل `nvidia/nemotron-3.5-*:free` روی node کیلو و `glm-4.5-flash`/`glm-4.6v-flash` روی `zai`.
+- کمبوی اصلی: `free-daily` با استراتژی `priority` و ترتیب:
+  `gemini/gemini-3.5-flash-lite` → `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` → `kilo/nvidia/nemotron-3.5-super-vl:free` → `orcarouter/z-ai/glm-5.3-flash-free` → `pollen/openai-fast`.
+- کمبوی دوم: `strong` (همان `priority`، فقط مدل‌های در سطح یا قوی‌تر از DeepSeek V4 Flash؛ id `8f342fdb-01cd-40a5-b4cc-46ede22b60a1`) با ترتیب:
+  `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` → `tokenharbor/deepseek-v4.1-flash:free-high` → `orcarouter/z-ai/glm-5.3-flash-free` → `gemini/gemini-3.5-flash-lite` → `tokenharbor/deepseek-v4-flash:free` → `gemini/gemini-2.5-flash`.
+  تست زنده (۲۰۲۶-۱۲-۲۶): `200`، پاسخ `PONG`، ۲٫۶ ثانیه، مسیر‌دهی به `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`.
+  `gemini/gemini-3.6-flash` و `gemini/gemini-3.7-flash` این لحظه ناپایدار بودند (بار اول ۲۰۰ در ۲۶ ثانیه، بعد timeout/503) و در کمبو نیستند؛ `tokenrouter` برای مدل‌های پرداختی `403 Insufficient balance` می‌دهد.
+- **اصلاح کندی (۲۰۲۶-۱۲-۲۶):** پیش‌فرض OmniRoute برای هر هدف کمبو `comboCooldownWait` را روشن دارد و اگر هدف اول ۴۲۹ بدهد تا ۹۰ ثانیه برای سردشدن صبر می‌کند؛
+  در `strong` مدل اول (tokenrouter) زیاد ۴۲۹ می‌داد و یک درخواست تا ۸۰–۹۰ ثانیه طول کشید.
+  برای هر دو کمبو با `PATCH /api/combos/<id>` تنظیم شد: `config: {"comboCooldownWaitEnabled": false, "failoverBeforeRetry": true, "maxRetries": 0, "retryDelayMs": 0, "fallbackDelayMs": 0, "targetTimeoutMs": 45000, "comboTimeoutMs": 120000}`.
+  ترتیب `strong` هم عوض شد تا `tokenharbor/deepseek-v4.1-flash:free-high` اول باشد و بعد `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`.
+  نتیجهٔ تست ۳ تایی پس از تغییر: `free-daily` ۱٫۲ / ۶٫۵ / ۰٫۸ ثانیه (همه `gemini-3.5-flash-lite`)؛ `strong` ۳۲٫۶ / ۱۸٫۲ / ۱٫۸ ثانیه (همه `tokenharbor deepseek-v4.1-flash:free`).
+  یعنی کندی باقی‌مانده از خود مدل/ارائه‌دهنده است (بار اول DeepSeek با استدلال و صف tokenharbor)، نه از گیت‌وی؛ `free-daily` برای کار سریع روزانه و `strong` برای کار سخت است.
+  `orcarouter/z-ai/glm-5.3-flash-free` هم اندازه‌گیری شد: ۱۹ ثانیه؛ در `strong` پلهٔ سوم است.
+- مصرف‌کننده‌ها به `http://127.0.0.1:20128/v1` وصل می‌شوند و `model` را `free-daily` می‌گذارند؛ کلید همان `OMNIROUTE_API_KEY` است.
+  هدرهای پاسخ (`x-omniroute-provider`، `x-omniroute-model`، `x-omniroute-latency-ms`، `x-omniroute-decision`) می‌گویند کدام مدل جواب داده.
+- مانیتورینگ: داشبورد `http://127.0.0.1:20128`، و `/api/usage/call-logs` و `/api/usage/history` (با کوکی ادمین) هر درخواست را با provider، مدل، کد وضعیت، تأخیر و توکن‌ها ثبت می‌کنند.
+- برای انتقال به سرور: `STORAGE_ENCRYPTION_KEY` و `JWT_SECRET` را از `~/.omniroute/.env` (یا `server.env`) جدا نگه دار، `REQUIRE_API_KEY=true` بگذار و فقط از HTTPS پشت ریورس‌پروکسی سرو کن؛ کلیدهای upstream داخل `storage.sqlite` رمزنگاری‌شده‌اند.
+
 **قاعده:** هر مدل تازه‌ای در OmniRoute می‌خواهی، اول node و اتصالش را در پنل بساز، بعد
 با `node rank/run.mjs --provider=omniroute --mode=quick --emit` تست کن. در پروژه،
 منبع `omniroute` با `discover: seed` و یک مدل (`kilo-auto/free`) ثبت شده است.

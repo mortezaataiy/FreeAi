@@ -380,8 +380,10 @@ if (tiers.has("t2")) {
   const limitFlag = flag("t2-limit");
   const limit = Number(limitFlag ?? defaults.t2Limit);
   const all = limitFlag === "all" || limitFlag === true || limit === 0 || !Number.isFinite(limit);
+  const wantModel = (e) =>
+    !onlyModels.length || onlyModels.includes(e.model) || onlyModels.includes(`${e.provider}/${e.model}`);
   const cands = entries
-    .filter((e) => e.status === "ok" && (e.t1?.total ?? 0) >= Number(flag("t2-gate") ?? 0.3) && !e.specialized)
+    .filter((e) => e.status === "ok" && (e.t1?.total ?? 0) >= Number(flag("t2-gate") ?? 0.3) && !e.specialized && wantModel(e))
     .sort((a, b) => (b.t1?.total ?? 0) - (a.t1?.total ?? 0));
   const picked = all ? cands : cands.slice(0, limit);
 
@@ -411,7 +413,7 @@ if (tiers.has("t2")) {
   // Context-limit verification for every healthy model (not limited to T2 picks).
   if (!emitOnly) {
     const ctxMax = Number(flag("context-max") || 0) || undefined;
-    const ctxCands = entries.filter((e) => e.status === "ok" && !e.specialized && (e.t1?.total ?? 1) > 0);
+    const ctxCands = entries.filter((e) => e.status === "ok" && !e.specialized && (e.t1?.total ?? 1) > 0 && wantModel(e));
     for (const e of ctxCands) {
       const provider = providers.find((p) => p.id === e.provider);
       const res = await contextProbe(

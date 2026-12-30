@@ -64,6 +64,66 @@ const topContext = okEntries
     verifiedMs: e.context.verifiedMs ?? null,
   }));
 
+async function fetchJson(url, timeoutMs = 15000) {
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, {
+      headers: {
+        "User-Agent": "FreeAi-Autonomous-Scout/1.0",
+        Accept: "application/json",
+      },
+      signal: ac.signal,
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function searchInternet() {
+  const webFindings = {
+    openrouterFree: [],
+    githubRepos: [],
+  };
+
+  // 1) OpenRouter public catalog (:free models)
+  const orData = await fetchJson("https://openrouter.ai/api/v1/models");
+  if (Array.isArray(orData?.data)) {
+    webFindings.openrouterFree = orData.data
+      .filter((m) => String(m?.id || "").endsWith(":free"))
+      .map((m) => ({
+        id: m.id,
+        contextLength: m.context_length ?? null,
+        name: m.name || m.id,
+      }))
+      .slice(0, 40);
+  }
+
+  // 2) GitHub public search for recently updated free LLM API / gateway repos
+  const ghUrl =
+    "https://api.github.com/search/repositories?q=" +
+    encodeURIComponent('"free llm api" OR "free openai api" OR "free ai gateway"') +
+    "&sort=updated&order=desc&per_page=10";
+  const ghData = await fetchJson(ghUrl);
+  if (Array.isArray(ghData?.items)) {
+    webFindings.githubRepos = ghData.items.map((r) => ({
+      fullName: r.full_name,
+      url: r.html_url,
+      stars: r.stargazers_count ?? 0,
+      updatedAt: r.updated_at || null,
+      description: String(r.description || "").slice(0, 120),
+    }));
+  }
+
+  return webFindings;
+}
+
+const webFindings = await searchInternet();
+
 const report = {
   generatedAt: new Date().toISOString(),
   version,
@@ -72,6 +132,8 @@ const report = {
     blockedModels: blockedEntries.length,
     newModelsCount: newModels.length,
     missingKeyProvidersCount: missingKeyProviders.length,
+    webOpenRouterFreeCount: webFindings.openrouterFree.length,
+    webGithubReposCount: webFindings.githubRepos.length,
   },
   topModels: okEntries.slice(0, 5).map((e) => ({
     id: `${e.provider}/${e.model}`,
@@ -81,6 +143,7 @@ const report = {
   newModels,
   missingKeyProviders,
   topContext,
+  webFindings,
 };
 
 writeFileSync(join(stateDir, "scout-report.json"), JSON.stringify(report, null, 2) + "\n", "utf8");
@@ -113,9 +176,24 @@ const lines = [
       ].join("\n")
     : `- هنوز تست کانتکست تأییدشده‌ای ثبت نشده است.`,
   ``,
+  `## ۴) کشفیات تازه از اینترنت — OpenRouter رایگان (${webFindings.openrouterFree.length})`,
+  webFindings.openrouterFree.length
+    ? webFindings.openrouterFree
+        .slice(0, 25)
+        .map((m) => `- \`${m.id}\` — کانتکست: ${m.contextLength ?? "—"}`)
+        .join("\n")
+    : `- پاسخی از OpenRouter دریافت نشد.`,
+  ``,
+  `## ۵) مخازن تازهٔ گیت‌هاب دربارهٔ API/Gateway رایگان (${webFindings.githubRepos.length})`,
+  webFindings.githubRepos.length
+    ? webFindings.githubRepos
+        .map((r) => `- [${r.fullName}](${r.url}) (⭐ ${r.stars}) — ${r.description || "بدون توضیح"}`)
+        .join("\n")
+    : `- پاسخی از GitHub Search API دریافت نشد.`,
+  ``,
 ];
 
 writeFileSync(join(stateDir, "scout-report.md"), lines.join("\n"), "utf8");
 console.log(
-  `scout → version=${version || "none"} · ok=${okEntries.length} · new=${newModels.length} · missingKeys=${missingKeyProviders.length}`
+  `scout → version=${version || "none"} · ok=${okEntries.length} · new=${newModels.length} · missingKeys=${missingKeyProviders.length} · webOR=${webFindings.openrouterFree.length} · webGH=${webFindings.githubRepos.length}`
 );
